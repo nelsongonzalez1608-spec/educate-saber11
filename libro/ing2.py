@@ -1,6 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """Inglés · Misión 2 · Parte 3 del ICFES · componente conversacional · páginas 282–288.
+VERSIÓN 2 DEL CUADERNO (316 páginas): la misión trabaja 10 preguntas, como las demás áreas: las de la clase,
+plan_ing.REPARTO[2]["clase"] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] (conservan su número del libro). Las otras 0 (reto y casa) ya no tienen tarjeta:
+se trabajan en el libro, con la misma estrategia. 5 hojas de taller de 2 tarjetas (ing2_t1…t5; páginas por manifiesto).
+La v1 (398 páginas) trabajaba las 10: todos los datos (Q, instrumentos) se conservan; solo cambia qué se construye (rama v1-398-paginas-rama).
+
 
 Versión 3 (7 nov 2026): las 10 preguntas del libro ya tenían tarjeta; se ajustan a la Parte 3
 (estrategia en tema=, subestrategias en el chip, pasos en la línea de contexto), se imprime la
@@ -67,6 +72,8 @@ from ing_diario import correccion, ctx_ok
 configurar("Inglés", 2, "conversacional",
            tema="Parte 3 · Contéstale a la persona, no a la palabra",
            nota="LO QUE SUBRAYÉ DE LA CONVERSACIÓN", prefijo="Subestrategia", n_hojas=5)
+PAGINAS_NUEVAS = True      # v2: build() lee la numeración del manifiesto (construye.py no la traduce)
+CLASE = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]   # las 10 que entran al cuaderno (= plan_ing.REPARTO[2]["clase"])
 MORADO = "#5B3E96"
 EST = {1: ("¿Qué clase de pregunta me hacen?", EDU_AZUL),
        2: ("¿Qué me están pidiendo?", EDU_ROJO),
@@ -538,10 +545,10 @@ Q = {1: dict(n=1, est=2, pag=424, ctx=ctx_ok("Parte 3 · paso 2, qué quiere: Co
               letras="ABC")}
 
 
-def build(pages=(282, 283, 285, 286, 287)):
+def build(pages=paginas_manifiesto("ing2_t1", "ing2_t2", "ing2_t3", "ing2_t4", "ing2_t5")):
     out = []
-    for k, (a, b_) in enumerate(((1, 2), (3, 4), (5, 6), (7, 8), (9, 10))):
-        out.append(hoja_taller(f"ing2_t{k + 1}", pages[k], k + 1, Q[a], Q[b_]))
+    for k in range(5):
+        out.append(hoja_taller(f"ing2_t{k + 1}", pages[k], k + 1, Q[CLASE[2 * k]], Q[CLASE[2 * k + 1]]))
     return out
 
 

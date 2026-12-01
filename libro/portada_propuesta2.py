@@ -28,7 +28,7 @@ def logo_reverso(x, y, h):
             f'preserveAspectRatio="xMidYMid meet"/>')
 
 LIBRO = os.path.dirname(os.path.realpath(__file__)) + "/"
-PAGS = ["7–59", "60–112", "113–165", "166–214", "215–263", "264–312", "313–395"]   # = apertura_b.MAPA
+PAGS = ["7–50", "51–94", "95–138", "139–182", "183–226", "227–270", "271–314"]   # v2 = apertura_b.MAPA
 NIVELES = [("mate", "MATEMÁTICAS"), ("lc", "LECTURA"), ("soc", "SOCIALES"), ("bio", "BIOLOGÍA"),
            ("qui", "QUÍMICA"), ("fis", "FÍSICA"), ("ing", "INGLÉS")]
 

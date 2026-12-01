@@ -143,7 +143,10 @@ QD = dict(est=4, comp="Pragmático · Parte 3", e=CONV, o=["I hope so.", "I agre
           datos=conversa("I can't eat a cold sandwich. It is horrible!"), inst=ii4)
 
 
-def build(pages=(284, 288)):
+PAGINAS_NUEVAS = True      # v2: numeración del manifiesto
+
+
+def build(pages=paginas_manifiesto("ing2_i1", "ing2_i2")):
     return [hoja_icfes("ing2_i1", pages[0], QA, QB),
             hoja_icfes("ing2_i2", pages[1], QC, QD)]
 

@@ -1,6 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """Inglés · Misión 1 · Partes 1 y 2 del ICFES · componente léxico · pragmático · páginas 269–281.
+VERSIÓN 2 DEL CUADERNO (316 páginas): la misión trabaja 10 preguntas, como las demás áreas: las de la clase,
+plan_ing.REPARTO[1]["clase"] = [1, 2, 3, 4, 5, 6, 7, 15, 16, 17] (conservan su número del libro). Las otras 11 (reto y casa) ya no tienen tarjeta:
+se trabajan en el libro, con la misma estrategia. 5 hojas de taller de 2 tarjetas (ing1_t1…t5; páginas por manifiesto).
+La v1 (398 páginas) trabajaba las 21: todos los datos (Q, instrumentos) se conservan; solo cambia qué se construye (rama v1-398-paginas-rama).
+
 
 Versión 3 (7 nov 2026, decisión de Nelson): el cuaderno trabaja LAS 21 PREGUNTAS del libro, una
 tarjeta por pregunta, cada una con su subestrategia y su propio instrumento. La versión 2 (10 de
@@ -79,7 +84,9 @@ from ing_diario import correccion, cierre_mision, ctx_ok
 
 configurar("Inglés", 1, "léxico · pragmático",
            tema="Partes 1 y 2 · La pista que decide",
-           nota="LAS PALABRAS QUE SUBRAYÉ", prefijo="Subestrategia", n_hojas=11)
+           nota="LAS PALABRAS QUE SUBRAYÉ", prefijo="Subestrategia", n_hojas=5)
+PAGINAS_NUEVAS = True      # v2: build() lee la numeración del manifiesto (construye.py no la traduce)
+CLASE = [1, 2, 3, 4, 5, 6, 7, 15, 16, 17]   # las 10 que entran al cuaderno (= plan_ing.REPARTO[1]["clase"])
 MORADO = "#5B3E96"
 EST = {1: ("El verbo delata la palabra", EDU_AZUL),
        2: ("Cada pista tacha opciones", EDU_ROJO),
@@ -1050,11 +1057,10 @@ CIERRE = cierre_mision(
     [("Parte 1 · descripciones (1 a 14)", 14), ("Parte 2 · avisos (15 a 21)", 7)])
 
 
-def build(pages=(269, 270, 271, 272, 273, 275, 276, 277, 278, 279, 280)):
+def build(pages=paginas_manifiesto("ing1_t1", "ing1_t2", "ing1_t3", "ing1_t4", "ing1_t5")):
     out = []
-    for k, (a, b_) in enumerate(PARES):
-        out.append(hoja_taller(f"ing1_t{k + 1}", pages[k], k + 1, Q[a], Q[b_]))
-    out.append(hoja_taller("ing1_t11", pages[10], 11, Q[21], None, cierre=CIERRE))
+    for k in range(5):
+        out.append(hoja_taller(f"ing1_t{k + 1}", pages[k], k + 1, Q[CLASE[2 * k]], Q[CLASE[2 * k + 1]]))
     return out
 
 

@@ -129,7 +129,7 @@ BASE = {m: PG.nueva(b) for m, b in BASE_VIEJA.items()}
 PORTADA = PG.nueva(182)
 AREA_PAGS = PG.rango_area("qui")
 SIMULACRO_PAGS = PG.paginas_simulacro("qui")
-SIM = f"{SIMULACRO_PAGS[0]} a {SIMULACRO_PAGS[-1]}"
+SIM = str(SIMULACRO_PAGS[0])
 
 
 def _pags(m):
@@ -144,23 +144,25 @@ CLASES = [
     (5, "Momento 5 · Entorno químico · el carbono", f"páginas {_pags(5)} del cuaderno"),
     (6, "Momento 6 · Entorno químico · cierre del área", f"páginas {_pags(6)} del cuaderno"),
     (None, "Simulacro del área", "el simulacro que aplica EDUCATE, en condiciones de examen"),
-    (None, "Socialización del simulacro", f"hojas de simulacro del cuaderno, páginas {SIM}"),
+    (None, "Devolución del simulacro", f"«Mi simulacro» del cuaderno, página {SIM}"),
 ]
 
-# Clases 7 y 8 (decisión de Nelson, 10 nov): el simulacro es una prueba que escoge EDUCATE y no está en
-# el cuaderno; la clase 8 socializa sus preguntas en las hojas de simulacro. C7 y C8: plan_simulacro.py.
+# Clases 7 y 8 (decisión de Nelson, 10 nov; v2 del 1 dic): el simulacro es una prueba que escoge EDUCATE y no
+# está en el cuaderno; el cuaderno trae UNA página de simulacro (hoja de respuestas, resultados y tres errores).
+# La clase 8 es la devolución con las claves a la vista. C7 y C8: plan_simulacro.py.
 import plan_simulacro as PS
-C7, C8 = PS.datos("qui", conteo="competencia (UC, EF, IN)", dinamica=dict(
+C7, C8 = PS.datos("qui", dinamica=dict(
     nombre="Del vaso al número", formato="en equipos de tres",
-    pasos=["Equipos de tres con la segunda pregunta asignada. Cada integrante toma un nivel: lo que se "
+    pasos=["Equipos de tres con el segundo error de uno de ellos, la pregunta a la vista. Cada integrante toma un nivel: lo que se "
            "ve, las partículas, o el símbolo y el número.",
            "El primero dice qué pasa en el vaso; el segundo lo dibuja con partículas; el tercero lo "
            "escribe con símbolos y hace la cuenta con unidades.",
            "Si un nivel no cuadra con el otro (átomos que aparecen, masa que no da), el equipo vuelve al "
            "nivel anterior.",
-           "Cada uno llena SU esquema con los tres niveles, marca «lo que decide» y tacha con razón."],
-    entrena="Pasar de lo que se ve a las partículas y al número sin saltarse un nivel. Son «¿en qué "
-            "nivel está la pregunta?», las sustancias y «lo que decide» del esquema."))
+           "Cada uno escribe en la tarjeta de SU error, en «lo que hago distinto», en qué nivel se saltó "
+           "un paso y cuál dará la próxima vez."],
+    entrena="Pasar de lo que se ve a las partículas y al número sin saltarse un nivel. Es lo que cada uno "
+            "lleva a «lo que hago distinto» de su tarjeta."))
 
 LIBRO = {1: (140, 142), 2: (150, 152), 3: (160, 162), 4: (170, 173), 5: (182, 185), 6: (193, 196)}
 # Página del libro de cada pregunta: «la lees en tu libro, página N» (Q[n]["pag"] de quiN.py).
@@ -1237,8 +1239,8 @@ def h2():
             b.append(T(colx[4] + 20, y + 76, [f"páginas {BASE[mis]+2} y {BASE[mis]+6}"], 19, GRAY))
         else:
             b.append(T(colx[2] + 20, y + 58, ["UC · EF · IN"], 23, GRAY))
-            b.append(T(colx[3] + 20, y + 58, ["condiciones de examen" if n == 7 else "6 por estudiante"], 22, GRAY))
-            b.append(T(colx[4] + 20, y + 58, ["no está en el cuaderno" if n == 7 else f"páginas {SIM}"], 22, GRAY))
+            b.append(T(colx[3] + 20, y + 58, ["condiciones de examen" if n == 7 else "3 errores por estudiante"], 22, GRAY))
+            b.append(T(colx[4] + 20, y + 58, ["no está en el cuaderno" if n == 7 else f"página {SIM}"], 22, GRAY))
         y += alto + 10
     y += 24
     y = seccion(b, y, "Las 24 estrategias del área, misión por misión",
@@ -1480,10 +1482,10 @@ def hoja_clase_b(mis):
 
 
 def h17():
-    """Clases 7 y 8 · el simulacro de EDUCATE y su socialización en el cuaderno (C7 y C8)."""
+    """Clases 7 y 8 · el simulacro de EDUCATE y su devolución (C7 y C8)."""
     b = svg_open()
-    y = cabecera(b, "Clases 7 y 8", "El simulacro de EDUCATE y su socialización en el cuaderno",
-                 derecha=str(C8["preguntas_cuaderno"]), dsub="preguntas caben en el cuaderno")
+    y = cabecera(b, "Clases 7 y 8", "El simulacro de EDUCATE y su devolución",
+                 derecha=str(C8["preguntas_cuaderno"]), dsub="filas en la hoja de respuestas")
     PS.hoja(b, y, C7, C8, QUI, QUI_BG, QUI_LN, seccion, nota)
     pie(b, 17)
     svg_close(b, OUTP + "17.svg")

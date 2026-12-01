@@ -563,6 +563,13 @@ def _comprobar_pagina(nombre, pag):
                          f"numeración vieja de build(pages=…) a la de 398 páginas.")
 
 
+def paginas_manifiesto(*nombres):
+    """Páginas (numeración vigente) de esas hojas, leídas de tablero/manifiesto_hojas.json. Para módulos que ya
+    no guardan la numeración vieja (Inglés v2): `def build(pages=paginas_manifiesto("ing1_t1", …))`."""
+    _comprobar_pagina("", 0)                      # carga _MANIF
+    return tuple(_MANIF[n] for n in nombres)
+
+
 def _pie_texto(tipo):
     return f"{A['area']} · Misión {A['mision']} · {tipo}"
 

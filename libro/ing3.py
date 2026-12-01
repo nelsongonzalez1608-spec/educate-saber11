@@ -1,6 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """Inglés · Misión 3 · Parte 4 del ICFES · componente gramatical · léxico · páginas 289–310.
+VERSIÓN 2 DEL CUADERNO (316 páginas): la misión trabaja 10 preguntas, como las demás áreas: las de la clase,
+plan_ing.REPARTO[3]["clase"] = [1, 3, 12, 14, 21, 23, 25, 29, 36, 38] (conservan su número del libro). Las otras 30 (reto y casa) ya no tienen tarjeta:
+se trabajan en el libro, con la misma estrategia. 5 hojas de taller de 2 tarjetas (ing3_t1…t5; páginas por manifiesto).
+La v1 (398 páginas) trabajaba las 40: todos los datos (Q, instrumentos) se conservan; solo cambia qué se construye (rama v1-398-paginas-rama).
+
 
 Decisión de Nelson (7 nov 2026): en Inglés el cuaderno trabaja TODAS las preguntas del libro, una
 tarjeta por pregunta, cada una con su subestrategia y su propio instrumento. La v1 (10 tarjetas)
@@ -70,7 +75,9 @@ from taller_base import *
 
 configurar("Inglés", 3, "gramatical · léxico",
            tema="Parte 4 · Escucha a los vecinos del hueco",
-           nota="LO QUE ME DIJO LA ORACIÓN", prefijo="Subestrategia", n_hojas=20)
+           nota="LO QUE ME DIJO LA ORACIÓN", prefijo="Subestrategia", n_hojas=5)
+PAGINAS_NUEVAS = True      # v2: build() lee la numeración del manifiesto (construye.py no la traduce)
+CLASE = [1, 3, 12, 14, 21, 23, 25, 29, 36, 38]   # las 10 que entran al cuaderno (= plan_ing.REPARTO[3]["clase"])
 MORADO = "#5B3E96"
 EST = {1: ("El reloj del texto", EDU_AZUL),
        2: ("La forma que cabe", EDU_ROJO),
@@ -1785,12 +1792,10 @@ Q = {n: _q(n) for n in range(1, 41) if f"e{n}" in globals()}
 PAGINAS = tuple(range(289, 299)) + tuple(range(300, 310))
 
 
-def build(pages=PAGINAS):
+def build(pages=paginas_manifiesto("ing3_t1", "ing3_t2", "ing3_t3", "ing3_t4", "ing3_t5")):
     out = []
-    for k in range(20):
-        a, b_ = 2 * k + 1, 2 * k + 2
-        if a in Q and b_ in Q:
-            out.append(hoja_taller(f"ing3_t{k + 1}", pages[k], k + 1, Q[a], Q[b_]))
+    for k in range(5):
+        out.append(hoja_taller(f"ing3_t{k + 1}", pages[k], k + 1, Q[CLASE[2 * k]], Q[CLASE[2 * k + 1]]))
     return out
 
 

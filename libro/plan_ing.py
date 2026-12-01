@@ -2,29 +2,35 @@
 # -*- coding: utf-8 -*-
 """PLANEADOR DEL DOCENTE · INGLÉS · las ocho clases del área.
 
-    python3 plan_ing.py --pdf      → entregables/EDUCATE_Planeador_Ingles.pdf (24 hojas)
+    python3 plan_ing.py --pdf      → entregables/EDUCATE_Planeador_Ingles.pdf (30 hojas con la conceptualización)
 
 Mismo modelo aprobado en el piloto de Matemáticas y ya entregado en Lectura Crítica, Sociales y
 Biología (plan_bio.py, del que sale este archivo): seis momentos de 15·20·35·20·20·10, «tu aporte»
 acotado en cada uno y un banco de dinámicas isomorfas a las subestrategias. Usa el motor
 plan_piezas.py sin cambiarlo.
 
-LO PROPIO DE INGLÉS. El cuaderno trabaja TODAS las preguntas del libro (decisión de Nelson, 7 nov):
-127 tarjetas (M1 21 · M2 10 · M3 40 · M4 16 · M5 16 · M6 24). Cada misión es una parte del examen y su
-estrategia va en el `tema=` del módulo; las tarjetas dicen «Subestrategia n». Con el reparto fijo de
-la clase no caben 40 preguntas en 35 minutos, así que cada misión tiene un REPARTO (decisión de este
-planeador, explicada en la hoja 1 y en la de cada clase):
+LO PROPIO DE INGLÉS. El libro trae 127 preguntas (M1 21 · M2 10 · M3 40 · M4 16 · M5 16 · M6 24). En la v1
+(398 páginas) el cuaderno las trabajaba todas, una tarjeta por pregunta. EN LA v2 (316 páginas, decisión de
+Nelson) Inglés trabaja 10 preguntas por misión, como las demás áreas: son las de REPARTO[m]["clase"], cada
+una con su tarjeta, su subestrategia y su instrumento (60 tarjetas, 5 hojas de taller por misión). Las demás
+YA NO tienen tarjeta en el cuaderno: se trabajan directamente en el libro, con la misma estrategia, y se citan
+por su número y su página del libro (libro_num(), pag_libro()). Cada misión es una parte del examen; su
+estrategia va en el `tema=` del módulo y las tarjetas dicen «Subestrategia n». Con el reparto fijo de la clase
+no caben 40 preguntas en 35 minutos, así que cada misión tiene un REPARTO (explicado en la hoja 1 y en la de
+cada clase):
 
   · CLASE: diez tarjetas representativas, en cinco bloques de dos, con las cuatro subestrategias y
-    con las tarjetas que tienen sello «Alto · aquí entra el profe» (esas no pueden ir a la casa).
-  · RETO: el reto del corte se hace con tarjetas del libro cuando quedan muchas (M1, M3, M4, M5, M6):
-    un texto o un grupo completo en relevo por equipos; cada uno deja TODAS esas tarjetas llenas en su
-    propio cuaderno (el cuaderno es el registro individual). La Misión 2 cabe entera en clase y su reto
-    es original.
-  · CASA: lo que queda, como tarea de la misión, y se revisa con una RONDA DE CLAVES de cinco minutos al
-    comenzar la clase siguiente (dentro de los 15 de la activación). La tarea de la Misión 3 (22
-    tarjetas) se reparte en tres entregas, un texto por semana, aprovechando que las misiones 4 y 5
-    no dejan tarea.
+    con las tarjetas que tienen sello «Alto · aquí entra el profe» (esas no pueden ir a la casa). Son las
+    únicas con página de cuaderno (pag_tarjeta() devuelve None para las demás).
+  · RETO: el reto del corte se hace con preguntas del libro cuando quedan muchas (M1, M3, M4, M5, M6): un
+    texto o un grupo completo en relevo por equipos, con el LIBRO abierto en esas preguntas y aplicando la
+    estrategia de la misión. Cada uno deja constancia en el libro (la pista subrayada, la palabra al margen)
+    y, en el cuaderno, en la franja «palabras que me frenaron» de la hoja de taller de la misión. La Misión 2
+    cabe entera en clase y su reto es original.
+  · CASA: lo que queda, como tarea de la misión, también en el libro, y se revisa con una RONDA DE CLAVES de
+    cinco minutos al comenzar la clase siguiente (dentro de los 15 de la activación). La tarea de la Misión 3
+    (22 preguntas) se reparte en tres entregas, un texto por semana, aprovechando que las misiones 4 y 5 no
+    dejan tarea.
 
 Para las guías (clase_viva_ing.py), con los nombres del contrato de clase_viva.py:
     FASES  CLASES  MISIONES  TALLER (las 10 de clase)  TALLER_TODO  DINAMICAS  RETOS  AVISOS  SELLOS
@@ -41,7 +47,7 @@ de tablero/manifiesto_hojas.json: si el mapa de páginas cambia, el planeador lo
 import ast, csv, json, re
 from plan_piezas import *
 import plan_piezas as PZ
-import paginas as PG          # la numeración final del cuaderno (398 páginas, 10 nov): única fuente
+import paginas as PG          # la numeración vigente del cuaderno (v2): única fuente
 
 ING = "#1BA0A8"; ING_BG = "#E8F6F7"; ING_LN = "#B4DEE1"
 ING_T = "#12808A"          # el turquesa, oscurecido, para texto pequeño sobre blanco
@@ -133,11 +139,11 @@ CLASES = [
     (5, "Misión 5 · Parte 6", "lectura inferencial · 16 preguntas"),
     (6, "Misión 6 · Parte 7", "texto con espacios · 24 preguntas"),
     (None, "Simulacro del área", "la prueba que escoge EDUCATE"),
-    (None, "Socialización del simulacro", "en las hojas de simulacro del cuaderno"),
+    (None, "Devolución del simulacro", "«Mi simulacro» del cuaderno, con las claves a la vista"),
 ]
 AREA_PAGS = PG.rango_area("ing")                      # (313, 395): portada, seis misiones y simulacro
 SIMULACRO_PAGS = PG.paginas_simulacro("ing")          # [390 … 395]
-SIM = f"{SIMULACRO_PAGS[0]} a {SIMULACRO_PAGS[-1]}"
+SIM = str(SIMULACRO_PAGS[0])
 
 TOTAL_PREG = {1: 21, 2: 10, 3: 40, 4: 16, 5: 16, 6: 24}
 LIBRO = {1: (414, 415), 2: (424, 425), 3: (435, 437), 4: (446, 448), 5: (456, 459), 6: (468, 470)}
@@ -176,13 +182,28 @@ def _manifiesto():
 
 
 PAG_SVG = _manifiesto()
-# Qué tarjetas van en cada hoja de taller (build() de ingN.py): dos por hoja, en orden; en la Misión 1
-# la hoja 11 lleva solo la 21 y el cierre de la misión.
-N_HOJAS = {1: 11, 2: 5, 3: 20, 4: 8, 5: 8, 6: 12}
+# v2: cada misión trae 5 hojas de taller de 2 tarjetas (build() de ingN.py: hoja k = clase[2k], clase[2k+1]).
+N_HOJAS = {m: 5 for m in range(1, 7)}
 
 
 def pag_tarjeta(mis, n):
-    return PAG_SVG[f"ing{mis}_t{(n - 1) // 2 + 1}"]
+    """Página del cuaderno de la tarjeta n. Solo las 10 de clase (REPARTO[mis]["clase"]) tienen tarjeta: hoja =
+    lugar de la tarjeta en esa lista // 2 + 1. Las del reto y de la casa se trabajan en el libro: None."""
+    cl = REPARTO[mis]["clase"]
+    if n not in cl:
+        return None
+    return PAG_SVG[f"ing{mis}_t{cl.index(n) // 2 + 1}"]
+
+
+def cita_libro(mis, n):
+    """Cómo se pide una pregunta que no tiene tarjeta: su número y su página del libro."""
+    return f"{n} ({libro_num(mis, n)}, libro p. {pag_libro(mis, n)})"
+
+
+def cita_libro_lista(mis, ns):
+    """Varias preguntas del libro: «8 a 14 (libro p. 414)»; si cruzan de página, se dicen las páginas."""
+    pg = sorted({pag_libro(mis, n) for n in ns})
+    return f"{nums(ns)} (libro p. {' y '.join(str(p) for p in pg)})"
 
 
 def pags_icfes(mis):
@@ -339,22 +360,22 @@ def ronda_de(clase):
 
 
 # Clases 7 y 8 (decisión de Nelson, 10 nov): el simulacro es una prueba que escoge EDUCATE y no está en
-# el cuaderno; la clase 8 socializa sus preguntas en las hojas de simulacro. C7 y C8: plan_simulacro.py.
+# el cuaderno; el cuaderno trae UNA página de simulacro y la clase 8 es la devolución. C7 y C8: plan_simulacro.py.
 # La clase 8 abre con la ronda de claves de la última tarea (la de la Misión 6).
 import plan_simulacro as PS
 _R8 = ronda_de(8)
-C7, C8 = PS.datos("ing", conteo="familia de partes (palabras y avisos, gramática en el texto, lectura)", previo=(
-    f"Abre con la ronda de claves de la tarea de la Misión {_R8[0][0]} (tarjetas {nums(_R8[0][1])}): cinco "
+C7, C8 = PS.datos("ing", previo=(
+    f"Abre con la ronda de claves de la tarea de la Misión {_R8[0][0]} (preguntas {nums(_R8[0][1])} del libro): cinco "
     f"minutos.") if _R8 else None, dinamica=dict(
     nombre="La línea que manda", formato="en parejas",
-    pasos=["Parejas con la segunda pregunta asignada. B tapa las opciones con una hoja.",
+    pasos=["Parejas con el segundo de sus tres errores, la pregunta a la vista. B tapa las opciones con una hoja.",
            "A copia la línea que manda y dice en español lo que dice.",
            "B destapa una opción a la vez. A la acepta o la descarta diciendo la pista: la palabra de al "
            "lado, el tiempo del verbo, el lugar o quién habla, un conector o un número.",
-           "Cambian de papel con la misma pregunta. Cada uno anota en su esquema lo que descartó y una "
-           "palabra nueva."],
-    entrena="Encontrar la pista antes de mirar las opciones, y descartar con una razón. Son «la línea que "
-            "manda», «la pista que manda» y «descarté» del esquema."))
+           "Cambian de papel con la misma pregunta. Cada uno escribe en la tarjeta de SU error, en «lo que "
+           "hago distinto», la pista que va a buscar primero."],
+    entrena="Encontrar la pista antes de mirar las opciones, y descartar con una razón. Es lo que cada uno "
+            "lleva a «lo que hago distinto» de su tarjeta."))
 
 
 def destino(mis, n):
@@ -368,7 +389,7 @@ def destino(mis, n):
 
 # ─────────── lo que el libro trae y hay que saber antes de entrar (de hallazgos.csv, de las
 # Corrección EDUCATE impresas en el cuaderno y de tablero/propuestas/ingN_hallazgos.csv) ───────────
-# Severidad: alta · media · baja · atención · corrección (la que el cuaderno ya corrige en la tarjeta).
+# Severidad: alta · media · baja · atención · corrección (la que la tarjeta del cuaderno ya corrige, si es de clase; si es del reto o la casa, la dices tú).
 AVISOS = {
  1: [("preg. 1 a 7", "corrección",
       "El banco del grupo People muestra la I (Journalist) con su círculo, como si fuera opción: es la del ejemplo.",
@@ -423,7 +444,7 @@ AVISOS = {
       "Es del reto. No cambia ninguna clave."),
      ("preg. 6", "baja", "La opción A («three full albums and two LP») no tiene sentido: un LP es un álbum.",
       "Va a la editorial. La clave C no cambia."),
-     ("numeración", "atención", "El libro numera 1 a 8 en cada bloque; el cuaderno, 1 a 16.",
+     ("numeración", "atención", "El libro numera 1 a 8 en cada bloque; el cuaderno y este planeador, 1 a 16.",
       "Al citar una pregunta del libro, di el bloque.")],
  5: [("absolutos", "media",
       "En casi todas, los distractores cierran con absolutos (exclusively, completely, all) y la correcta matiza.",
@@ -444,7 +465,7 @@ AVISOS = {
       "La tarjeta pide encontrar y marcar las dos."),
      ("preg. 17, 20 y 23", "corrección",
       "17: lit y lighted son correctas; 20: los pasos no «corren» (sounded, echoed); 23: falta «to» (listened to).",
-      "Reto: el equipo lo discute con la tarjeta."),
+      "Reto, sin tarjeta que lo corrija: lo dices tú al abrirlo y el equipo lo discute con el libro."),
      ("preg. 3", "corrección", "Falta «up»: se dice «set up a tent».",
       "Casa: se revisa en la ronda de la clase 8."),
      ("preg. 7 · 10 · 14", "atención",
@@ -942,16 +963,20 @@ DINAMICAS = {
       "Ninguno")],
 }
 
-# Los retos del corte. Cuando quedan muchas tarjetas, el reto se hace con tarjetas del libro en relevo:
-# el cuaderno de cada uno es el registro individual.
+# Los retos del corte. Cuando quedan muchas preguntas, el reto se hace con preguntas del LIBRO, en relevo, con
+# el libro abierto en esas páginas (v2: no tienen tarjeta en el cuaderno). Constancia individual: la pista
+# subrayada y la palabra escrita al margen del libro, y en la franja «palabras que me frenaron» de la hoja de
+# taller de la misión, la palabra que no conocía. Los textos que cita libro_num salen de esas funciones.
+_CONST = ("Cada uno deja constancia de lo suyo: en su libro, la pista subrayada y la palabra escrita al margen, "
+          "y en la franja «palabras que me frenaron» de su hoja de taller de la misión, la palabra que no conocía.")
 RETOS = {
  1: ("El banco compartido", 20,
-     "Equipos de tres con el grupo School Life del libro (tarjetas 8 a 14). En siete minutos cada integrante "
-     "llena dos o tres tarjetas en su cuaderno, con la palabra escrita antes de la letra, y tacha en el banco "
-     "la palabra que usó. En los siete siguientes, cada dueño lee su descripción y la pista que decide; los "
-     "otros dos llenan esa tarjeta en su propio cuaderno y tachan la palabra en su banco. Tres minutos de "
-     "defensa por equipo y, al final, las claves. El banco tiene ocho palabras y siete descripciones: el "
-     "equipo dice cuál sobró y por qué."),
+     f"Equipos de tres con el grupo School Life del libro (preguntas {cita_libro_lista(1, range(8, 15))}), con el "
+     "libro abierto. En siete minutos cada integrante resuelve dos o tres preguntas, con la palabra escrita al "
+     "margen antes de la letra, y tacha en el banco de su libro la palabra que usó. En los siete siguientes, cada "
+     "dueño lee su descripción y la pista que decide; los otros dos resuelven esa pregunta en su propio libro y "
+     "tachan la palabra en su banco. Tres minutos de defensa por equipo y, al final, las claves. El banco tiene "
+     "ocho palabras y siete descripciones: el equipo dice cuál sobró y por qué. " + _CONST),
  2: ("La respuesta que faltaba", 20,
      "Equipos de tres con seis frases que no están en el libro: «Can you lend me your pen for a minute?», "
      "«Would you like some help with that box?», «Is the library open on Saturdays?», «Did you finish the "
@@ -960,30 +985,32 @@ RETOS = {
      "tiempo está y la respuesta natural; además escribe una respuesta trampa que repita una palabra y no "
      "conteste. El equipo lee las seis en voz alta y los otros equipos adivinan cuál es la trampa."),
  3: ("El texto con trampas", 20,
-     "Equipos de tres con el texto 4 del libro, «Public Protest and Social Change» (tarjetas 31 a 40, menos "
-     "la 36 y la 38, que ya se hicieron en clase). Cinco minutos para leer el texto entero. Cada integrante "
-     "se hace dueño de dos o tres espacios y los llena en su cuaderno: tapa las opciones, dice qué pieza "
-     "falta y escribe la pista vecina. En el relevo, cada dueño lee su pista y los otros llenan esa tarjeta "
-     "en su cuaderno. Cuatro tarjetas tienen Corrección EDUCATE (32, 34, 35 y 39): el equipo decide cuál "
-     "defiende y por qué. Tres minutos de defensa por equipo."),
+     f"Equipos de tres con el texto 4 del libro, «Public Protest and Social Change» (espacios 31 a 40, menos el 36 y el "
+     f"38, que ya se hicieron en clase; libro p. 437), con el libro abierto. Cinco minutos para leer el texto "
+     "entero. Cada integrante se hace dueño de dos o tres espacios: tapa las opciones, dice qué pieza falta y "
+     "escribe la pista vecina al margen. En el relevo, cada dueño lee su pista y los otros resuelven ese "
+     "espacio en su libro. En cuatro espacios el libro tiene un problema (32, 34, 35 y 39; ver el aviso de esta "
+     "hoja): no hay tarjeta que lo corrija, así que lo dices tú al abrir el reto, sin dar la clave. El equipo "
+     "decide cuál defiende y por qué. Tres minutos de defensa por equipo. " + _CONST),
  4: ("El relevo de los datos", 20,
-     "Equipos de tres con las seis tarjetas que no se hicieron en clase (5, 6, 8, 10, 12 y 15). Cada "
-     "integrante se hace dueño de dos y las llena en su cuaderno con la frase del texto que responde. En el "
-     "relevo, cada dueño lee la pregunta, la palabra ancla y la frase del texto; los otros dos llenan esa "
-     "tarjeta en su cuaderno. Para cada distractor el equipo dice si no está en el texto o si es verdad y "
-     "no responde. Tres minutos de defensa por equipo."),
+     f"Equipos de tres con las seis preguntas que no se hicieron en clase ({', '.join(cita_libro(4, n) for n in (5, 6, 8, 10, 12, 15))}), "
+     "con el libro abierto en las dos páginas. Cada integrante se hace dueño de dos y escribe al margen la "
+     "frase del texto que responde. En el relevo, cada dueño lee la pregunta, la palabra ancla y la frase del "
+     "texto; los otros dos resuelven esa pregunta en su libro. Para cada distractor el equipo dice si no está "
+     "en el texto o si es verdad y no responde. Tres minutos de defensa por equipo. " + _CONST),
  5: ("La prueba en la mano", 20,
-     "Equipos de tres con las seis tarjetas que no se hicieron en clase (2, 8, 10, 11, 14 y 16). Cada "
-     "integrante se hace dueño de dos y las llena en su cuaderno: lo que se infiere y la frase del texto "
-     "que lo prueba, copiada. En el relevo, cada dueño lee su frase y los otros dos llenan esa tarjeta en "
-     "su cuaderno. Gana la defensa que señale la frase exacta; si una respuesta no se puede señalar en el "
-     "texto, el equipo la tacha."),
+     f"Equipos de tres con las seis preguntas que no se hicieron en clase ({', '.join(cita_libro(5, n) for n in (2, 8, 10, 11, 14, 16))}), "
+     "con el libro abierto en los dos textos. Cada integrante se hace dueño de dos y escribe al margen lo que "
+     "se infiere y la frase del texto que lo prueba, copiada. En el relevo, cada dueño lee su frase y los "
+     "otros dos resuelven esa pregunta en su libro. Gana la defensa que señale la frase exacta; si una "
+     "respuesta no se puede señalar en el texto, el equipo la tacha. " + _CONST),
  6: ("El misterio de Baker Street", 20,
-     "Equipos de tres con el Bloque 3 del libro, «A Late Visitor» (tarjetas 17 a 24). Cinco minutos para "
-     "leer el texto entero y marcar su reloj: ¿en qué tiempo va el relato? Cada integrante se hace dueño de "
-     "dos o tres espacios y los llena en su cuaderno; en el relevo, los otros llenan esas tarjetas en el "
-     "suyo. Tres tarjetas tienen Corrección EDUCATE (17, 20 y 23): el equipo escribe cómo diría la oración "
-     "un hablante. Tres minutos de defensa por equipo."),
+     f"Equipos de tres con el Bloque 3 del libro, «A Late Visitor» (las preguntas 17 a 24 de este planeador, que en el "
+     f"libro son los espacios 1 a 8 del bloque; libro p. 470), con el libro abierto. Cinco minutos para leer el texto "
+     "entero y marcar su reloj: ¿en qué tiempo va el relato? Cada integrante se hace dueño de dos o tres "
+     "espacios; en el relevo, los otros resuelven esos espacios en su libro. En tres espacios el libro tiene un "
+     "problema (17, 20 y 23 de este planeador; ver el aviso de esta hoja): lo dices tú al abrir el reto, sin dar la "
+     "clave, y el equipo escribe cómo diría la oración un hablante. Tres minutos de defensa por equipo. " + _CONST),
 }
 
 
@@ -1032,9 +1059,9 @@ def h1():
     nr = sum(len(r["reto"]) for r in REPARTO.values())
     nk = sum(len(ns) for r in REPARTO.values() for ns, _, _ in r["casa"])
     cif = [(str(AREA_PAGS[1] - AREA_PAGS[0] + 1), "páginas del cuaderno\\ncon portada y simulacro", ING),
-           ("127", "preguntas del libro,\\nuna tarjeta cada una", ING),
-           (str(nc), "en clase,\\ndiez por misión", "#1F4E8C"), (str(nr), "en el reto\\ndel corte", MORADO),
-           (str(nk), "para la casa,\\ncon ronda de claves", ORO), ("24", "preguntas tipo\\nSaber 11", ROJO)]
+           ("127", "preguntas en el libro,\\n%d con tarjeta" % nc, ING),
+           (str(nc), "en clase,\\ndiez por misión", "#1F4E8C"), (str(nr), "en el reto, con\\nel libro abierto", MORADO),
+           (str(nk), "para la casa, en\\nel libro, con ronda", ORO), ("24", "preguntas tipo\\nSaber 11", ROJO)]
     an2 = (CW - 5 * 16) / 6
     for i, (v, l, c) in enumerate(cif):
         x = M + i * (an2 + 16)
@@ -1045,13 +1072,16 @@ def h1():
             b.append(T(x + 36, y + 98 + j * 26, [ln], 19, GRAY))
     y += 140 + 30
     y = nota(b, M, y, CW,
-        "El cuaderno trabaja todas las preguntas del libro, y con el reparto fijo de la clase no caben: la "
-        "Misión 3 trae 40. Por eso cada misión tiene tres destinos, y la hoja de cada clase dice cuáles "
-        "tarjetas van a cada uno. EN CLASE, diez tarjetas representativas, con las cuatro subestrategias y "
-        "con los sellos. EN EL RETO DEL CORTE, un texto o un grupo completo del libro, en relevo por equipos: "
-        "cada uno deja esas tarjetas llenas en su propio cuaderno. EN LA CASA, lo que queda, y se revisa con "
-        "una ronda de claves de cinco minutos al comenzar la clase siguiente: cada uno marca con otro color "
-        "lo que falló y escribe al lado la pista que no vio. La Misión 2 cabe entera en clase.",
+        "El libro trae 127 preguntas, y con el reparto fijo de la clase no caben: la Misión 3 trae 40. El "
+        "cuaderno trabaja diez por misión, como en las demás áreas, cada una con su tarjeta y su instrumento. "
+        "Por eso cada misión tiene tres destinos, y la hoja de cada clase dice cuáles preguntas van a cada uno. "
+        "EN CLASE, diez tarjetas representativas, con las cuatro subestrategias y con los sellos: son las únicas "
+        "que están en el cuaderno. EN EL RETO DEL CORTE, un texto o un grupo completo del libro, en relevo por "
+        "equipos, con el libro abierto en esas preguntas y la misma estrategia: cada uno deja su constancia al "
+        "margen del libro y en la franja «palabras que me frenaron» de su hoja. EN LA CASA, lo que queda, también "
+        "en el libro, y se revisa con una ronda de claves de cinco minutos al comenzar la clase siguiente: cada "
+        "uno marca con otro color lo que falló y escribe al lado la pista que no vio. La Misión 2 cabe entera "
+        "en clase.",
         ORO, ORO_BG, ORO_LN, "Las preguntas que no caben en clase", 23) + 28
     y = nota(b, M, y, CW,
         "No necesitas hablar inglés con fluidez. La segunda hoja de cada clase trae los cuatro conceptos que "
@@ -1063,8 +1093,8 @@ def h1():
         VERDE, VERDE_BG, VERDE_LN, "Si Inglés no es tu fuerte", 23) + 28
     y = seccion(b, y, "Lo que la coordinación revisa, sin haber entrado a la clase",
         "Tres cuadernos al azar. No se mira si la respuesta está buena: se mira si el instrumento está lleno.")
-    rev = ["El instrumento está lleno en las diez tarjetas de clase y en las del reto, acertadas o no.",
-           "Las tarjetas de la casa están llenas y marcadas con otro color en la ronda de claves.",
+    rev = ["El instrumento está lleno en las diez tarjetas de clase, acertadas o no; el reto deja su constancia en el renglón.",
+           "La tarea de la casa está resuelta en el libro, con la pista al margen y marcada con otro color en la ronda.",
            "Las «Corrección EDUCATE» y los sellos «Alto» tienen escrito lo que pide la tarjeta.",
            "Las dos caritas de la clase están marcadas y la clase está anotada en la portada del área."]
     b.append(rect(M, y, CW, 34 + len(rev) * 50, "white", r=18, stroke=ING_LN, sw=2))
@@ -1078,8 +1108,8 @@ def h1():
     y = seccion(b, y, "La ronda de claves, paso a paso · cinco minutos",
         "Abre las clases 2, 4, 5, 6 y 8, dentro de los 15 minutos de la activación. La guía de clase trae las "
         "claves de la tarea en una diapositiva, ocultas hasta que presiones «Revelar».")
-    pasos = [("1", "Cuaderno abierto en la tarea y un color distinto del lápiz en la mano."),
-             ("2", "Revelas las claves; cada uno pone una chulita o una X junto al «marco al final» de cada tarjeta."),
+    pasos = [("1", "Libro abierto en la tarea y un color distinto del lápiz en la mano."),
+             ("2", "Revelas las claves; cada uno pone una chulita o una X junto a cada pregunta, en su libro."),
              ("3", "Junto a cada X escribe la pista que no vio: la palabra del texto que decidía."),
              ("4", "Manos arriba por tarjeta: la más fallada se explica en un minuto; las demás, a tu registro.")]
     an = (CW - 3 * 16) / 4
@@ -1103,7 +1133,8 @@ def h2():
                  derecha=str(AREA_PAGS[1] - AREA_PAGS[0] + 1), dsub=f"páginas · {AREA_PAGS[0]} a {AREA_PAGS[1]}")
     y = seccion(b, y, "Qué se ve en cada sábado y adónde va cada tarjeta",
         "Seis clases de contenido, una por misión, y dos para el simulacro del área. Cada misión es una parte "
-        "del examen. El número de clases es fijo: no se recorta aunque una misión tenga 40 preguntas.")
+        "del examen. El número de clases es fijo: no se recorta aunque una misión tenga 40 preguntas. Solo las "
+        "diez de clase tienen tarjeta en el cuaderno; el reto y la casa se hacen en el libro.")
     colx = [M, M + 104, M + 560, M + 900, M + 1180, M + 1560]
     y = encabezado_tabla(b, y, list(zip(colx, ["CLASE", "QUÉ SE TRABAJA", "EN CLASE", "EN EL RETO",
                                                 "PARA LA CASA · RONDA", "ENTRENAMIENTO"])), 54)
@@ -1124,7 +1155,7 @@ def h2():
             cl = nums(r["clase"])
             b.append(T(colx[2] + 20, y + 76, [cl if tw(cl, 18) < 300 else "ver la hoja de la clase"], 18, GRAY))
             if r["reto"]:
-                b.append(T(colx[3] + 20, y + 46, [f"{len(r['reto'])} tarjetas"], 22, MORADO, weight="700"))
+                b.append(T(colx[3] + 20, y + 46, [f"{len(r['reto'])} del libro"], 22, MORADO, weight="700"))
                 b.append(T(colx[3] + 20, y + 76, [nums(r["reto"]) if tw(nums(r["reto"]), 18) < 250
                                                   else "texto 4, menos 36 y 38"], 18, GRAY))
             else:
@@ -1133,7 +1164,7 @@ def h2():
             if r["casa"]:
                 tot = sum(len(ns) for ns, _, _ in r["casa"])
                 rev = " · ".join(str(c_) for _, c_, _ in r["casa"])
-                b.append(T(colx[4] + 20, y + 46, [f"{tot} tarjetas"], 22, ORO, weight="700"))
+                b.append(T(colx[4] + 20, y + 46, [f"{tot} del libro"], 22, ORO, weight="700"))
                 b.append(T(colx[4] + 20, y + 76, [f"ronda en la clase {rev}" if len(r["casa"]) == 1
                                                   else f"un texto por semana · clases {rev}"], 18, GRAY))
             else:
@@ -1143,10 +1174,10 @@ def h2():
             b.append(T(colx[5] + 20, y + 76, [f"páginas {i1} y {i2}"], 18, GRAY))
         else:
             ron = ronda_de(8)
-            b.append(T(colx[2] + 20, y + 60, ["condiciones de examen" if n == 7 else "6 por estudiante"],
+            b.append(T(colx[2] + 20, y + 60, ["condiciones de examen" if n == 7 else "3 errores por estudiante"],
                        21, GRAY))
             b.append(T(colx[4] + 20, y + 60, ["—" if n == 7 else f"ronda: tarea de la Misión {ron[0][0]}"], 21, GRAY))
-            b.append(T(colx[5] + 20, y + 60, ["no está en el cuaderno" if n == 7 else f"páginas {SIM}"],
+            b.append(T(colx[5] + 20, y + 60, ["no está en el cuaderno" if n == 7 else f"página {SIM}"],
                        21, GRAY))
         y += alto + 10
     y += 24
@@ -1244,7 +1275,7 @@ AVISOS_EN_B = set()                # las misiones cuyos avisos no caben en la pr
 def _avisos(b, y, mis):
     av = AVISOS.get(mis, [])
     y = seccion(b, y, "Lo que tienes que saber del libro antes de entrar",
-        "Salió de resolver las preguntas una por una. «Corrección» es lo que el cuaderno ya corrige en la tarjeta.")
+        "Salió de resolver las preguntas una por una. «Corrección»: la tarjeta la corrige (clase) o la dices tú (reto y casa).")
     for preg, sev, que, hacer in av:
         c, bg, ln = SEV_ING[sev]
         texto = que + "  →  " + hacer
@@ -1282,8 +1313,8 @@ def hoja_clase(mis):
         b.append(T(x + 38, y + 40, [f"SUBESTRATEGIA {i+1}"], 16, cols[i], weight="700", ls=1.3))
         parrafo_j(b, x + 38, y + 50, e, an - 60, 23, INK, weight="700", lh=32)
         en_clase = [p for p in por[e] if p in r["clase"]]
-        txt = f"{len(por[e])} tarjetas · en clase: {nums(en_clase)}"
-        b.append(T(x + 38, y + alt - 22, [txt if tw(txt, 18) < an - 60 else f"{len(por[e])} tarjetas · "
+        txt = f"{len(por[e])} en el libro · en clase: {nums(en_clase)}"
+        b.append(T(x + 38, y + alt - 22, [txt if tw(txt, 18) < an - 60 else f"{len(por[e])} en el libro · "
                                           f"{len(en_clase)} en clase"], 18, GRAY))
     y += alt + 24
     y = nota(b, M, y, CW, d["instala"], ORO, ORO_BG, ORO_LN, "Lo que tienes que instalar antes del taller", 23) + 22
@@ -1332,9 +1363,9 @@ def hoja_clase(mis):
         b.append(T(cx[5] + 48, y + h / 2 + 9, [CLAVES[mis][p]], 24, c, weight="700", anchor="middle"))
         y += h + 5
     y += 20
-    y = seccion(b, y, f"Las claves de las {TOTAL_PREG[mis]} tarjetas de la misión",
-        "Resueltas a mano contra el libro. El color dice adónde va cada tarjeta. Las de la casa se revelan en "
-        "la ronda de claves de la clase siguiente, en la guía.")
+    y = seccion(b, y, f"Las claves de las {TOTAL_PREG[mis]} preguntas del libro en esta misión",
+        "Resueltas a mano contra el libro. El color dice adónde va cada pregunta: solo las de clase tienen tarjeta "
+        "en el cuaderno. Las de la casa se revelan en la ronda de claves de la clase siguiente, en la guía.")
     y = _chips_claves(b, y, mis) + 14
     if y + _alto_avisos(mis) <= TOPE:
         y = _avisos(b, y, mis)
@@ -1379,17 +1410,17 @@ def hoja_clase_b(mis):
         f"minutos por bloque y, entre bloques, las dinámicas E2, E3 y E4 (3')."
         + (f" Sello «Alto» en {'la tarjeta' if len(sel) == 1 else 'las tarjetas'} {nums(sel)}." if sel else "")
         + (f" Corrección EDUCATE en {' y '.join(corr)}." if corr else ""),
-        (f"Reto del corte «{RETOS[mis][0]}»: tarjetas {nums(r['reto'])} del libro, en relevo por equipos de tres "
-         f"(páginas {rango([pag_tarjeta(mis, n) for n in r['reto']])}). Cada uno las deja llenas en su cuaderno."
+        (f"Reto del corte «{RETOS[mis][0]}»: preguntas {cita_libro_lista(mis, r['reto'])}, en relevo por equipos de "
+         f"tres, con el LIBRO abierto (sin tarjeta) y la misma estrategia. Constancia: al margen del libro y en "
+         f"«palabras que me frenaron»."
          if r["reto"] else
          f"Reto del corte «{RETOS[mis][0]}»: seis frases nuevas; cada uno registra en su hoja."),
         f"Entrenamiento, páginas {i1} y {i2}. Cuatro preguntas tipo Saber 11, en silencio y con reloj."
         + (" Texto con erratas corregidas por EDUCATE; pendiente de decisión." if mis == 5 else ""),
         "Solo las falladas, con la pista que las resuelve. "
-        + ((f"Tarea: tarjetas {nums(r['casa'][0][0])} (páginas "
-            f"{rango([pag_tarjeta(mis, n) for n in r['casa'][0][0]])}); se revisan al comenzar la clase "
+        + ((f"Tarea, en el libro: preguntas {cita_libro_lista(mis, r['casa'][0][0])}; se revisan al comenzar la clase "
             f"{r['casa'][0][1]}." if len(r["casa"]) == 1 else
-            "Tarea en tres entregas, un texto por semana: " +
+            "Tarea en el libro, un texto por semana: " +
             "; ".join(f"{nums(ns)} (clase {c_})" for ns, c_, _ in r["casa"]) + ".")
            if r["casa"] else "Esta misión no deja tarea.")
         + f" Vocabulario, «lo que me llevo», carita de salida y la clase {mis} en la portada del área.",
@@ -1475,10 +1506,10 @@ def hoja_clase_b(mis):
 
 
 def h17():
-    """Clases 7 y 8 · el simulacro de EDUCATE y su socialización en el cuaderno (C7 y C8)."""
+    """Clases 7 y 8 · el simulacro de EDUCATE y su devolución (C7 y C8)."""
     b = svg_open()
-    y = cabecera(b, "Clases 7 y 8", "El simulacro de EDUCATE y su socialización en el cuaderno",
-                 derecha=str(C8["preguntas_cuaderno"]), dsub="preguntas caben en el cuaderno")
+    y = cabecera(b, "Clases 7 y 8", "El simulacro de EDUCATE y su devolución",
+                 derecha=str(C8["preguntas_cuaderno"]), dsub="filas en la hoja de respuestas")
     y = PS.hoja(b, y, C7, C8, ING, ING_BG, ING_LN, seccion, nota)
     pie(b, 17)
     svg_close(b, OUTP + "17.svg")
@@ -1513,8 +1544,9 @@ def h24():
     y = cabecera(b, "Cierre del área", "Las correcciones y los avisos del libro, juntos, y lo que hay que devolver",
                  derecha=str(total), dsub="avisos del libro")
     y = seccion(b, y, f"Los {len(graves)} avisos que tocan una clave, un dato o una tarjeta",
-        f"Para repasarlos antes de empezar el área. {ncorr} son «Corrección EDUCATE»: el cuaderno ya corrige el "
-        f"libro en la tarjeta, sin dar la clave. Los otros {total - len(graves)}, de «atención», están en la hoja "
+        f"Para repasarlos antes de empezar el área. {ncorr} son «Corrección EDUCATE»: en las preguntas de clase el "
+        f"cuaderno ya corrige el libro en la tarjeta, sin dar la clave; en las del reto y la casa, que no tienen "
+        f"tarjeta, la corrección la dices tú al abrir el libro. Los otros {total - len(graves)}, de «atención», están en la hoja "
         "de cada clase. Ninguno se le oculta al estudiante.")
     cx = [M, M + 330, M + 480]
     y = encabezado_tabla(b, y, list(zip(cx, ["DÓNDE", "SEVERIDAD", "QUÉ PASA"])), 46)
@@ -1531,7 +1563,7 @@ def h24():
     y += 22
     y = seccion(b, y, "Qué tienes que devolver al terminar el área")
     dev = [("Los seis registros de clase", "con nombres, no «algunos»"),
-           ("El conteo por familia de partes del simulacro", "el dato que decide el refuerzo"),
+           ("El conteo por parte del simulacro", "el dato que decide el refuerzo"),
            ("Las preguntas que no supiste responder", "y cómo las resolviste: van al reporte"),
            ("Las correcciones que el grupo discutió", "M3 (32 a 39) y M6 (17 a 23): van a la editorial"),
            ("Los avisos nuevos que encuentres", "la lista se hizo resolviendo, y seguro falta alguno")]

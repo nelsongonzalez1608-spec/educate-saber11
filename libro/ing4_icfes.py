@@ -183,7 +183,10 @@ QD = dict(est=4, f=F, e=INSTR, inst=ii4,
           o=["James Salter.", "Deborah Treisman.", "Nick Paumgarten."])
 
 
-def build(pages=(315, 320)):
+PAGINAS_NUEVAS = True      # v2: numeración del manifiesto
+
+
+def build(pages=paginas_manifiesto("ing4_i1", "ing4_i2")):
     return [hoja_icfes("ing4_i1", pages[0], QA, QB),
             hoja_icfes("ing4_i2", pages[1], QC, QD)]
 

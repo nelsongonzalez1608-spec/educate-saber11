@@ -158,10 +158,17 @@ def hoja(clave, ruta, pag=None):
 
 ORDEN = ["mate", "lc", "soc", "bio", "qui", "fis", "ing"]
 
+
+def cuaderno(claves=ORDEN):
+    """Las 7 hojas del cuaderno v2: libro/sim1_<área>.svg con su página real (paginas.paginas_simulacro)."""
+    import paginas
+    return [hoja(cl, OUT + f"sim1_{cl}.svg", pag=paginas.paginas_simulacro(cl)[0]) for cl in claves]
+
+
 if __name__ == "__main__":
     import render
-    claves = sys.argv[1:] or ORDEN
-    rutas = [hoja(cl, OUT + f"sim1_{cl}.svg") for cl in claves]
+    claves = [a for a in sys.argv[1:] if a != "--cuaderno"] or ORDEN
+    rutas = cuaderno(claves) if "--cuaderno" in sys.argv else [hoja(cl, OUT + f"sim1_{cl}.svg") for cl in claves]
     os.makedirs("/tmp/claude-0/simulacro", exist_ok=True)
     pdf = "/tmp/claude-0/simulacro/Simulacro_1p.pdf"
     render.unir(rutas, pdf)

@@ -219,7 +219,10 @@ QD = dict(est=4, comp="Gramática · conectores y cohesión", e=INSTR, o=["Becau
           datos=datos_222, inst=ii4)
 
 
-def build(pages=(337, 344)):
+PAGINAS_NUEVAS = True      # v2: numeración del manifiesto
+
+
+def build(pages=paginas_manifiesto("ing6_i1", "ing6_i2")):
     return [hoja_icfes("ing6_i1", pages[0], QA, QB),
             hoja_icfes("ing6_i2", pages[1], QC, QD)]
 

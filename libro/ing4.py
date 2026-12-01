@@ -1,6 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """Inglés · Misión 4 · Parte 5 del ICFES · componente lectura · páginas 311–320.
+VERSIÓN 2 DEL CUADERNO (316 páginas): la misión trabaja 10 preguntas, como las demás áreas: las de la clase,
+plan_ing.REPARTO[4]["clase"] = [1, 2, 3, 4, 7, 9, 11, 13, 14, 16] (conservan su número del libro). Las otras 6 (reto y casa) ya no tienen tarjeta:
+se trabajan en el libro, con la misma estrategia. 5 hojas de taller de 2 tarjetas (ing4_t1…t5; páginas por manifiesto).
+La v1 (398 páginas) trabajaba las 16: todos los datos (Q, instrumentos) se conservan; solo cambia qué se construye (rama v1-398-paginas-rama).
+
 
 Versión 3 (7 nov 2026, decisión de Nelson): el cuaderno trabaja LAS 16 PREGUNTAS del libro, una
 tarjeta por pregunta, cada una con su subestrategia y su propio instrumento.
@@ -70,7 +75,9 @@ from ing_diario import correccion, ctx_ok
 
 configurar("Inglés", 4, "lectura",
            tema="Parte 5 · Lo que el texto dice, dato por dato",
-           prefijo="Subestrategia", n_hojas=8)
+           prefijo="Subestrategia", n_hojas=5)
+PAGINAS_NUEVAS = True      # v2: build() lee la numeración del manifiesto (construye.py no la traduce)
+CLASE = [1, 2, 3, 4, 7, 9, 11, 13, 14, 16]   # las 10 que entran al cuaderno (= plan_ing.REPARTO[4]["clase"])
 MORADO = "#5B3E96"
 EST = {1: ("La palabra ancla", EDU_AZUL),
        2: ("Cada cifra tiene dueño", EDU_ROJO),
@@ -759,10 +766,10 @@ Q = {1: _q(1, 1, 1, 1, "TWICE", "paso 1, el ancla", o1),
      16: _q(16, 2, 2, 8, "Nairo", "paso 2, aproximado", n16)}
 
 
-def build(pages=(311, 312, 313, 314, 316, 317, 318, 319)):
+def build(pages=paginas_manifiesto("ing4_t1", "ing4_t2", "ing4_t3", "ing4_t4", "ing4_t5")):
     out = []
-    for k in range(8):
-        out.append(hoja_taller(f"ing4_t{k + 1}", pages[k], k + 1, Q[2 * k + 1], Q[2 * k + 2]))
+    for k in range(5):
+        out.append(hoja_taller(f"ing4_t{k + 1}", pages[k], k + 1, Q[CLASE[2 * k]], Q[CLASE[2 * k + 1]]))
     return out
 
 

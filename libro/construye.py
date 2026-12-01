@@ -20,7 +20,9 @@ import sys
 CODIGO = """
 import inspect, paginas, {m}
 viejas = inspect.signature({m}.build).parameters["pages"].default
-{m}.build(pages=tuple(paginas.nueva(p) for p in viejas))
+# v2: los módulos de Inglés traen ya la numeración nueva (PAGINAS_NUEVAS = True): se leen del manifiesto
+nuevas = tuple(viejas) if getattr({m}, "PAGINAS_NUEVAS", False) else tuple(paginas.nueva(p) for p in viejas)
+{m}.build(pages=nuevas)
 """
 
 malos = []

@@ -44,9 +44,9 @@ PSI = "#5B3E96"
 # 398 en total. Es el de libro/paginas.py; si el mapa cambia, se cambia allá y aquí.
 N_AP = 6
 P_METAS = 3
-MAPA = [("Apertura", "1–6", None), ("Matemáticas", "7–59", 0), ("Lectura Crítica", "60–112", 1),
-        ("Sociales y Ciudadanas", "113–165", 2), ("Biología", "166–214", 3), ("Química", "215–263", 4),
-        ("Física", "264–312", 5), ("Inglés", "313–395", 6), ("Cierre", "396–398", None)]
+MAPA = [("Apertura", "1–6", None), ("Matemáticas", "7–50", 0), ("Lectura Crítica", "51–94", 1),
+        ("Sociales y Ciudadanas", "95–138", 2), ("Biología", "139–182", 3), ("Química", "183–226", 4),
+        ("Física", "227–270", 5), ("Inglés", "271–314", 6), ("Cierre", "315–316", None)]   # v2 (316 páginas)
 
 
 def indice():

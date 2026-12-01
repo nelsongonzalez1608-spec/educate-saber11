@@ -904,7 +904,27 @@ def cuaderno(claves=ORDEN):
     return rutas
 
 
-if __name__ == "__main__" and "--cuaderno" in sys.argv:
+def cuadernillo(claves=ORDEN):
+    """VERSIÓN 2: las hojas de análisis pregunta por pregunta (las de la v1) salen del cuaderno y forman la «Guía del
+    simulacro», un cuadernillo aparte por área, con su propia numeración (G1, G2…). Escribe libro/guia_sim_<área>_NN.svg."""
+    rutas = {}
+    for cl in claves:
+        rs = []
+        for p in range(1, 2 * HOJAS[cl] + 1):
+            rs.append(hoja(cl, p, OUT + f"guia_sim_{cl}_{p:02d}.svg", pag=f"G{p}"))
+        rutas[cl] = rs
+    return rutas
+
+
+if __name__ == "__main__" and "--cuadernillo" in sys.argv:
+    import render
+    rs = cuadernillo([a for a in sys.argv[1:] if a != "--cuadernillo"] or ORDEN)
+    os.makedirs("/home/user/educate-saber11/entregables/guia_simulacro", exist_ok=True)
+    for cl, lista in rs.items():
+        f = f"/home/user/educate-saber11/entregables/guia_simulacro/Guia_del_simulacro_{cl}.pdf"
+        render.unir(lista, f)
+        print(f, len(lista), "páginas")
+elif __name__ == "__main__" and "--cuaderno" in sys.argv:
     rutas = cuaderno([a for a in sys.argv[1:] if a != "--cuaderno"] or ORDEN)
     print(len(rutas), "hojas de simulacro:", os.path.basename(rutas[0]), "…", os.path.basename(rutas[-1]))
 elif __name__ == "__main__":

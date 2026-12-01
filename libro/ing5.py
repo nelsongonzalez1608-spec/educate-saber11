@@ -1,6 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """Inglés · Misión 5 · Parte 6 del ICFES · componente lectura · páginas 321–330.
+VERSIÓN 2 DEL CUADERNO (316 páginas): la misión trabaja 10 preguntas, como las demás áreas: las de la clase,
+plan_ing.REPARTO[5]["clase"] = [1, 3, 4, 5, 6, 7, 9, 12, 13, 15] (conservan su número del libro). Las otras 6 (reto y casa) ya no tienen tarjeta:
+se trabajan en el libro, con la misma estrategia. 5 hojas de taller de 2 tarjetas (ing5_t1…t5; páginas por manifiesto).
+La v1 (398 páginas) trabajaba las 16: todos los datos (Q, instrumentos) se conservan; solo cambia qué se construye (rama v1-398-paginas-rama).
+
 
 Libro fuente: «PRUEBA DE CAMPO MISIÓN 5» de Inglés (fuente_libro/INGLÉS), páginas 456–459.
 Comprensión inferencial: leer lo que el texto deja entender. Dos textos: «Why Photosynthesis
@@ -72,7 +77,9 @@ from taller_base import *
 
 configurar("Inglés", 5, "lectura",
            tema="Parte 6 · Leer entre líneas, con la prueba en la mano",
-           nota="LO QUE SUBRAYÉ EN EL TEXTO", prefijo="Subestrategia", n_hojas=8)
+           nota="LO QUE SUBRAYÉ EN EL TEXTO", prefijo="Subestrategia", n_hojas=5)
+PAGINAS_NUEVAS = True      # v2: build() lee la numeración del manifiesto (construye.py no la traduce)
+CLASE = [1, 3, 4, 5, 6, 7, 9, 12, 13, 15]   # las 10 que entran al cuaderno (= plan_ing.REPARTO[5]["clase"])
 MORADO = "#5B3E96"
 EST = {1: ("Lo que el texto deja entender", EDU_AZUL),
        2: ("Para qué lo pone el autor", EDU_ROJO),
@@ -931,10 +938,10 @@ Q = {1: dict(n=1, est=1, pag=457, ctx=f"{B1} 1 del libro · de qué depende la v
               comp="Lectura · contraste implícito", inst=i16)}
 
 
-def build(pages=(321, 322, 323, 324, 326, 327, 328, 329)):
+def build(pages=paginas_manifiesto("ing5_t1", "ing5_t2", "ing5_t3", "ing5_t4", "ing5_t5")):
     out = []
-    for k in range(8):
-        out.append(hoja_taller(f"ing5_t{k + 1}", pages[k], k + 1, Q[2 * k + 1], Q[2 * k + 2]))
+    for k in range(5):
+        out.append(hoja_taller(f"ing5_t{k + 1}", pages[k], k + 1, Q[CLASE[2 * k]], Q[CLASE[2 * k + 1]]))
     return out
 
 

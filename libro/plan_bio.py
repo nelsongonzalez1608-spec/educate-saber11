@@ -118,7 +118,7 @@ BASE = {m: PG.nueva(b) for m, b in BASE_VIEJA.items()}
 PORTADA = PG.nueva(139)
 AREA_PAGS = PG.rango_area("bio")
 SIMULACRO_PAGS = PG.paginas_simulacro("bio")
-SIM = f"{SIMULACRO_PAGS[0]} a {SIMULACRO_PAGS[-1]}"
+SIM = str(SIMULACRO_PAGS[0])
 
 
 def _pags(m):
@@ -133,22 +133,23 @@ CLASES = [
     (5, "Momento 5 · Entorno biológico · herencia", f"páginas {_pags(5)} del cuaderno"),
     (6, "Momento 6 · Entorno biológico · cierre del área", f"páginas {_pags(6)} del cuaderno"),
     (None, "Simulacro del área", "el simulacro que aplica EDUCATE, en condiciones de examen"),
-    (None, "Socialización del simulacro", f"hojas de simulacro del cuaderno, páginas {SIM}"),
+    (None, "Devolución del simulacro", f"«Mi simulacro» del cuaderno, página {SIM}"),
 ]
 
-# Clases 7 y 8 (decisión de Nelson, 10 nov): el simulacro es una prueba que escoge EDUCATE y no está en
-# el cuaderno; la clase 8 socializa sus preguntas en las hojas de simulacro. C7 y C8: plan_simulacro.py.
+# Clases 7 y 8 (decisión de Nelson, 10 nov; v2 del 1 dic): el simulacro es una prueba que escoge EDUCATE y no
+# está en el cuaderno; el cuaderno trae UNA página de simulacro (hoja de respuestas, resultados y tres errores).
+# La clase 8 es la devolución con las claves a la vista. C7 y C8: plan_simulacro.py.
 import plan_simulacro as PS
-C7, C8 = PS.datos("bio", conteo="competencia (UC, EF, IN)", dinamica=dict(
+C7, C8 = PS.datos("bio", dinamica=dict(
     nombre="Lo que sí y lo que no", formato="en parejas",
-    pasos=["Parejas con la segunda pregunta asignada. A dice en voz alta lo que cambia (la variable o el "
+    pasos=["Parejas con el segundo de sus tres errores, la pregunta a la vista. A dice en voz alta lo que cambia (la variable o el "
            "dato que manda) y en qué escala pasa.",
            "B propone a propósito una conclusión que dice más de lo que los datos permiten.",
-           "A la corta: dice qué parte sí sostienen los datos y cuál no alcanza, y lo escribe en «lo que sí "
-           "concluyo» y «lo que no alcanza».",
-           "Cambian de papel para el tacho: cada opción descartada lleva la razón que dan los datos."],
-    entrena="Separar lo que los datos permiten concluir de lo que se les agrega. Son las piezas «lo que "
-            "cambia», «lo que sí concluyo» y «lo que no alcanza» del esquema."))
+           "A la corta: dice qué parte sí sostienen los datos y cuál no alcanza, y lo anota en borrador.",
+           "Cambian de papel con el mismo error. Cada uno escribe en la tarjeta de SU error, en «lo que hago "
+           "distinto», cómo separará lo que los datos dicen de lo que no."],
+    entrena="Separar lo que los datos permiten concluir de lo que se les agrega: lo que cambia, lo que sí se "
+            "concluye y lo que no alcanza. Es lo que cada uno lleva a «lo que hago distinto» de su tarjeta."))
 
 LIBRO = {1: (72, 75), 2: (83, 85), 3: (94, 97), 4: (104, 107), 5: (116, 119), 6: (127, 130)}
 # Página del libro de cada pregunta: «la lees en tu libro, página N» (Q[n]["pag"] de bioN.py).
@@ -1144,8 +1145,8 @@ def h2():
             b.append(T(colx[4] + 20, y + 76, [f"páginas {BASE[mis]+2} y {BASE[mis]+6}"], 19, GRAY))
         else:
             b.append(T(colx[2] + 20, y + 58, ["UC · EF · IN"], 23, GRAY))
-            b.append(T(colx[3] + 20, y + 58, ["condiciones de examen" if n == 7 else "6 por estudiante"], 22, GRAY))
-            b.append(T(colx[4] + 20, y + 58, ["no está en el cuaderno" if n == 7 else f"páginas {SIM}"], 22, GRAY))
+            b.append(T(colx[3] + 20, y + 58, ["condiciones de examen" if n == 7 else "3 errores por estudiante"], 22, GRAY))
+            b.append(T(colx[4] + 20, y + 58, ["no está en el cuaderno" if n == 7 else f"página {SIM}"], 22, GRAY))
         y += alto + 10
     y += 24
     y = seccion(b, y, "Las 24 estrategias del área, misión por misión",
@@ -1385,10 +1386,10 @@ def hoja_clase_b(mis):
 
 
 def h17():
-    """Clases 7 y 8 · el simulacro de EDUCATE y su socialización en el cuaderno (C7 y C8)."""
+    """Clases 7 y 8 · el simulacro de EDUCATE y su devolución (C7 y C8)."""
     b = svg_open()
-    y = cabecera(b, "Clases 7 y 8", "El simulacro de EDUCATE y su socialización en el cuaderno",
-                 derecha=str(C8["preguntas_cuaderno"]), dsub="preguntas caben en el cuaderno")
+    y = cabecera(b, "Clases 7 y 8", "El simulacro de EDUCATE y su devolución",
+                 derecha=str(C8["preguntas_cuaderno"]), dsub="filas en la hoja de respuestas")
     PS.hoja(b, y, C7, C8, BIO, BIO_BG, BIO_LN, seccion, nota)
     pie(b, 17)
     svg_close(b, OUTP + "17.svg")

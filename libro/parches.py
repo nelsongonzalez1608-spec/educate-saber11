@@ -6,7 +6,7 @@ Las páginas de misión de Matemáticas, Lectura Crítica y Sociales M1–M2 tra
 (no hay módulo que regenerar). Para corregir una frase de esas páginas se tapa con el color del fondo que tiene alrededor y
 se escribe la corrección encima, con la misma letra, tamaño y color (pdfplumber da los tres). También sirve para subrayar.
 
-    python3 parches.py                  # aplica PARCHES a entregables/Cuaderno_Saber11_completo_398_paginas.pdf
+    python3 parches.py                  # aplica PARCHES a entregables/Cuaderno_Saber11_completo_316_paginas.pdf
 arma_pdf.py lo llama al final, así que los parches sobreviven a un rearmado.
 
 PARCHES: (página, texto viejo, texto nuevo, ocurrencia) · ocurrencia None = todas · texto nuevo None = solo subrayar.
@@ -21,7 +21,7 @@ import pikepdf
 from PIL import Image
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
-COMPLETO = os.path.join(RAIZ, "entregables", "Cuaderno_Saber11_completo_398_paginas.pdf")
+COMPLETO = os.path.join(RAIZ, "entregables", "Cuaderno_Saber11_completo_316_paginas.pdf")
 
 PARCHES = [
     # Matemáticas
@@ -29,11 +29,11 @@ PARCHES = [
     (19, "página 282", "página 283", 1),                       # pregunta 8 de M2 (la 7 sí está en la 282)
     (25, "78,5 es el área en metros cuadrados", "78,5 es un cuarto del área total", None),
     # Lectura Crítica
-    (70, "cuatro preguntas seguidas", "tres preguntas seguidas", None),
-    (81, "transgrede", None, None),                            # el enunciado pide la «palabra subrayada»
+    (61, "cuatro preguntas seguidas", "tres preguntas seguidas", None),
+    (72, "transgrede", None, None),                            # el enunciado pide la «palabra subrayada»
     # Sociales
-    (124, "página 99", "página 116", None),
-    (124, "más no", "mas no", None),
+    (106, "página 99", "página 116", None),
+    (106, "más no", "mas no", None),
 ]
 
 

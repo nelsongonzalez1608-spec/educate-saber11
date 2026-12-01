@@ -213,7 +213,10 @@ QD = dict(est=4, comp="Pragmático · Parte 2", e="¿Dónde puede ver este aviso
           datos=aviso(["New Toys: Green", "monsters, angry dolls,", "and black helicopters"]), inst=ii4)
 
 
-def build(pages=(274, 281)):
+PAGINAS_NUEVAS = True      # v2: numeración del manifiesto
+
+
+def build(pages=paginas_manifiesto("ing1_i1", "ing1_i2")):
     return [hoja_icfes("ing1_i1", pages[0], QA, QB),
             hoja_icfes("ing1_i2", pages[1], QC, QD)]
 

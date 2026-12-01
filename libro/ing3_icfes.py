@@ -194,7 +194,10 @@ QD = dict(est=4, comp=comp(4), f=F, e=INSTR, inst=ii4,
           o=["While", "Except", "Because"])
 
 
-def build(pages=(299, 310)):
+PAGINAS_NUEVAS = True      # v2: numeración del manifiesto
+
+
+def build(pages=paginas_manifiesto("ing3_i1", "ing3_i2")):
     return [hoja_icfes("ing3_i1", pages[0], QA, QB),
             hoja_icfes("ing3_i2", pages[1], QC, QD)]
 

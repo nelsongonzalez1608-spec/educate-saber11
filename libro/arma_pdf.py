@@ -31,7 +31,7 @@ páginas de misión de las 1–110 entregadas se componen como arriba (leyendo s
     python3 cierre_b.py                    # cierre (396–397) y mensaje final (398)
     python3 apertura_b.py                  # apertura (1–6; la página 4 anida bio2_t4)
     python3 arma_pdf.py
-    → entregables/Cuaderno_Saber11_completo_398_paginas.pdf y Cuaderno_01_… a Cuaderno_09_…
+    → entregables/Cuaderno_Saber11_completo_316_paginas.pdf y Cuaderno_01_… a Cuaderno_09_…
 """
 import json
 import os
@@ -222,16 +222,16 @@ def _pagina_por_recorte(nuevo, orig, svg, p_vieja, tmp):
 
 # ───────── armado final · 398 páginas (10 nov 2026) ─────────
 ENT = os.path.join(RAIZ, "entregables")
-COMPLETO = os.path.join(ENT, "Cuaderno_Saber11_completo_398_paginas.pdf")
+COMPLETO = os.path.join(ENT, "Cuaderno_Saber11_completo_316_paginas.pdf")
 PARTES = [("Cuaderno_01_Apertura_p1-6.pdf", 1, 6),
-          ("Cuaderno_02_Matematicas_p7-59.pdf", 7, 59),
-          ("Cuaderno_03_LecturaCritica_p60-112.pdf", 60, 112),
-          ("Cuaderno_04_Sociales_p113-165.pdf", 113, 165),
-          ("Cuaderno_05_Biologia_p166-214.pdf", 166, 214),
-          ("Cuaderno_06_Quimica_p215-263.pdf", 215, 263),
-          ("Cuaderno_07_Fisica_p264-312.pdf", 264, 312),
-          ("Cuaderno_08_Ingles_p313-395.pdf", 313, 395),
-          ("Cuaderno_09_Cierre_p396-398.pdf", 396, 398)]
+          ("Cuaderno_02_Matematicas_p7-50.pdf", 7, 50),
+          ("Cuaderno_03_LecturaCritica_p51-94.pdf", 51, 94),
+          ("Cuaderno_04_Sociales_p95-138.pdf", 95, 138),
+          ("Cuaderno_05_Biologia_p139-182.pdf", 139, 182),
+          ("Cuaderno_06_Quimica_p183-226.pdf", 183, 226),
+          ("Cuaderno_07_Fisica_p227-270.pdf", 227, 270),
+          ("Cuaderno_08_Ingles_p271-314.pdf", 271, 314),
+          ("Cuaderno_09_Cierre_p315-316.pdf", 315, 316)]
 
 
 def armar(dest=COMPLETO):

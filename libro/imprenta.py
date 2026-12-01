@@ -5,7 +5,7 @@
 Especificaciones de la litografía (Nelson, 9 nov · tablero/decisiones.csv): carta, pegado como un
 libro (lomo encolado), doble cara, sangrado de 3 mm con marcas de corte, CMYK y PDF/X.
 
-Qué hace, a partir de entregables/Cuaderno_Saber11_completo_398_paginas.pdf (solo lo lee):
+Qué hace, a partir de entregables/Cuaderno_Saber11_completo_316_paginas.pdf (solo lo lee):
 
   1. LOMO. Cada página entra como Form XObject (vectores y fuentes intactos), escalada a ESCALA y
      corrida hacia afuera para que entre la tinta y el corte del lado del lomo queden LOMO_CM:
@@ -46,7 +46,7 @@ import time
 import pikepdf
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
-FUENTE = os.path.join(RAIZ, "entregables", "Cuaderno_Saber11_completo_398_paginas.pdf")
+FUENTE = os.path.join(RAIZ, "entregables", "Cuaderno_Saber11_completo_316_paginas.pdf")
 SALIDA = os.path.join(RAIZ, "entregables", "imprenta")
 PERFIL = "/usr/share/color/icc/ghostscript/default_cmyk.icc"   # Artifex CMYK SWOP (estucado)
 PERFIL_NOMBRE = "Artifex CMYK SWOP (Ghostscript) · reemplazar por el de la litografía"
@@ -64,24 +64,24 @@ TINTA_ARR, TINTA_ABJ = 14 * U, 65 * U      # blanco arriba y abajo de la tinta (
 # la misma paridad que la página real, para que el lomo quede del lado que quedará en el libro.
 PRUEBA = [
     (1, "Portada del cuaderno · azul a sangre · logo raster"),
-    (178, "Taller de Biología con letra pequeña (la que más texto ≤ 14 unidades tiene)"),
+    (168, "Taller de Biología con letra pequeña (la que más texto ≤ 14 unidades tiene)"),
     (3, "Apertura · tablero de metas"),
     (30, "Matemáticas con figura (triángulo y tabla) · Misión 4"),
     (7, "Portada de área · Matemáticas"),
-    (370, "Entrenamiento ICFES de Inglés · el texto más largo del cuaderno"),
-    (103, "Simulacro de Lectura Crítica"),
-    (396, "Cierre · después del examen"),
-    (313, "Portada de área · Inglés (franja turquesa a sangre)"),
-    (398, "Mensaje final"),
+    (300, "Entrenamiento ICFES de Inglés · el texto más largo del cuaderno"),
+    (94, "Simulacro de Lectura Crítica"),
+    (315, "Cierre · después del examen"),
+    (271, "Portada de área · Inglés (franja turquesa a sangre)"),
+    (316, "Mensaje final"),
 ]
 
 
 # Páginas con color hasta el borde (20-21 nov): la portada (azul entero) y las 7 portadas de área (franja de 860
 # unidades arriba). La página se sigue escalando y corriendo por el lomo, así que el color se pinta además DEBAJO,
 # hasta el sangrado: (color, alto de la franja en unidades del SVG; None = la página entera).
-HERO = 860
-FONDOS = {1: ("#242478", None), 7: ("#1F4E8C", HERO), 60: ("#A82424", HERO), 113: ("#C9821B", HERO),
-          166: ("#30843C", HERO), 215: ("#0F7A68", HERO), 264: ("#5C7A1E", HERO), 313: ("#1BA0A8", HERO)}
+HERO = 960
+FONDOS = {1: ("#242478", None), 7: ("#1F4E8C", HERO), 51: ("#A82424", HERO), 95: ("#C9821B", HERO),
+          139: ("#30843C", HERO), 183: ("#0F7A68", HERO), 227: ("#5C7A1E", HERO), 271: ("#1BA0A8", HERO)}
 
 
 def _fondo(pagina, e, f, escala):
@@ -388,8 +388,8 @@ if __name__ == "__main__":
         n = len(pags)
         for f in ("rgb.pdf", "cmyk.pdf"):
             mb = os.path.getsize(os.path.join(d, f)) / 1e6
-            print(f"{f}: {mb:.1f} MB · {mb / n:.2f} MB por página → 398 páginas ≈ {mb / n * 398:.0f} MB")
-        print(f"{n} páginas en {time.time() - t:.0f} s → 398 ≈ {(time.time() - t) / n * 398 / 60:.0f} min")
+            print(f"{f}: {mb:.1f} MB · {mb / n:.2f} MB por página → 316 páginas ≈ {mb / n * 316:.0f} MB")
+        print(f"{n} páginas en {time.time() - t:.0f} s → 316 ≈ {(time.time() - t) / n * 316 / 60:.0f} min")
         shutil.rmtree(d)
         sys.exit()
     os.makedirs(SALIDA, exist_ok=True)

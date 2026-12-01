@@ -1,0 +1,3584 @@
+[
+ {
+  "svg": "ap_b_1",
+  "pagina": 1,
+  "pagina_anterior": null,
+  "area": "ap",
+  "mision": null,
+  "rol": "Apertura",
+  "titulo": "Portada del cuaderno"
+ },
+ {
+  "svg": "ap_b_2",
+  "pagina": 2,
+  "pagina_anterior": null,
+  "area": "ap",
+  "mision": null,
+  "rol": "Apertura",
+  "titulo": "Antes de la primera pregunta · Cuatro reglas que no cambian"
+ },
+ {
+  "svg": "ap_b_3",
+  "pagina": 3,
+  "pagina_anterior": null,
+  "area": "ap",
+  "mision": null,
+  "rol": "Apertura",
+  "titulo": "Ponle un número a tu meta · Mi tablero de metas"
+ },
+ {
+  "svg": "ap_b_4",
+  "pagina": 4,
+  "pagina_anterior": null,
+  "area": "ap",
+  "mision": null,
+  "rol": "Apertura",
+  "titulo": "Así se lee una hoja · Siete áreas, seis momentos, ocho clases"
+ },
+ {
+  "svg": "ap_b_5",
+  "pagina": 5,
+  "pagina_anterior": null,
+  "area": "ap",
+  "mision": null,
+  "rol": "Apertura",
+  "titulo": "Lo que pasa en tu cabeza"
+ },
+ {
+  "svg": "ap_b_6",
+  "pagina": 6,
+  "pagina_anterior": null,
+  "area": "ap",
+  "mision": null,
+  "rol": "Apertura",
+  "titulo": "Cómo leer este cuaderno (para la coordinación)"
+ },
+ {
+  "svg": "ap10_mate",
+  "pagina": 7,
+  "pagina_anterior": 10,
+  "area": "mate",
+  "mision": null,
+  "rol": "Portada de área",
+  "titulo": "Portada · Matemáticas"
+ },
+ {
+  "svg": "m1_t1",
+  "pagina": 8,
+  "pagina_anterior": 11,
+  "area": "mate",
+  "mision": 1,
+  "rol": "Taller",
+  "titulo": "Matemáticas · Misión 1 · Taller"
+ },
+ {
+  "svg": "m1_t2",
+  "pagina": 9,
+  "pagina_anterior": 12,
+  "area": "mate",
+  "mision": 1,
+  "rol": "Taller",
+  "titulo": "Matemáticas · Misión 1 · Taller"
+ },
+ {
+  "svg": "m1_i1",
+  "pagina": 10,
+  "pagina_anterior": 13,
+  "area": "mate",
+  "mision": 1,
+  "rol": "Entrenamiento ICFES",
+  "titulo": "Matemáticas · Misión 1 · Entrenamiento ICFES"
+ },
+ {
+  "svg": "m1_t3",
+  "pagina": 11,
+  "pagina_anterior": 14,
+  "area": "mate",
+  "mision": 1,
+  "rol": "Taller",
+  "titulo": "Matemáticas · Misión 1 · Taller"
+ },
+ {
+  "svg": "m1_t4",
+  "pagina": 12,
+  "pagina_anterior": 15,
+  "area": "mate",
+  "mision": 1,
+  "rol": "Taller",
+  "titulo": "Matemáticas · Misión 1 · Taller"
+ },
+ {
+  "svg": "m1_t5",
+  "pagina": 13,
+  "pagina_anterior": 16,
+  "area": "mate",
+  "mision": 1,
+  "rol": "Taller",
+  "titulo": "Matemáticas · Misión 1 · Taller"
+ },
+ {
+  "svg": "m1_i2",
+  "pagina": 14,
+  "pagina_anterior": 17,
+  "area": "mate",
+  "mision": 1,
+  "rol": "Entrenamiento ICFES",
+  "titulo": "Matemáticas · Misión 1 · Entrenamiento ICFES"
+ },
+ {
+  "svg": "m2_t1",
+  "pagina": 15,
+  "pagina_anterior": 18,
+  "area": "mate",
+  "mision": 2,
+  "rol": "Taller",
+  "titulo": "Matemáticas · Misión 2 · Taller"
+ },
+ {
+  "svg": "m2_t2",
+  "pagina": 16,
+  "pagina_anterior": 19,
+  "area": "mate",
+  "mision": 2,
+  "rol": "Taller",
+  "titulo": "Matemáticas · Misión 2 · Taller"
+ },
+ {
+  "svg": "m2_i1",
+  "pagina": 17,
+  "pagina_anterior": 20,
+  "area": "mate",
+  "mision": 2,
+  "rol": "Entrenamiento ICFES",
+  "titulo": "Matemáticas · Misión 2 · Entrenamiento ICFES"
+ },
+ {
+  "svg": "m2_t3",
+  "pagina": 18,
+  "pagina_anterior": 21,
+  "area": "mate",
+  "mision": 2,
+  "rol": "Taller",
+  "titulo": "Matemáticas · Misión 2 · Taller"
+ },
+ {
+  "svg": "m2_t4",
+  "pagina": 19,
+  "pagina_anterior": 22,
+  "area": "mate",
+  "mision": 2,
+  "rol": "Taller",
+  "titulo": "Matemáticas · Misión 2 · Taller"
+ },
+ {
+  "svg": "m2_t5",
+  "pagina": 20,
+  "pagina_anterior": 23,
+  "area": "mate",
+  "mision": 2,
+  "rol": "Taller",
+  "titulo": "Matemáticas · Misión 2 · Taller"
+ },
+ {
+  "svg": "m2_i2",
+  "pagina": 21,
+  "pagina_anterior": 24,
+  "area": "mate",
+  "mision": 2,
+  "rol": "Entrenamiento ICFES",
+  "titulo": "Matemáticas · Misión 2 · Entrenamiento ICFES"
+ },
+ {
+  "svg": "m3_t1",
+  "pagina": 22,
+  "pagina_anterior": 25,
+  "area": "mate",
+  "mision": 3,
+  "rol": "Taller",
+  "titulo": "Matemáticas · Misión 3 · Taller"
+ },
+ {
+  "svg": "m3_t2",
+  "pagina": 23,
+  "pagina_anterior": 26,
+  "area": "mate",
+  "mision": 3,
+  "rol": "Taller",
+  "titulo": "Matemáticas · Misión 3 · Taller"
+ },
+ {
+  "svg": "m3_i1",
+  "pagina": 24,
+  "pagina_anterior": 27,
+  "area": "mate",
+  "mision": 3,
+  "rol": "Entrenamiento ICFES",
+  "titulo": "Matemáticas · Misión 3 · Entrenamiento ICFES"
+ },
+ {
+  "svg": "m3_t3",
+  "pagina": 25,
+  "pagina_anterior": 28,
+  "area": "mate",
+  "mision": 3,
+  "rol": "Taller",
+  "titulo": "Matemáticas · Misión 3 · Taller"
+ },
+ {
+  "svg": "m3_t4",
+  "pagina": 26,
+  "pagina_anterior": 29,
+  "area": "mate",
+  "mision": 3,
+  "rol": "Taller",
+  "titulo": "Matemáticas · Misión 3 · Taller"
+ },
+ {
+  "svg": "m3_t5",
+  "pagina": 27,
+  "pagina_anterior": 30,
+  "area": "mate",
+  "mision": 3,
+  "rol": "Taller",
+  "titulo": "Matemáticas · Misión 3 · Taller"
+ },
+ {
+  "svg": "m3_i2",
+  "pagina": 28,
+  "pagina_anterior": 31,
+  "area": "mate",
+  "mision": 3,
+  "rol": "Entrenamiento ICFES",
+  "titulo": "Matemáticas · Misión 3 · Entrenamiento ICFES"
+ },
+ {
+  "svg": "m4_t1",
+  "pagina": 29,
+  "pagina_anterior": 32,
+  "area": "mate",
+  "mision": 4,
+  "rol": "Taller",
+  "titulo": "Matemáticas · Misión 4 · Taller"
+ },
+ {
+  "svg": "m4_t2",
+  "pagina": 30,
+  "pagina_anterior": 33,
+  "area": "mate",
+  "mision": 4,
+  "rol": "Taller",
+  "titulo": "Matemáticas · Misión 4 · Taller"
+ },
+ {
+  "svg": "m4_i1",
+  "pagina": 31,
+  "pagina_anterior": 34,
+  "area": "mate",
+  "mision": 4,
+  "rol": "Entrenamiento ICFES",
+  "titulo": "Matemáticas · Misión 4 · Entrenamiento ICFES"
+ },
+ {
+  "svg": "m4_t3",
+  "pagina": 32,
+  "pagina_anterior": 35,
+  "area": "mate",
+  "mision": 4,
+  "rol": "Taller",
+  "titulo": "Matemáticas · Misión 4 · Taller"
+ },
+ {
+  "svg": "m4_t4",
+  "pagina": 33,
+  "pagina_anterior": 36,
+  "area": "mate",
+  "mision": 4,
+  "rol": "Taller",
+  "titulo": "Matemáticas · Misión 4 · Taller"
+ },
+ {
+  "svg": "m4_t5",
+  "pagina": 34,
+  "pagina_anterior": 37,
+  "area": "mate",
+  "mision": 4,
+  "rol": "Taller",
+  "titulo": "Matemáticas · Misión 4 · Taller"
+ },
+ {
+  "svg": "m4_i2",
+  "pagina": 35,
+  "pagina_anterior": 38,
+  "area": "mate",
+  "mision": 4,
+  "rol": "Entrenamiento ICFES",
+  "titulo": "Matemáticas · Misión 4 · Entrenamiento ICFES"
+ },
+ {
+  "svg": "m5_t1",
+  "pagina": 36,
+  "pagina_anterior": 39,
+  "area": "mate",
+  "mision": 5,
+  "rol": "Taller",
+  "titulo": "Matemáticas · Misión 5 · Taller"
+ },
+ {
+  "svg": "m5_t2",
+  "pagina": 37,
+  "pagina_anterior": 40,
+  "area": "mate",
+  "mision": 5,
+  "rol": "Taller",
+  "titulo": "Matemáticas · Misión 5 · Taller"
+ },
+ {
+  "svg": "m5_i1",
+  "pagina": 38,
+  "pagina_anterior": 41,
+  "area": "mate",
+  "mision": 5,
+  "rol": "Entrenamiento ICFES",
+  "titulo": "Matemáticas · Misión 5 · Entrenamiento ICFES"
+ },
+ {
+  "svg": "m5_t3",
+  "pagina": 39,
+  "pagina_anterior": 42,
+  "area": "mate",
+  "mision": 5,
+  "rol": "Taller",
+  "titulo": "Matemáticas · Misión 5 · Taller"
+ },
+ {
+  "svg": "m5_t4",
+  "pagina": 40,
+  "pagina_anterior": 43,
+  "area": "mate",
+  "mision": 5,
+  "rol": "Taller",
+  "titulo": "Matemáticas · Misión 5 · Taller"
+ },
+ {
+  "svg": "m5_t5",
+  "pagina": 41,
+  "pagina_anterior": 44,
+  "area": "mate",
+  "mision": 5,
+  "rol": "Taller",
+  "titulo": "Matemáticas · Misión 5 · Taller"
+ },
+ {
+  "svg": "m5_i2",
+  "pagina": 42,
+  "pagina_anterior": 45,
+  "area": "mate",
+  "mision": 5,
+  "rol": "Entrenamiento ICFES",
+  "titulo": "Matemáticas · Misión 5 · Entrenamiento ICFES"
+ },
+ {
+  "svg": "m6_t1",
+  "pagina": 43,
+  "pagina_anterior": 46,
+  "area": "mate",
+  "mision": 6,
+  "rol": "Taller",
+  "titulo": "Matemáticas · Misión 6 · Taller"
+ },
+ {
+  "svg": "m6_t2",
+  "pagina": 44,
+  "pagina_anterior": 47,
+  "area": "mate",
+  "mision": 6,
+  "rol": "Taller",
+  "titulo": "Matemáticas · Misión 6 · Taller"
+ },
+ {
+  "svg": "m6_i1",
+  "pagina": 45,
+  "pagina_anterior": 48,
+  "area": "mate",
+  "mision": 6,
+  "rol": "Entrenamiento ICFES",
+  "titulo": "Matemáticas · Misión 6 · Entrenamiento ICFES"
+ },
+ {
+  "svg": "m6_t3",
+  "pagina": 46,
+  "pagina_anterior": 49,
+  "area": "mate",
+  "mision": 6,
+  "rol": "Taller",
+  "titulo": "Matemáticas · Misión 6 · Taller"
+ },
+ {
+  "svg": "m6_t4",
+  "pagina": 47,
+  "pagina_anterior": 50,
+  "area": "mate",
+  "mision": 6,
+  "rol": "Taller",
+  "titulo": "Matemáticas · Misión 6 · Taller"
+ },
+ {
+  "svg": "m6_t5",
+  "pagina": 48,
+  "pagina_anterior": 51,
+  "area": "mate",
+  "mision": 6,
+  "rol": "Taller",
+  "titulo": "Matemáticas · Misión 6 · Taller"
+ },
+ {
+  "svg": "m6_i2",
+  "pagina": 49,
+  "pagina_anterior": 52,
+  "area": "mate",
+  "mision": 6,
+  "rol": "Entrenamiento ICFES",
+  "titulo": "Matemáticas · Misión 6 · Entrenamiento ICFES"
+ },
+ {
+  "svg": "sim_mate_01",
+  "pagina": 50,
+  "pagina_anterior": null,
+  "area": "mate",
+  "mision": null,
+  "rol": "Simulacro",
+  "titulo": "Matemáticas · Simulacro · hoja 1 de 5 · cara 1"
+ },
+ {
+  "svg": "sim_mate_02",
+  "pagina": 51,
+  "pagina_anterior": null,
+  "area": "mate",
+  "mision": null,
+  "rol": "Simulacro",
+  "titulo": "Matemáticas · Simulacro · hoja 1 de 5 · cara 2"
+ },
+ {
+  "svg": "sim_mate_03",
+  "pagina": 52,
+  "pagina_anterior": null,
+  "area": "mate",
+  "mision": null,
+  "rol": "Simulacro",
+  "titulo": "Matemáticas · Simulacro · hoja 2 de 5 · cara 1"
+ },
+ {
+  "svg": "sim_mate_04",
+  "pagina": 53,
+  "pagina_anterior": null,
+  "area": "mate",
+  "mision": null,
+  "rol": "Simulacro",
+  "titulo": "Matemáticas · Simulacro · hoja 2 de 5 · cara 2"
+ },
+ {
+  "svg": "sim_mate_05",
+  "pagina": 54,
+  "pagina_anterior": null,
+  "area": "mate",
+  "mision": null,
+  "rol": "Simulacro",
+  "titulo": "Matemáticas · Simulacro · hoja 3 de 5 · cara 1"
+ },
+ {
+  "svg": "sim_mate_06",
+  "pagina": 55,
+  "pagina_anterior": null,
+  "area": "mate",
+  "mision": null,
+  "rol": "Simulacro",
+  "titulo": "Matemáticas · Simulacro · hoja 3 de 5 · cara 2"
+ },
+ {
+  "svg": "sim_mate_07",
+  "pagina": 56,
+  "pagina_anterior": null,
+  "area": "mate",
+  "mision": null,
+  "rol": "Simulacro",
+  "titulo": "Matemáticas · Simulacro · hoja 4 de 5 · cara 1"
+ },
+ {
+  "svg": "sim_mate_08",
+  "pagina": 57,
+  "pagina_anterior": null,
+  "area": "mate",
+  "mision": null,
+  "rol": "Simulacro",
+  "titulo": "Matemáticas · Simulacro · hoja 4 de 5 · cara 2"
+ },
+ {
+  "svg": "sim_mate_09",
+  "pagina": 58,
+  "pagina_anterior": null,
+  "area": "mate",
+  "mision": null,
+  "rol": "Simulacro",
+  "titulo": "Matemáticas · Simulacro · hoja 5 de 5 · cara 1"
+ },
+ {
+  "svg": "sim_mate_10",
+  "pagina": 59,
+  "pagina_anterior": null,
+  "area": "mate",
+  "mision": null,
+  "rol": "Simulacro",
+  "titulo": "Matemáticas · Simulacro · hoja 5 de 5 · cara 2"
+ },
+ {
+  "svg": "ap53_lc",
+  "pagina": 60,
+  "pagina_anterior": 53,
+  "area": "lc",
+  "mision": null,
+  "rol": "Portada de área",
+  "titulo": "Portada · Lectura Crítica"
+ },
+ {
+  "svg": "lc1_t1",
+  "pagina": 61,
+  "pagina_anterior": 54,
+  "area": "lc",
+  "mision": 1,
+  "rol": "Taller",
+  "titulo": "Lectura Crítica · Misión 1 · Taller"
+ },
+ {
+  "svg": "lc1_t2",
+  "pagina": 62,
+  "pagina_anterior": 55,
+  "area": "lc",
+  "mision": 1,
+  "rol": "Taller",
+  "titulo": "Lectura Crítica · Misión 1 · Taller"
+ },
+ {
+  "svg": "lc1_i1",
+  "pagina": 63,
+  "pagina_anterior": 56,
+  "area": "lc",
+  "mision": 1,
+  "rol": "Entrenamiento ICFES",
+  "titulo": "Lectura Crítica · Misión 1 · Entrenamiento ICFES"
+ },
+ {
+  "svg": "lc1_t3",
+  "pagina": 64,
+  "pagina_anterior": 57,
+  "area": "lc",
+  "mision": 1,
+  "rol": "Taller",
+  "titulo": "Lectura Crítica · Misión 1 · Taller"
+ },
+ {
+  "svg": "lc1_t4",
+  "pagina": 65,
+  "pagina_anterior": 58,
+  "area": "lc",
+  "mision": 1,
+  "rol": "Taller",
+  "titulo": "Lectura Crítica · Misión 1 · Taller"
+ },
+ {
+  "svg": "lc1_t5",
+  "pagina": 66,
+  "pagina_anterior": 59,
+  "area": "lc",
+  "mision": 1,
+  "rol": "Taller",
+  "titulo": "Lectura Crítica · Misión 1 · Taller"
+ },
+ {
+  "svg": "lc1_i2",
+  "pagina": 67,
+  "pagina_anterior": 60,
+  "area": "lc",
+  "mision": 1,
+  "rol": "Entrenamiento ICFES",
+  "titulo": "Lectura Crítica · Misión 1 · Entrenamiento ICFES"
+ },
+ {
+  "svg": "lc2_t1",
+  "pagina": 68,
+  "pagina_anterior": 61,
+  "area": "lc",
+  "mision": 2,
+  "rol": "Taller",
+  "titulo": "Lectura Crítica · Misión 2 · Taller"
+ },
+ {
+  "svg": "lc2_t2",
+  "pagina": 69,
+  "pagina_anterior": 62,
+  "area": "lc",
+  "mision": 2,
+  "rol": "Taller",
+  "titulo": "Lectura Crítica · Misión 2 · Taller"
+ },
+ {
+  "svg": "lc2_i1",
+  "pagina": 70,
+  "pagina_anterior": 63,
+  "area": "lc",
+  "mision": 2,
+  "rol": "Entrenamiento ICFES",
+  "titulo": "Lectura Crítica · Misión 2 · Entrenamiento ICFES"
+ },
+ {
+  "svg": "lc2_t3",
+  "pagina": 71,
+  "pagina_anterior": 64,
+  "area": "lc",
+  "mision": 2,
+  "rol": "Taller",
+  "titulo": "Lectura Crítica · Misión 2 · Taller"
+ },
+ {
+  "svg": "lc2_t4",
+  "pagina": 72,
+  "pagina_anterior": 65,
+  "area": "lc",
+  "mision": 2,
+  "rol": "Taller",
+  "titulo": "Lectura Crítica · Misión 2 · Taller"
+ },
+ {
+  "svg": "lc2_t5",
+  "pagina": 73,
+  "pagina_anterior": 66,
+  "area": "lc",
+  "mision": 2,
+  "rol": "Taller",
+  "titulo": "Lectura Crítica · Misión 2 · Taller"
+ },
+ {
+  "svg": "lc2_i2",
+  "pagina": 74,
+  "pagina_anterior": 67,
+  "area": "lc",
+  "mision": 2,
+  "rol": "Entrenamiento ICFES",
+  "titulo": "Lectura Crítica · Misión 2 · Entrenamiento ICFES"
+ },
+ {
+  "svg": "lc3_t1",
+  "pagina": 75,
+  "pagina_anterior": 68,
+  "area": "lc",
+  "mision": 3,
+  "rol": "Taller",
+  "titulo": "Lectura Crítica · Misión 3 · Taller"
+ },
+ {
+  "svg": "lc3_t2",
+  "pagina": 76,
+  "pagina_anterior": 69,
+  "area": "lc",
+  "mision": 3,
+  "rol": "Taller",
+  "titulo": "Lectura Crítica · Misión 3 · Taller"
+ },
+ {
+  "svg": "lc3_i1",
+  "pagina": 77,
+  "pagina_anterior": 70,
+  "area": "lc",
+  "mision": 3,
+  "rol": "Entrenamiento ICFES",
+  "titulo": "Lectura Crítica · Misión 3 · Entrenamiento ICFES"
+ },
+ {
+  "svg": "lc3_t3",
+  "pagina": 78,
+  "pagina_anterior": 71,
+  "area": "lc",
+  "mision": 3,
+  "rol": "Taller",
+  "titulo": "Lectura Crítica · Misión 3 · Taller"
+ },
+ {
+  "svg": "lc3_t4",
+  "pagina": 79,
+  "pagina_anterior": 72,
+  "area": "lc",
+  "mision": 3,
+  "rol": "Taller",
+  "titulo": "Lectura Crítica · Misión 3 · Taller"
+ },
+ {
+  "svg": "lc3_t5",
+  "pagina": 80,
+  "pagina_anterior": 73,
+  "area": "lc",
+  "mision": 3,
+  "rol": "Taller",
+  "titulo": "Lectura Crítica · Misión 3 · Taller"
+ },
+ {
+  "svg": "lc3_i2",
+  "pagina": 81,
+  "pagina_anterior": 74,
+  "area": "lc",
+  "mision": 3,
+  "rol": "Entrenamiento ICFES",
+  "titulo": "Lectura Crítica · Misión 3 · Entrenamiento ICFES"
+ },
+ {
+  "svg": "lc4_t1",
+  "pagina": 82,
+  "pagina_anterior": 75,
+  "area": "lc",
+  "mision": 4,
+  "rol": "Taller",
+  "titulo": "Lectura Crítica · Misión 4 · Taller"
+ },
+ {
+  "svg": "lc4_t2",
+  "pagina": 83,
+  "pagina_anterior": 76,
+  "area": "lc",
+  "mision": 4,
+  "rol": "Taller",
+  "titulo": "Lectura Crítica · Misión 4 · Taller"
+ },
+ {
+  "svg": "lc4_i1",
+  "pagina": 84,
+  "pagina_anterior": 77,
+  "area": "lc",
+  "mision": 4,
+  "rol": "Entrenamiento ICFES",
+  "titulo": "Lectura Crítica · Misión 4 · Entrenamiento ICFES"
+ },
+ {
+  "svg": "lc4_t3",
+  "pagina": 85,
+  "pagina_anterior": 78,
+  "area": "lc",
+  "mision": 4,
+  "rol": "Taller",
+  "titulo": "Lectura Crítica · Misión 4 · Taller"
+ },
+ {
+  "svg": "lc4_t4",
+  "pagina": 86,
+  "pagina_anterior": 79,
+  "area": "lc",
+  "mision": 4,
+  "rol": "Taller",
+  "titulo": "Lectura Crítica · Misión 4 · Taller"
+ },
+ {
+  "svg": "lc4_t5",
+  "pagina": 87,
+  "pagina_anterior": 80,
+  "area": "lc",
+  "mision": 4,
+  "rol": "Taller",
+  "titulo": "Lectura Crítica · Misión 4 · Taller"
+ },
+ {
+  "svg": "lc4_i2",
+  "pagina": 88,
+  "pagina_anterior": 81,
+  "area": "lc",
+  "mision": 4,
+  "rol": "Entrenamiento ICFES",
+  "titulo": "Lectura Crítica · Misión 4 · Entrenamiento ICFES"
+ },
+ {
+  "svg": "lc5_t1",
+  "pagina": 89,
+  "pagina_anterior": 82,
+  "area": "lc",
+  "mision": 5,
+  "rol": "Taller",
+  "titulo": "Lectura Crítica · Misión 5 · Taller"
+ },
+ {
+  "svg": "lc5_t2",
+  "pagina": 90,
+  "pagina_anterior": 83,
+  "area": "lc",
+  "mision": 5,
+  "rol": "Taller",
+  "titulo": "Lectura Crítica · Misión 5 · Taller"
+ },
+ {
+  "svg": "lc5_i1",
+  "pagina": 91,
+  "pagina_anterior": 84,
+  "area": "lc",
+  "mision": 5,
+  "rol": "Entrenamiento ICFES",
+  "titulo": "Lectura Crítica · Misión 5 · Entrenamiento ICFES"
+ },
+ {
+  "svg": "lc5_t3",
+  "pagina": 92,
+  "pagina_anterior": 85,
+  "area": "lc",
+  "mision": 5,
+  "rol": "Taller",
+  "titulo": "Lectura Crítica · Misión 5 · Taller"
+ },
+ {
+  "svg": "lc5_t4",
+  "pagina": 93,
+  "pagina_anterior": 86,
+  "area": "lc",
+  "mision": 5,
+  "rol": "Taller",
+  "titulo": "Lectura Crítica · Misión 5 · Taller"
+ },
+ {
+  "svg": "lc5_t5",
+  "pagina": 94,
+  "pagina_anterior": 87,
+  "area": "lc",
+  "mision": 5,
+  "rol": "Taller",
+  "titulo": "Lectura Crítica · Misión 5 · Taller"
+ },
+ {
+  "svg": "lc5_i2",
+  "pagina": 95,
+  "pagina_anterior": 88,
+  "area": "lc",
+  "mision": 5,
+  "rol": "Entrenamiento ICFES",
+  "titulo": "Lectura Crítica · Misión 5 · Entrenamiento ICFES"
+ },
+ {
+  "svg": "lc6_t1",
+  "pagina": 96,
+  "pagina_anterior": 89,
+  "area": "lc",
+  "mision": 6,
+  "rol": "Taller",
+  "titulo": "Lectura Crítica · Misión 6 · Taller"
+ },
+ {
+  "svg": "lc6_t2",
+  "pagina": 97,
+  "pagina_anterior": 90,
+  "area": "lc",
+  "mision": 6,
+  "rol": "Taller",
+  "titulo": "Lectura Crítica · Misión 6 · Taller"
+ },
+ {
+  "svg": "lc6_i1",
+  "pagina": 98,
+  "pagina_anterior": 91,
+  "area": "lc",
+  "mision": 6,
+  "rol": "Entrenamiento ICFES",
+  "titulo": "Lectura Crítica · Misión 6 · Entrenamiento ICFES"
+ },
+ {
+  "svg": "lc6_t3",
+  "pagina": 99,
+  "pagina_anterior": 92,
+  "area": "lc",
+  "mision": 6,
+  "rol": "Taller",
+  "titulo": "Lectura Crítica · Misión 6 · Taller"
+ },
+ {
+  "svg": "lc6_t4",
+  "pagina": 100,
+  "pagina_anterior": 93,
+  "area": "lc",
+  "mision": 6,
+  "rol": "Taller",
+  "titulo": "Lectura Crítica · Misión 6 · Taller"
+ },
+ {
+  "svg": "lc6_t5",
+  "pagina": 101,
+  "pagina_anterior": 94,
+  "area": "lc",
+  "mision": 6,
+  "rol": "Taller",
+  "titulo": "Lectura Crítica · Misión 6 · Taller"
+ },
+ {
+  "svg": "lc6_i2",
+  "pagina": 102,
+  "pagina_anterior": 95,
+  "area": "lc",
+  "mision": 6,
+  "rol": "Entrenamiento ICFES",
+  "titulo": "Lectura Crítica · Misión 6 · Entrenamiento ICFES"
+ },
+ {
+  "svg": "sim_lc_01",
+  "pagina": 103,
+  "pagina_anterior": null,
+  "area": "lc",
+  "mision": null,
+  "rol": "Simulacro",
+  "titulo": "Lectura Crítica · Simulacro · hoja 1 de 5 · cara 1"
+ },
+ {
+  "svg": "sim_lc_02",
+  "pagina": 104,
+  "pagina_anterior": null,
+  "area": "lc",
+  "mision": null,
+  "rol": "Simulacro",
+  "titulo": "Lectura Crítica · Simulacro · hoja 1 de 5 · cara 2"
+ },
+ {
+  "svg": "sim_lc_03",
+  "pagina": 105,
+  "pagina_anterior": null,
+  "area": "lc",
+  "mision": null,
+  "rol": "Simulacro",
+  "titulo": "Lectura Crítica · Simulacro · hoja 2 de 5 · cara 1"
+ },
+ {
+  "svg": "sim_lc_04",
+  "pagina": 106,
+  "pagina_anterior": null,
+  "area": "lc",
+  "mision": null,
+  "rol": "Simulacro",
+  "titulo": "Lectura Crítica · Simulacro · hoja 2 de 5 · cara 2"
+ },
+ {
+  "svg": "sim_lc_05",
+  "pagina": 107,
+  "pagina_anterior": null,
+  "area": "lc",
+  "mision": null,
+  "rol": "Simulacro",
+  "titulo": "Lectura Crítica · Simulacro · hoja 3 de 5 · cara 1"
+ },
+ {
+  "svg": "sim_lc_06",
+  "pagina": 108,
+  "pagina_anterior": null,
+  "area": "lc",
+  "mision": null,
+  "rol": "Simulacro",
+  "titulo": "Lectura Crítica · Simulacro · hoja 3 de 5 · cara 2"
+ },
+ {
+  "svg": "sim_lc_07",
+  "pagina": 109,
+  "pagina_anterior": null,
+  "area": "lc",
+  "mision": null,
+  "rol": "Simulacro",
+  "titulo": "Lectura Crítica · Simulacro · hoja 4 de 5 · cara 1"
+ },
+ {
+  "svg": "sim_lc_08",
+  "pagina": 110,
+  "pagina_anterior": null,
+  "area": "lc",
+  "mision": null,
+  "rol": "Simulacro",
+  "titulo": "Lectura Crítica · Simulacro · hoja 4 de 5 · cara 2"
+ },
+ {
+  "svg": "sim_lc_09",
+  "pagina": 111,
+  "pagina_anterior": null,
+  "area": "lc",
+  "mision": null,
+  "rol": "Simulacro",
+  "titulo": "Lectura Crítica · Simulacro · hoja 5 de 5 · cara 1"
+ },
+ {
+  "svg": "sim_lc_10",
+  "pagina": 112,
+  "pagina_anterior": null,
+  "area": "lc",
+  "mision": null,
+  "rol": "Simulacro",
+  "titulo": "Lectura Crítica · Simulacro · hoja 5 de 5 · cara 2"
+ },
+ {
+  "svg": "ap96_soc",
+  "pagina": 113,
+  "pagina_anterior": 96,
+  "area": "soc",
+  "mision": null,
+  "rol": "Portada de área",
+  "titulo": "Portada · Sociales y Ciudadanas"
+ },
+ {
+  "svg": "soc1_t1",
+  "pagina": 114,
+  "pagina_anterior": 97,
+  "area": "soc",
+  "mision": 1,
+  "rol": "Taller",
+  "titulo": "Sociales y Ciudadanas · Misión 1 · Taller"
+ },
+ {
+  "svg": "soc1_t2",
+  "pagina": 115,
+  "pagina_anterior": 98,
+  "area": "soc",
+  "mision": 1,
+  "rol": "Taller",
+  "titulo": "Sociales y Ciudadanas · Misión 1 · Taller"
+ },
+ {
+  "svg": "soc1_i1",
+  "pagina": 116,
+  "pagina_anterior": 99,
+  "area": "soc",
+  "mision": 1,
+  "rol": "Entrenamiento ICFES",
+  "titulo": "Sociales y Ciudadanas · Misión 1 · Entrenamiento ICFES"
+ },
+ {
+  "svg": "soc1_t3",
+  "pagina": 117,
+  "pagina_anterior": 100,
+  "area": "soc",
+  "mision": 1,
+  "rol": "Taller",
+  "titulo": "Sociales y Ciudadanas · Misión 1 · Taller"
+ },
+ {
+  "svg": "soc1_t4",
+  "pagina": 118,
+  "pagina_anterior": 101,
+  "area": "soc",
+  "mision": 1,
+  "rol": "Taller",
+  "titulo": "Sociales y Ciudadanas · Misión 1 · Taller"
+ },
+ {
+  "svg": "soc1_t5",
+  "pagina": 119,
+  "pagina_anterior": 102,
+  "area": "soc",
+  "mision": 1,
+  "rol": "Taller",
+  "titulo": "Sociales y Ciudadanas · Misión 1 · Taller"
+ },
+ {
+  "svg": "soc1_i2",
+  "pagina": 120,
+  "pagina_anterior": 103,
+  "area": "soc",
+  "mision": 1,
+  "rol": "Entrenamiento ICFES",
+  "titulo": "Sociales y Ciudadanas · Misión 1 · Entrenamiento ICFES"
+ },
+ {
+  "svg": "soc2_t1",
+  "pagina": 121,
+  "pagina_anterior": 104,
+  "area": "soc",
+  "mision": 2,
+  "rol": "Taller",
+  "titulo": "Sociales y Ciudadanas · Misión 2 · Taller"
+ },
+ {
+  "svg": "soc2_t2",
+  "pagina": 122,
+  "pagina_anterior": 105,
+  "area": "soc",
+  "mision": 2,
+  "rol": "Taller",
+  "titulo": "Sociales y Ciudadanas · Misión 2 · Taller"
+ },
+ {
+  "svg": "soc2_i1",
+  "pagina": 123,
+  "pagina_anterior": 106,
+  "area": "soc",
+  "mision": 2,
+  "rol": "Entrenamiento ICFES",
+  "titulo": "Sociales y Ciudadanas · Misión 2 · Entrenamiento ICFES"
+ },
+ {
+  "svg": "soc2_t3",
+  "pagina": 124,
+  "pagina_anterior": 107,
+  "area": "soc",
+  "mision": 2,
+  "rol": "Taller",
+  "titulo": "Sociales y Ciudadanas · Misión 2 · Taller"
+ },
+ {
+  "svg": "soc2_t4",
+  "pagina": 125,
+  "pagina_anterior": 108,
+  "area": "soc",
+  "mision": 2,
+  "rol": "Taller",
+  "titulo": "Sociales y Ciudadanas · Misión 2 · Taller"
+ },
+ {
+  "svg": "soc2_t5",
+  "pagina": 126,
+  "pagina_anterior": 109,
+  "area": "soc",
+  "mision": 2,
+  "rol": "Taller",
+  "titulo": "Sociales y Ciudadanas · Misión 2 · Taller"
+ },
+ {
+  "svg": "soc2_i2",
+  "pagina": 127,
+  "pagina_anterior": 110,
+  "area": "soc",
+  "mision": 2,
+  "rol": "Entrenamiento ICFES",
+  "titulo": "Sociales y Ciudadanas · Misión 2 · Entrenamiento ICFES"
+ },
+ {
+  "svg": "soc3_t1",
+  "pagina": 128,
+  "pagina_anterior": 111,
+  "area": "soc",
+  "mision": 3,
+  "rol": "Taller",
+  "titulo": "Sociales y Ciudadanas · Misión 3 · Taller"
+ },
+ {
+  "svg": "soc3_t2",
+  "pagina": 129,
+  "pagina_anterior": 112,
+  "area": "soc",
+  "mision": 3,
+  "rol": "Taller",
+  "titulo": "Sociales y Ciudadanas · Misión 3 · Taller"
+ },
+ {
+  "svg": "soc3_i1",
+  "pagina": 130,
+  "pagina_anterior": 113,
+  "area": "soc",
+  "mision": 3,
+  "rol": "Entrenamiento ICFES",
+  "titulo": "Sociales y Ciudadanas · Misión 3 · Entrenamiento ICFES"
+ },
+ {
+  "svg": "soc3_t3",
+  "pagina": 131,
+  "pagina_anterior": 114,
+  "area": "soc",
+  "mision": 3,
+  "rol": "Taller",
+  "titulo": "Sociales y Ciudadanas · Misión 3 · Taller"
+ },
+ {
+  "svg": "soc3_t4",
+  "pagina": 132,
+  "pagina_anterior": 115,
+  "area": "soc",
+  "mision": 3,
+  "rol": "Taller",
+  "titulo": "Sociales y Ciudadanas · Misión 3 · Taller"
+ },
+ {
+  "svg": "soc3_t5",
+  "pagina": 133,
+  "pagina_anterior": 116,
+  "area": "soc",
+  "mision": 3,
+  "rol": "Taller",
+  "titulo": "Sociales y Ciudadanas · Misión 3 · Taller"
+ },
+ {
+  "svg": "soc3_i2",
+  "pagina": 134,
+  "pagina_anterior": 117,
+  "area": "soc",
+  "mision": 3,
+  "rol": "Entrenamiento ICFES",
+  "titulo": "Sociales y Ciudadanas · Misión 3 · Entrenamiento ICFES"
+ },
+ {
+  "svg": "soc4_t1",
+  "pagina": 135,
+  "pagina_anterior": 118,
+  "area": "soc",
+  "mision": 4,
+  "rol": "Taller",
+  "titulo": "Sociales y Ciudadanas · Misión 4 · Taller"
+ },
+ {
+  "svg": "soc4_t2",
+  "pagina": 136,
+  "pagina_anterior": 119,
+  "area": "soc",
+  "mision": 4,
+  "rol": "Taller",
+  "titulo": "Sociales y Ciudadanas · Misión 4 · Taller"
+ },
+ {
+  "svg": "soc4_i1",
+  "pagina": 137,
+  "pagina_anterior": 120,
+  "area": "soc",
+  "mision": 4,
+  "rol": "Entrenamiento ICFES",
+  "titulo": "Sociales y Ciudadanas · Misión 4 · Entrenamiento ICFES"
+ },
+ {
+  "svg": "soc4_t3",
+  "pagina": 138,
+  "pagina_anterior": 121,
+  "area": "soc",
+  "mision": 4,
+  "rol": "Taller",
+  "titulo": "Sociales y Ciudadanas · Misión 4 · Taller"
+ },
+ {
+  "svg": "soc4_t4",
+  "pagina": 139,
+  "pagina_anterior": 122,
+  "area": "soc",
+  "mision": 4,
+  "rol": "Taller",
+  "titulo": "Sociales y Ciudadanas · Misión 4 · Taller"
+ },
+ {
+  "svg": "soc4_t5",
+  "pagina": 140,
+  "pagina_anterior": 123,
+  "area": "soc",
+  "mision": 4,
+  "rol": "Taller",
+  "titulo": "Sociales y Ciudadanas · Misión 4 · Taller"
+ },
+ {
+  "svg": "soc4_i2",
+  "pagina": 141,
+  "pagina_anterior": 124,
+  "area": "soc",
+  "mision": 4,
+  "rol": "Entrenamiento ICFES",
+  "titulo": "Sociales y Ciudadanas · Misión 4 · Entrenamiento ICFES"
+ },
+ {
+  "svg": "soc5_t1",
+  "pagina": 142,
+  "pagina_anterior": 125,
+  "area": "soc",
+  "mision": 5,
+  "rol": "Taller",
+  "titulo": "Sociales y Ciudadanas · Misión 5 · Taller"
+ },
+ {
+  "svg": "soc5_t2",
+  "pagina": 143,
+  "pagina_anterior": 126,
+  "area": "soc",
+  "mision": 5,
+  "rol": "Taller",
+  "titulo": "Sociales y Ciudadanas · Misión 5 · Taller"
+ },
+ {
+  "svg": "soc5_i1",
+  "pagina": 144,
+  "pagina_anterior": 127,
+  "area": "soc",
+  "mision": 5,
+  "rol": "Entrenamiento ICFES",
+  "titulo": "Sociales y Ciudadanas · Misión 5 · Entrenamiento ICFES"
+ },
+ {
+  "svg": "soc5_t3",
+  "pagina": 145,
+  "pagina_anterior": 128,
+  "area": "soc",
+  "mision": 5,
+  "rol": "Taller",
+  "titulo": "Sociales y Ciudadanas · Misión 5 · Taller"
+ },
+ {
+  "svg": "soc5_t4",
+  "pagina": 146,
+  "pagina_anterior": 129,
+  "area": "soc",
+  "mision": 5,
+  "rol": "Taller",
+  "titulo": "Sociales y Ciudadanas · Misión 5 · Taller"
+ },
+ {
+  "svg": "soc5_t5",
+  "pagina": 147,
+  "pagina_anterior": 130,
+  "area": "soc",
+  "mision": 5,
+  "rol": "Taller",
+  "titulo": "Sociales y Ciudadanas · Misión 5 · Taller"
+ },
+ {
+  "svg": "soc5_i2",
+  "pagina": 148,
+  "pagina_anterior": 131,
+  "area": "soc",
+  "mision": 5,
+  "rol": "Entrenamiento ICFES",
+  "titulo": "Sociales y Ciudadanas · Misión 5 · Entrenamiento ICFES"
+ },
+ {
+  "svg": "soc6_t1",
+  "pagina": 149,
+  "pagina_anterior": 132,
+  "area": "soc",
+  "mision": 6,
+  "rol": "Taller",
+  "titulo": "Sociales y Ciudadanas · Misión 6 · Taller"
+ },
+ {
+  "svg": "soc6_t2",
+  "pagina": 150,
+  "pagina_anterior": 133,
+  "area": "soc",
+  "mision": 6,
+  "rol": "Taller",
+  "titulo": "Sociales y Ciudadanas · Misión 6 · Taller"
+ },
+ {
+  "svg": "soc6_i1",
+  "pagina": 151,
+  "pagina_anterior": 134,
+  "area": "soc",
+  "mision": 6,
+  "rol": "Entrenamiento ICFES",
+  "titulo": "Sociales y Ciudadanas · Misión 6 · Entrenamiento ICFES"
+ },
+ {
+  "svg": "soc6_t3",
+  "pagina": 152,
+  "pagina_anterior": 135,
+  "area": "soc",
+  "mision": 6,
+  "rol": "Taller",
+  "titulo": "Sociales y Ciudadanas · Misión 6 · Taller"
+ },
+ {
+  "svg": "soc6_t4",
+  "pagina": 153,
+  "pagina_anterior": 136,
+  "area": "soc",
+  "mision": 6,
+  "rol": "Taller",
+  "titulo": "Sociales y Ciudadanas · Misión 6 · Taller"
+ },
+ {
+  "svg": "soc6_t5",
+  "pagina": 154,
+  "pagina_anterior": 137,
+  "area": "soc",
+  "mision": 6,
+  "rol": "Taller",
+  "titulo": "Sociales y Ciudadanas · Misión 6 · Taller"
+ },
+ {
+  "svg": "soc6_i2",
+  "pagina": 155,
+  "pagina_anterior": 138,
+  "area": "soc",
+  "mision": 6,
+  "rol": "Entrenamiento ICFES",
+  "titulo": "Sociales y Ciudadanas · Misión 6 · Entrenamiento ICFES"
+ },
+ {
+  "svg": "sim_soc_01",
+  "pagina": 156,
+  "pagina_anterior": null,
+  "area": "soc",
+  "mision": null,
+  "rol": "Simulacro",
+  "titulo": "Sociales y Ciudadanas · Simulacro · hoja 1 de 5 · cara 1"
+ },
+ {
+  "svg": "sim_soc_02",
+  "pagina": 157,
+  "pagina_anterior": null,
+  "area": "soc",
+  "mision": null,
+  "rol": "Simulacro",
+  "titulo": "Sociales y Ciudadanas · Simulacro · hoja 1 de 5 · cara 2"
+ },
+ {
+  "svg": "sim_soc_03",
+  "pagina": 158,
+  "pagina_anterior": null,
+  "area": "soc",
+  "mision": null,
+  "rol": "Simulacro",
+  "titulo": "Sociales y Ciudadanas · Simulacro · hoja 2 de 5 · cara 1"
+ },
+ {
+  "svg": "sim_soc_04",
+  "pagina": 159,
+  "pagina_anterior": null,
+  "area": "soc",
+  "mision": null,
+  "rol": "Simulacro",
+  "titulo": "Sociales y Ciudadanas · Simulacro · hoja 2 de 5 · cara 2"
+ },
+ {
+  "svg": "sim_soc_05",
+  "pagina": 160,
+  "pagina_anterior": null,
+  "area": "soc",
+  "mision": null,
+  "rol": "Simulacro",
+  "titulo": "Sociales y Ciudadanas · Simulacro · hoja 3 de 5 · cara 1"
+ },
+ {
+  "svg": "sim_soc_06",
+  "pagina": 161,
+  "pagina_anterior": null,
+  "area": "soc",
+  "mision": null,
+  "rol": "Simulacro",
+  "titulo": "Sociales y Ciudadanas · Simulacro · hoja 3 de 5 · cara 2"
+ },
+ {
+  "svg": "sim_soc_07",
+  "pagina": 162,
+  "pagina_anterior": null,
+  "area": "soc",
+  "mision": null,
+  "rol": "Simulacro",
+  "titulo": "Sociales y Ciudadanas · Simulacro · hoja 4 de 5 · cara 1"
+ },
+ {
+  "svg": "sim_soc_08",
+  "pagina": 163,
+  "pagina_anterior": null,
+  "area": "soc",
+  "mision": null,
+  "rol": "Simulacro",
+  "titulo": "Sociales y Ciudadanas · Simulacro · hoja 4 de 5 · cara 2"
+ },
+ {
+  "svg": "sim_soc_09",
+  "pagina": 164,
+  "pagina_anterior": null,
+  "area": "soc",
+  "mision": null,
+  "rol": "Simulacro",
+  "titulo": "Sociales y Ciudadanas · Simulacro · hoja 5 de 5 · cara 1"
+ },
+ {
+  "svg": "sim_soc_10",
+  "pagina": 165,
+  "pagina_anterior": null,
+  "area": "soc",
+  "mision": null,
+  "rol": "Simulacro",
+  "titulo": "Sociales y Ciudadanas · Simulacro · hoja 5 de 5 · cara 2"
+ },
+ {
+  "svg": "ap139_bio",
+  "pagina": 166,
+  "pagina_anterior": 139,
+  "area": "bio",
+  "mision": null,
+  "rol": "Portada de área",
+  "titulo": "Biología · portada del área"
+ },
+ {
+  "svg": "bio1_t1",
+  "pagina": 167,
+  "pagina_anterior": 140,
+  "area": "bio",
+  "mision": 1,
+  "rol": "Taller",
+  "titulo": "Biología · Misión 1 · Taller"
+ },
+ {
+  "svg": "bio1_t2",
+  "pagina": 168,
+  "pagina_anterior": 141,
+  "area": "bio",
+  "mision": 1,
+  "rol": "Taller",
+  "titulo": "Biología · Misión 1 · Taller"
+ },
+ {
+  "svg": "bio1_i1",
+  "pagina": 169,
+  "pagina_anterior": 142,
+  "area": "bio",
+  "mision": 1,
+  "rol": "Entrenamiento ICFES",
+  "titulo": "Biología · Misión 1 · Entrenamiento ICFES"
+ },
+ {
+  "svg": "bio1_t3",
+  "pagina": 170,
+  "pagina_anterior": 143,
+  "area": "bio",
+  "mision": 1,
+  "rol": "Taller",
+  "titulo": "Biología · Misión 1 · Taller"
+ },
+ {
+  "svg": "bio1_t4",
+  "pagina": 171,
+  "pagina_anterior": 144,
+  "area": "bio",
+  "mision": 1,
+  "rol": "Taller",
+  "titulo": "Biología · Misión 1 · Taller"
+ },
+ {
+  "svg": "bio1_t5",
+  "pagina": 172,
+  "pagina_anterior": 145,
+  "area": "bio",
+  "mision": 1,
+  "rol": "Taller",
+  "titulo": "Biología · Misión 1 · Taller"
+ },
+ {
+  "svg": "bio1_i2",
+  "pagina": 173,
+  "pagina_anterior": 146,
+  "area": "bio",
+  "mision": 1,
+  "rol": "Entrenamiento ICFES",
+  "titulo": "Biología · Misión 1 · Entrenamiento ICFES"
+ },
+ {
+  "svg": "bio2_t1",
+  "pagina": 174,
+  "pagina_anterior": 147,
+  "area": "bio",
+  "mision": 2,
+  "rol": "Taller",
+  "titulo": "Biología · Misión 2 · Taller"
+ },
+ {
+  "svg": "bio2_t2",
+  "pagina": 175,
+  "pagina_anterior": 148,
+  "area": "bio",
+  "mision": 2,
+  "rol": "Taller",
+  "titulo": "Biología · Misión 2 · Taller"
+ },
+ {
+  "svg": "bio2_i1",
+  "pagina": 176,
+  "pagina_anterior": 149,
+  "area": "bio",
+  "mision": 2,
+  "rol": "Entrenamiento ICFES",
+  "titulo": "Biología · Misión 2 · Entrenamiento ICFES"
+ },
+ {
+  "svg": "bio2_t3",
+  "pagina": 177,
+  "pagina_anterior": 150,
+  "area": "bio",
+  "mision": 2,
+  "rol": "Taller",
+  "titulo": "Biología · Misión 2 · Taller"
+ },
+ {
+  "svg": "bio2_t4",
+  "pagina": 178,
+  "pagina_anterior": 151,
+  "area": "bio",
+  "mision": 2,
+  "rol": "Taller",
+  "titulo": "Biología · Misión 2 · Taller"
+ },
+ {
+  "svg": "bio2_t5",
+  "pagina": 179,
+  "pagina_anterior": 152,
+  "area": "bio",
+  "mision": 2,
+  "rol": "Taller",
+  "titulo": "Biología · Misión 2 · Taller"
+ },
+ {
+  "svg": "bio2_i2",
+  "pagina": 180,
+  "pagina_anterior": 153,
+  "area": "bio",
+  "mision": 2,
+  "rol": "Entrenamiento ICFES",
+  "titulo": "Biología · Misión 2 · Entrenamiento ICFES"
+ },
+ {
+  "svg": "bio3_t1",
+  "pagina": 181,
+  "pagina_anterior": 154,
+  "area": "bio",
+  "mision": 3,
+  "rol": "Taller",
+  "titulo": "Biología · Misión 3 · Taller"
+ },
+ {
+  "svg": "bio3_t2",
+  "pagina": 182,
+  "pagina_anterior": 155,
+  "area": "bio",
+  "mision": 3,
+  "rol": "Taller",
+  "titulo": "Biología · Misión 3 · Taller"
+ },
+ {
+  "svg": "bio3_i1",
+  "pagina": 183,
+  "pagina_anterior": 156,
+  "area": "bio",
+  "mision": 3,
+  "rol": "Entrenamiento ICFES",
+  "titulo": "Biología · Misión 3 · Entrenamiento ICFES"
+ },
+ {
+  "svg": "bio3_t3",
+  "pagina": 184,
+  "pagina_anterior": 157,
+  "area": "bio",
+  "mision": 3,
+  "rol": "Taller",
+  "titulo": "Biología · Misión 3 · Taller"
+ },
+ {
+  "svg": "bio3_t4",
+  "pagina": 185,
+  "pagina_anterior": 158,
+  "area": "bio",
+  "mision": 3,
+  "rol": "Taller",
+  "titulo": "Biología · Misión 3 · Taller"
+ },
+ {
+  "svg": "bio3_t5",
+  "pagina": 186,
+  "pagina_anterior": 159,
+  "area": "bio",
+  "mision": 3,
+  "rol": "Taller",
+  "titulo": "Biología · Misión 3 · Taller"
+ },
+ {
+  "svg": "bio3_i2",
+  "pagina": 187,
+  "pagina_anterior": 160,
+  "area": "bio",
+  "mision": 3,
+  "rol": "Entrenamiento ICFES",
+  "titulo": "Biología · Misión 3 · Entrenamiento ICFES"
+ },
+ {
+  "svg": "bio4_t1",
+  "pagina": 188,
+  "pagina_anterior": 161,
+  "area": "bio",
+  "mision": 4,
+  "rol": "Taller",
+  "titulo": "Biología · Misión 4 · Taller"
+ },
+ {
+  "svg": "bio4_t2",
+  "pagina": 189,
+  "pagina_anterior": 162,
+  "area": "bio",
+  "mision": 4,
+  "rol": "Taller",
+  "titulo": "Biología · Misión 4 · Taller"
+ },
+ {
+  "svg": "bio4_i1",
+  "pagina": 190,
+  "pagina_anterior": 163,
+  "area": "bio",
+  "mision": 4,
+  "rol": "Entrenamiento ICFES",
+  "titulo": "Biología · Misión 4 · Entrenamiento ICFES"
+ },
+ {
+  "svg": "bio4_t3",
+  "pagina": 191,
+  "pagina_anterior": 164,
+  "area": "bio",
+  "mision": 4,
+  "rol": "Taller",
+  "titulo": "Biología · Misión 4 · Taller"
+ },
+ {
+  "svg": "bio4_t4",
+  "pagina": 192,
+  "pagina_anterior": 165,
+  "area": "bio",
+  "mision": 4,
+  "rol": "Taller",
+  "titulo": "Biología · Misión 4 · Taller"
+ },
+ {
+  "svg": "bio4_t5",
+  "pagina": 193,
+  "pagina_anterior": 166,
+  "area": "bio",
+  "mision": 4,
+  "rol": "Taller",
+  "titulo": "Biología · Misión 4 · Taller"
+ },
+ {
+  "svg": "bio4_i2",
+  "pagina": 194,
+  "pagina_anterior": 167,
+  "area": "bio",
+  "mision": 4,
+  "rol": "Entrenamiento ICFES",
+  "titulo": "Biología · Misión 4 · Entrenamiento ICFES"
+ },
+ {
+  "svg": "bio5_t1",
+  "pagina": 195,
+  "pagina_anterior": 168,
+  "area": "bio",
+  "mision": 5,
+  "rol": "Taller",
+  "titulo": "Biología · Misión 5 · Taller"
+ },
+ {
+  "svg": "bio5_t2",
+  "pagina": 196,
+  "pagina_anterior": 169,
+  "area": "bio",
+  "mision": 5,
+  "rol": "Taller",
+  "titulo": "Biología · Misión 5 · Taller"
+ },
+ {
+  "svg": "bio5_i1",
+  "pagina": 197,
+  "pagina_anterior": 170,
+  "area": "bio",
+  "mision": 5,
+  "rol": "Entrenamiento ICFES",
+  "titulo": "Biología · Misión 5 · Entrenamiento ICFES"
+ },
+ {
+  "svg": "bio5_t3",
+  "pagina": 198,
+  "pagina_anterior": 171,
+  "area": "bio",
+  "mision": 5,
+  "rol": "Taller",
+  "titulo": "Biología · Misión 5 · Taller"
+ },
+ {
+  "svg": "bio5_t4",
+  "pagina": 199,
+  "pagina_anterior": 172,
+  "area": "bio",
+  "mision": 5,
+  "rol": "Taller",
+  "titulo": "Biología · Misión 5 · Taller"
+ },
+ {
+  "svg": "bio5_t5",
+  "pagina": 200,
+  "pagina_anterior": 173,
+  "area": "bio",
+  "mision": 5,
+  "rol": "Taller",
+  "titulo": "Biología · Misión 5 · Taller"
+ },
+ {
+  "svg": "bio5_i2",
+  "pagina": 201,
+  "pagina_anterior": 174,
+  "area": "bio",
+  "mision": 5,
+  "rol": "Entrenamiento ICFES",
+  "titulo": "Biología · Misión 5 · Entrenamiento ICFES"
+ },
+ {
+  "svg": "bio6_t1",
+  "pagina": 202,
+  "pagina_anterior": 175,
+  "area": "bio",
+  "mision": 6,
+  "rol": "Taller",
+  "titulo": "Biología · Misión 6 · Taller"
+ },
+ {
+  "svg": "bio6_t2",
+  "pagina": 203,
+  "pagina_anterior": 176,
+  "area": "bio",
+  "mision": 6,
+  "rol": "Taller",
+  "titulo": "Biología · Misión 6 · Taller"
+ },
+ {
+  "svg": "bio6_i1",
+  "pagina": 204,
+  "pagina_anterior": 177,
+  "area": "bio",
+  "mision": 6,
+  "rol": "Entrenamiento ICFES",
+  "titulo": "Biología · Misión 6 · Entrenamiento ICFES"
+ },
+ {
+  "svg": "bio6_t3",
+  "pagina": 205,
+  "pagina_anterior": 178,
+  "area": "bio",
+  "mision": 6,
+  "rol": "Taller",
+  "titulo": "Biología · Misión 6 · Taller"
+ },
+ {
+  "svg": "bio6_t4",
+  "pagina": 206,
+  "pagina_anterior": 179,
+  "area": "bio",
+  "mision": 6,
+  "rol": "Taller",
+  "titulo": "Biología · Misión 6 · Taller"
+ },
+ {
+  "svg": "bio6_t5",
+  "pagina": 207,
+  "pagina_anterior": 180,
+  "area": "bio",
+  "mision": 6,
+  "rol": "Taller",
+  "titulo": "Biología · Misión 6 · Taller"
+ },
+ {
+  "svg": "bio6_i2",
+  "pagina": 208,
+  "pagina_anterior": 181,
+  "area": "bio",
+  "mision": 6,
+  "rol": "Entrenamiento ICFES",
+  "titulo": "Biología · Misión 6 · Entrenamiento ICFES"
+ },
+ {
+  "svg": "sim_bio_01",
+  "pagina": 209,
+  "pagina_anterior": null,
+  "area": "bio",
+  "mision": null,
+  "rol": "Simulacro",
+  "titulo": "Biología · Simulacro · hoja 1 de 3 · cara 1"
+ },
+ {
+  "svg": "sim_bio_02",
+  "pagina": 210,
+  "pagina_anterior": null,
+  "area": "bio",
+  "mision": null,
+  "rol": "Simulacro",
+  "titulo": "Biología · Simulacro · hoja 1 de 3 · cara 2"
+ },
+ {
+  "svg": "sim_bio_03",
+  "pagina": 211,
+  "pagina_anterior": null,
+  "area": "bio",
+  "mision": null,
+  "rol": "Simulacro",
+  "titulo": "Biología · Simulacro · hoja 2 de 3 · cara 1"
+ },
+ {
+  "svg": "sim_bio_04",
+  "pagina": 212,
+  "pagina_anterior": null,
+  "area": "bio",
+  "mision": null,
+  "rol": "Simulacro",
+  "titulo": "Biología · Simulacro · hoja 2 de 3 · cara 2"
+ },
+ {
+  "svg": "sim_bio_05",
+  "pagina": 213,
+  "pagina_anterior": null,
+  "area": "bio",
+  "mision": null,
+  "rol": "Simulacro",
+  "titulo": "Biología · Simulacro · hoja 3 de 3 · cara 1"
+ },
+ {
+  "svg": "sim_bio_06",
+  "pagina": 214,
+  "pagina_anterior": null,
+  "area": "bio",
+  "mision": null,
+  "rol": "Simulacro",
+  "titulo": "Biología · Simulacro · hoja 3 de 3 · cara 2"
+ },
+ {
+  "svg": "ap182_qui",
+  "pagina": 215,
+  "pagina_anterior": 182,
+  "area": "qui",
+  "mision": null,
+  "rol": "Portada de área",
+  "titulo": "Química · portada del área"
+ },
+ {
+  "svg": "qui1_t1",
+  "pagina": 216,
+  "pagina_anterior": 183,
+  "area": "qui",
+  "mision": 1,
+  "rol": "Taller",
+  "titulo": "Química · Misión 1 · Taller"
+ },
+ {
+  "svg": "qui1_t2",
+  "pagina": 217,
+  "pagina_anterior": 184,
+  "area": "qui",
+  "mision": 1,
+  "rol": "Taller",
+  "titulo": "Química · Misión 1 · Taller"
+ },
+ {
+  "svg": "qui1_i1",
+  "pagina": 218,
+  "pagina_anterior": 185,
+  "area": "qui",
+  "mision": 1,
+  "rol": "Entrenamiento ICFES",
+  "titulo": "Química · Misión 1 · Entrenamiento ICFES"
+ },
+ {
+  "svg": "qui1_t3",
+  "pagina": 219,
+  "pagina_anterior": 186,
+  "area": "qui",
+  "mision": 1,
+  "rol": "Taller",
+  "titulo": "Química · Misión 1 · Taller"
+ },
+ {
+  "svg": "qui1_t4",
+  "pagina": 220,
+  "pagina_anterior": 187,
+  "area": "qui",
+  "mision": 1,
+  "rol": "Taller",
+  "titulo": "Química · Misión 1 · Taller"
+ },
+ {
+  "svg": "qui1_t5",
+  "pagina": 221,
+  "pagina_anterior": 188,
+  "area": "qui",
+  "mision": 1,
+  "rol": "Taller",
+  "titulo": "Química · Misión 1 · Taller"
+ },
+ {
+  "svg": "qui1_i2",
+  "pagina": 222,
+  "pagina_anterior": 189,
+  "area": "qui",
+  "mision": 1,
+  "rol": "Entrenamiento ICFES",
+  "titulo": "Química · Misión 1 · Entrenamiento ICFES"
+ },
+ {
+  "svg": "qui2_t1",
+  "pagina": 223,
+  "pagina_anterior": 190,
+  "area": "qui",
+  "mision": 2,
+  "rol": "Taller",
+  "titulo": "Química · Misión 2 · Taller"
+ },
+ {
+  "svg": "qui2_t2",
+  "pagina": 224,
+  "pagina_anterior": 191,
+  "area": "qui",
+  "mision": 2,
+  "rol": "Taller",
+  "titulo": "Química · Misión 2 · Taller"
+ },
+ {
+  "svg": "qui2_i1",
+  "pagina": 225,
+  "pagina_anterior": 192,
+  "area": "qui",
+  "mision": 2,
+  "rol": "Entrenamiento ICFES",
+  "titulo": "Química · Misión 2 · Entrenamiento ICFES"
+ },
+ {
+  "svg": "qui2_t3",
+  "pagina": 226,
+  "pagina_anterior": 193,
+  "area": "qui",
+  "mision": 2,
+  "rol": "Taller",
+  "titulo": "Química · Misión 2 · Taller"
+ },
+ {
+  "svg": "qui2_t4",
+  "pagina": 227,
+  "pagina_anterior": 194,
+  "area": "qui",
+  "mision": 2,
+  "rol": "Taller",
+  "titulo": "Química · Misión 2 · Taller"
+ },
+ {
+  "svg": "qui2_t5",
+  "pagina": 228,
+  "pagina_anterior": 195,
+  "area": "qui",
+  "mision": 2,
+  "rol": "Taller",
+  "titulo": "Química · Misión 2 · Taller"
+ },
+ {
+  "svg": "qui2_i2",
+  "pagina": 229,
+  "pagina_anterior": 196,
+  "area": "qui",
+  "mision": 2,
+  "rol": "Entrenamiento ICFES",
+  "titulo": "Química · Misión 2 · Entrenamiento ICFES"
+ },
+ {
+  "svg": "qui3_t1",
+  "pagina": 230,
+  "pagina_anterior": 197,
+  "area": "qui",
+  "mision": 3,
+  "rol": "Taller",
+  "titulo": "Química · Misión 3 · Taller"
+ },
+ {
+  "svg": "qui3_t2",
+  "pagina": 231,
+  "pagina_anterior": 198,
+  "area": "qui",
+  "mision": 3,
+  "rol": "Taller",
+  "titulo": "Química · Misión 3 · Taller"
+ },
+ {
+  "svg": "qui3_i1",
+  "pagina": 232,
+  "pagina_anterior": 199,
+  "area": "qui",
+  "mision": 3,
+  "rol": "Entrenamiento ICFES",
+  "titulo": "Química · Misión 3 · Entrenamiento ICFES"
+ },
+ {
+  "svg": "qui3_t3",
+  "pagina": 233,
+  "pagina_anterior": 200,
+  "area": "qui",
+  "mision": 3,
+  "rol": "Taller",
+  "titulo": "Química · Misión 3 · Taller"
+ },
+ {
+  "svg": "qui3_t4",
+  "pagina": 234,
+  "pagina_anterior": 201,
+  "area": "qui",
+  "mision": 3,
+  "rol": "Taller",
+  "titulo": "Química · Misión 3 · Taller"
+ },
+ {
+  "svg": "qui3_t5",
+  "pagina": 235,
+  "pagina_anterior": 202,
+  "area": "qui",
+  "mision": 3,
+  "rol": "Taller",
+  "titulo": "Química · Misión 3 · Taller"
+ },
+ {
+  "svg": "qui3_i2",
+  "pagina": 236,
+  "pagina_anterior": 203,
+  "area": "qui",
+  "mision": 3,
+  "rol": "Entrenamiento ICFES",
+  "titulo": "Química · Misión 3 · Entrenamiento ICFES"
+ },
+ {
+  "svg": "qui4_t1",
+  "pagina": 237,
+  "pagina_anterior": 204,
+  "area": "qui",
+  "mision": 4,
+  "rol": "Taller",
+  "titulo": "Química · Misión 4 · Taller"
+ },
+ {
+  "svg": "qui4_t2",
+  "pagina": 238,
+  "pagina_anterior": 205,
+  "area": "qui",
+  "mision": 4,
+  "rol": "Taller",
+  "titulo": "Química · Misión 4 · Taller"
+ },
+ {
+  "svg": "qui4_i1",
+  "pagina": 239,
+  "pagina_anterior": 206,
+  "area": "qui",
+  "mision": 4,
+  "rol": "Entrenamiento ICFES",
+  "titulo": "Química · Misión 4 · Entrenamiento ICFES"
+ },
+ {
+  "svg": "qui4_t3",
+  "pagina": 240,
+  "pagina_anterior": 207,
+  "area": "qui",
+  "mision": 4,
+  "rol": "Taller",
+  "titulo": "Química · Misión 4 · Taller"
+ },
+ {
+  "svg": "qui4_t4",
+  "pagina": 241,
+  "pagina_anterior": 208,
+  "area": "qui",
+  "mision": 4,
+  "rol": "Taller",
+  "titulo": "Química · Misión 4 · Taller"
+ },
+ {
+  "svg": "qui4_t5",
+  "pagina": 242,
+  "pagina_anterior": 209,
+  "area": "qui",
+  "mision": 4,
+  "rol": "Taller",
+  "titulo": "Química · Misión 4 · Taller"
+ },
+ {
+  "svg": "qui4_i2",
+  "pagina": 243,
+  "pagina_anterior": 210,
+  "area": "qui",
+  "mision": 4,
+  "rol": "Entrenamiento ICFES",
+  "titulo": "Química · Misión 4 · Entrenamiento ICFES"
+ },
+ {
+  "svg": "qui5_t1",
+  "pagina": 244,
+  "pagina_anterior": 211,
+  "area": "qui",
+  "mision": 5,
+  "rol": "Taller",
+  "titulo": "Química · Misión 5 · Taller"
+ },
+ {
+  "svg": "qui5_t2",
+  "pagina": 245,
+  "pagina_anterior": 212,
+  "area": "qui",
+  "mision": 5,
+  "rol": "Taller",
+  "titulo": "Química · Misión 5 · Taller"
+ },
+ {
+  "svg": "qui5_i1",
+  "pagina": 246,
+  "pagina_anterior": 213,
+  "area": "qui",
+  "mision": 5,
+  "rol": "Entrenamiento ICFES",
+  "titulo": "Química · Misión 5 · Entrenamiento ICFES"
+ },
+ {
+  "svg": "qui5_t3",
+  "pagina": 247,
+  "pagina_anterior": 214,
+  "area": "qui",
+  "mision": 5,
+  "rol": "Taller",
+  "titulo": "Química · Misión 5 · Taller"
+ },
+ {
+  "svg": "qui5_t4",
+  "pagina": 248,
+  "pagina_anterior": 215,
+  "area": "qui",
+  "mision": 5,
+  "rol": "Taller",
+  "titulo": "Química · Misión 5 · Taller"
+ },
+ {
+  "svg": "qui5_t5",
+  "pagina": 249,
+  "pagina_anterior": 216,
+  "area": "qui",
+  "mision": 5,
+  "rol": "Taller",
+  "titulo": "Química · Misión 5 · Taller"
+ },
+ {
+  "svg": "qui5_i2",
+  "pagina": 250,
+  "pagina_anterior": 217,
+  "area": "qui",
+  "mision": 5,
+  "rol": "Entrenamiento ICFES",
+  "titulo": "Química · Misión 5 · Entrenamiento ICFES"
+ },
+ {
+  "svg": "qui6_t1",
+  "pagina": 251,
+  "pagina_anterior": 218,
+  "area": "qui",
+  "mision": 6,
+  "rol": "Taller",
+  "titulo": "Química · Misión 6 · Taller"
+ },
+ {
+  "svg": "qui6_t2",
+  "pagina": 252,
+  "pagina_anterior": 219,
+  "area": "qui",
+  "mision": 6,
+  "rol": "Taller",
+  "titulo": "Química · Misión 6 · Taller"
+ },
+ {
+  "svg": "qui6_i1",
+  "pagina": 253,
+  "pagina_anterior": 220,
+  "area": "qui",
+  "mision": 6,
+  "rol": "Entrenamiento ICFES",
+  "titulo": "Química · Misión 6 · Entrenamiento ICFES"
+ },
+ {
+  "svg": "qui6_t3",
+  "pagina": 254,
+  "pagina_anterior": 221,
+  "area": "qui",
+  "mision": 6,
+  "rol": "Taller",
+  "titulo": "Química · Misión 6 · Taller"
+ },
+ {
+  "svg": "qui6_t4",
+  "pagina": 255,
+  "pagina_anterior": 222,
+  "area": "qui",
+  "mision": 6,
+  "rol": "Taller",
+  "titulo": "Química · Misión 6 · Taller"
+ },
+ {
+  "svg": "qui6_t5",
+  "pagina": 256,
+  "pagina_anterior": 223,
+  "area": "qui",
+  "mision": 6,
+  "rol": "Taller",
+  "titulo": "Química · Misión 6 · Taller"
+ },
+ {
+  "svg": "qui6_i2",
+  "pagina": 257,
+  "pagina_anterior": 224,
+  "area": "qui",
+  "mision": 6,
+  "rol": "Entrenamiento ICFES",
+  "titulo": "Química · Misión 6 · Entrenamiento ICFES"
+ },
+ {
+  "svg": "sim_qui_01",
+  "pagina": 258,
+  "pagina_anterior": null,
+  "area": "qui",
+  "mision": null,
+  "rol": "Simulacro",
+  "titulo": "Química · Simulacro · hoja 1 de 3 · cara 1"
+ },
+ {
+  "svg": "sim_qui_02",
+  "pagina": 259,
+  "pagina_anterior": null,
+  "area": "qui",
+  "mision": null,
+  "rol": "Simulacro",
+  "titulo": "Química · Simulacro · hoja 1 de 3 · cara 2"
+ },
+ {
+  "svg": "sim_qui_03",
+  "pagina": 260,
+  "pagina_anterior": null,
+  "area": "qui",
+  "mision": null,
+  "rol": "Simulacro",
+  "titulo": "Química · Simulacro · hoja 2 de 3 · cara 1"
+ },
+ {
+  "svg": "sim_qui_04",
+  "pagina": 261,
+  "pagina_anterior": null,
+  "area": "qui",
+  "mision": null,
+  "rol": "Simulacro",
+  "titulo": "Química · Simulacro · hoja 2 de 3 · cara 2"
+ },
+ {
+  "svg": "sim_qui_05",
+  "pagina": 262,
+  "pagina_anterior": null,
+  "area": "qui",
+  "mision": null,
+  "rol": "Simulacro",
+  "titulo": "Química · Simulacro · hoja 3 de 3 · cara 1"
+ },
+ {
+  "svg": "sim_qui_06",
+  "pagina": 263,
+  "pagina_anterior": null,
+  "area": "qui",
+  "mision": null,
+  "rol": "Simulacro",
+  "titulo": "Química · Simulacro · hoja 3 de 3 · cara 2"
+ },
+ {
+  "svg": "ap225_fis",
+  "pagina": 264,
+  "pagina_anterior": 225,
+  "area": "fis",
+  "mision": null,
+  "rol": "Portada de área",
+  "titulo": "Física · portada del área"
+ },
+ {
+  "svg": "fis1_t1",
+  "pagina": 265,
+  "pagina_anterior": 226,
+  "area": "fis",
+  "mision": 1,
+  "rol": "Taller",
+  "titulo": "Física · Misión 1 · Taller"
+ },
+ {
+  "svg": "fis1_t2",
+  "pagina": 266,
+  "pagina_anterior": 227,
+  "area": "fis",
+  "mision": 1,
+  "rol": "Taller",
+  "titulo": "Física · Misión 1 · Taller"
+ },
+ {
+  "svg": "fis1_i1",
+  "pagina": 267,
+  "pagina_anterior": 228,
+  "area": "fis",
+  "mision": 1,
+  "rol": "Entrenamiento ICFES",
+  "titulo": "Física · Misión 1 · Entrenamiento ICFES"
+ },
+ {
+  "svg": "fis1_t3",
+  "pagina": 268,
+  "pagina_anterior": 229,
+  "area": "fis",
+  "mision": 1,
+  "rol": "Taller",
+  "titulo": "Física · Misión 1 · Taller"
+ },
+ {
+  "svg": "fis1_t4",
+  "pagina": 269,
+  "pagina_anterior": 230,
+  "area": "fis",
+  "mision": 1,
+  "rol": "Taller",
+  "titulo": "Física · Misión 1 · Taller"
+ },
+ {
+  "svg": "fis1_t5",
+  "pagina": 270,
+  "pagina_anterior": 231,
+  "area": "fis",
+  "mision": 1,
+  "rol": "Taller",
+  "titulo": "Física · Misión 1 · Taller"
+ },
+ {
+  "svg": "fis1_i2",
+  "pagina": 271,
+  "pagina_anterior": 232,
+  "area": "fis",
+  "mision": 1,
+  "rol": "Entrenamiento ICFES",
+  "titulo": "Física · Misión 1 · Entrenamiento ICFES"
+ },
+ {
+  "svg": "fis2_t1",
+  "pagina": 272,
+  "pagina_anterior": 233,
+  "area": "fis",
+  "mision": 2,
+  "rol": "Taller",
+  "titulo": "Física · Misión 2 · Taller"
+ },
+ {
+  "svg": "fis2_t2",
+  "pagina": 273,
+  "pagina_anterior": 234,
+  "area": "fis",
+  "mision": 2,
+  "rol": "Taller",
+  "titulo": "Física · Misión 2 · Taller"
+ },
+ {
+  "svg": "fis2_i1",
+  "pagina": 274,
+  "pagina_anterior": 235,
+  "area": "fis",
+  "mision": 2,
+  "rol": "Entrenamiento ICFES",
+  "titulo": "Física · Misión 2 · Entrenamiento ICFES"
+ },
+ {
+  "svg": "fis2_t3",
+  "pagina": 275,
+  "pagina_anterior": 236,
+  "area": "fis",
+  "mision": 2,
+  "rol": "Taller",
+  "titulo": "Física · Misión 2 · Taller"
+ },
+ {
+  "svg": "fis2_t4",
+  "pagina": 276,
+  "pagina_anterior": 237,
+  "area": "fis",
+  "mision": 2,
+  "rol": "Taller",
+  "titulo": "Física · Misión 2 · Taller"
+ },
+ {
+  "svg": "fis2_t5",
+  "pagina": 277,
+  "pagina_anterior": 238,
+  "area": "fis",
+  "mision": 2,
+  "rol": "Taller",
+  "titulo": "Física · Misión 2 · Taller"
+ },
+ {
+  "svg": "fis2_i2",
+  "pagina": 278,
+  "pagina_anterior": 239,
+  "area": "fis",
+  "mision": 2,
+  "rol": "Entrenamiento ICFES",
+  "titulo": "Física · Misión 2 · Entrenamiento ICFES"
+ },
+ {
+  "svg": "fis3_t1",
+  "pagina": 279,
+  "pagina_anterior": 240,
+  "area": "fis",
+  "mision": 3,
+  "rol": "Taller",
+  "titulo": "Física · Misión 3 · Taller"
+ },
+ {
+  "svg": "fis3_t2",
+  "pagina": 280,
+  "pagina_anterior": 241,
+  "area": "fis",
+  "mision": 3,
+  "rol": "Taller",
+  "titulo": "Física · Misión 3 · Taller"
+ },
+ {
+  "svg": "fis3_i1",
+  "pagina": 281,
+  "pagina_anterior": 242,
+  "area": "fis",
+  "mision": 3,
+  "rol": "Entrenamiento ICFES",
+  "titulo": "Física · Misión 3 · Entrenamiento ICFES"
+ },
+ {
+  "svg": "fis3_t3",
+  "pagina": 282,
+  "pagina_anterior": 243,
+  "area": "fis",
+  "mision": 3,
+  "rol": "Taller",
+  "titulo": "Física · Misión 3 · Taller"
+ },
+ {
+  "svg": "fis3_t4",
+  "pagina": 283,
+  "pagina_anterior": 244,
+  "area": "fis",
+  "mision": 3,
+  "rol": "Taller",
+  "titulo": "Física · Misión 3 · Taller"
+ },
+ {
+  "svg": "fis3_t5",
+  "pagina": 284,
+  "pagina_anterior": 245,
+  "area": "fis",
+  "mision": 3,
+  "rol": "Taller",
+  "titulo": "Física · Misión 3 · Taller"
+ },
+ {
+  "svg": "fis3_i2",
+  "pagina": 285,
+  "pagina_anterior": 246,
+  "area": "fis",
+  "mision": 3,
+  "rol": "Entrenamiento ICFES",
+  "titulo": "Física · Misión 3 · Entrenamiento ICFES"
+ },
+ {
+  "svg": "fis4_t1",
+  "pagina": 286,
+  "pagina_anterior": 247,
+  "area": "fis",
+  "mision": 4,
+  "rol": "Taller",
+  "titulo": "Física · Misión 4 · Taller"
+ },
+ {
+  "svg": "fis4_t2",
+  "pagina": 287,
+  "pagina_anterior": 248,
+  "area": "fis",
+  "mision": 4,
+  "rol": "Taller",
+  "titulo": "Física · Misión 4 · Taller"
+ },
+ {
+  "svg": "fis4_i1",
+  "pagina": 288,
+  "pagina_anterior": 249,
+  "area": "fis",
+  "mision": 4,
+  "rol": "Entrenamiento ICFES",
+  "titulo": "Física · Misión 4 · Entrenamiento ICFES"
+ },
+ {
+  "svg": "fis4_t3",
+  "pagina": 289,
+  "pagina_anterior": 250,
+  "area": "fis",
+  "mision": 4,
+  "rol": "Taller",
+  "titulo": "Física · Misión 4 · Taller"
+ },
+ {
+  "svg": "fis4_t4",
+  "pagina": 290,
+  "pagina_anterior": 251,
+  "area": "fis",
+  "mision": 4,
+  "rol": "Taller",
+  "titulo": "Física · Misión 4 · Taller"
+ },
+ {
+  "svg": "fis4_t5",
+  "pagina": 291,
+  "pagina_anterior": 252,
+  "area": "fis",
+  "mision": 4,
+  "rol": "Taller",
+  "titulo": "Física · Misión 4 · Taller"
+ },
+ {
+  "svg": "fis4_i2",
+  "pagina": 292,
+  "pagina_anterior": 253,
+  "area": "fis",
+  "mision": 4,
+  "rol": "Entrenamiento ICFES",
+  "titulo": "Física · Misión 4 · Entrenamiento ICFES"
+ },
+ {
+  "svg": "fis5_t1",
+  "pagina": 293,
+  "pagina_anterior": 254,
+  "area": "fis",
+  "mision": 5,
+  "rol": "Taller",
+  "titulo": "Física · Misión 5 · Taller"
+ },
+ {
+  "svg": "fis5_t2",
+  "pagina": 294,
+  "pagina_anterior": 255,
+  "area": "fis",
+  "mision": 5,
+  "rol": "Taller",
+  "titulo": "Física · Misión 5 · Taller"
+ },
+ {
+  "svg": "fis5_i1",
+  "pagina": 295,
+  "pagina_anterior": 256,
+  "area": "fis",
+  "mision": 5,
+  "rol": "Entrenamiento ICFES",
+  "titulo": "Física · Misión 5 · Entrenamiento ICFES"
+ },
+ {
+  "svg": "fis5_t3",
+  "pagina": 296,
+  "pagina_anterior": 257,
+  "area": "fis",
+  "mision": 5,
+  "rol": "Taller",
+  "titulo": "Física · Misión 5 · Taller"
+ },
+ {
+  "svg": "fis5_t4",
+  "pagina": 297,
+  "pagina_anterior": 258,
+  "area": "fis",
+  "mision": 5,
+  "rol": "Taller",
+  "titulo": "Física · Misión 5 · Taller"
+ },
+ {
+  "svg": "fis5_t5",
+  "pagina": 298,
+  "pagina_anterior": 259,
+  "area": "fis",
+  "mision": 5,
+  "rol": "Taller",
+  "titulo": "Física · Misión 5 · Taller"
+ },
+ {
+  "svg": "fis5_i2",
+  "pagina": 299,
+  "pagina_anterior": 260,
+  "area": "fis",
+  "mision": 5,
+  "rol": "Entrenamiento ICFES",
+  "titulo": "Física · Misión 5 · Entrenamiento ICFES"
+ },
+ {
+  "svg": "fis6_t1",
+  "pagina": 300,
+  "pagina_anterior": 261,
+  "area": "fis",
+  "mision": 6,
+  "rol": "Taller",
+  "titulo": "Física · Misión 6 · Taller"
+ },
+ {
+  "svg": "fis6_t2",
+  "pagina": 301,
+  "pagina_anterior": 262,
+  "area": "fis",
+  "mision": 6,
+  "rol": "Taller",
+  "titulo": "Física · Misión 6 · Taller"
+ },
+ {
+  "svg": "fis6_i1",
+  "pagina": 302,
+  "pagina_anterior": 263,
+  "area": "fis",
+  "mision": 6,
+  "rol": "Entrenamiento ICFES",
+  "titulo": "Física · Misión 6 · Entrenamiento ICFES"
+ },
+ {
+  "svg": "fis6_t3",
+  "pagina": 303,
+  "pagina_anterior": 264,
+  "area": "fis",
+  "mision": 6,
+  "rol": "Taller",
+  "titulo": "Física · Misión 6 · Taller"
+ },
+ {
+  "svg": "fis6_t4",
+  "pagina": 304,
+  "pagina_anterior": 265,
+  "area": "fis",
+  "mision": 6,
+  "rol": "Taller",
+  "titulo": "Física · Misión 6 · Taller"
+ },
+ {
+  "svg": "fis6_t5",
+  "pagina": 305,
+  "pagina_anterior": 266,
+  "area": "fis",
+  "mision": 6,
+  "rol": "Taller",
+  "titulo": "Física · Misión 6 · Taller"
+ },
+ {
+  "svg": "fis6_i2",
+  "pagina": 306,
+  "pagina_anterior": 267,
+  "area": "fis",
+  "mision": 6,
+  "rol": "Entrenamiento ICFES",
+  "titulo": "Física · Misión 6 · Entrenamiento ICFES"
+ },
+ {
+  "svg": "sim_fis_01",
+  "pagina": 307,
+  "pagina_anterior": null,
+  "area": "fis",
+  "mision": null,
+  "rol": "Simulacro",
+  "titulo": "Física · Simulacro · hoja 1 de 3 · cara 1"
+ },
+ {
+  "svg": "sim_fis_02",
+  "pagina": 308,
+  "pagina_anterior": null,
+  "area": "fis",
+  "mision": null,
+  "rol": "Simulacro",
+  "titulo": "Física · Simulacro · hoja 1 de 3 · cara 2"
+ },
+ {
+  "svg": "sim_fis_03",
+  "pagina": 309,
+  "pagina_anterior": null,
+  "area": "fis",
+  "mision": null,
+  "rol": "Simulacro",
+  "titulo": "Física · Simulacro · hoja 2 de 3 · cara 1"
+ },
+ {
+  "svg": "sim_fis_04",
+  "pagina": 310,
+  "pagina_anterior": null,
+  "area": "fis",
+  "mision": null,
+  "rol": "Simulacro",
+  "titulo": "Física · Simulacro · hoja 2 de 3 · cara 2"
+ },
+ {
+  "svg": "sim_fis_05",
+  "pagina": 311,
+  "pagina_anterior": null,
+  "area": "fis",
+  "mision": null,
+  "rol": "Simulacro",
+  "titulo": "Física · Simulacro · hoja 3 de 3 · cara 1"
+ },
+ {
+  "svg": "sim_fis_06",
+  "pagina": 312,
+  "pagina_anterior": null,
+  "area": "fis",
+  "mision": null,
+  "rol": "Simulacro",
+  "titulo": "Física · Simulacro · hoja 3 de 3 · cara 2"
+ },
+ {
+  "svg": "ap268_ing",
+  "pagina": 313,
+  "pagina_anterior": 268,
+  "area": "ing",
+  "mision": null,
+  "rol": "Portada de área",
+  "titulo": "Inglés · portada del área"
+ },
+ {
+  "svg": "ing1_t1",
+  "pagina": 314,
+  "pagina_anterior": 269,
+  "area": "ing",
+  "mision": 1,
+  "rol": "Taller",
+  "titulo": "Inglés · Misión 1 · Taller"
+ },
+ {
+  "svg": "ing1_t2",
+  "pagina": 315,
+  "pagina_anterior": 270,
+  "area": "ing",
+  "mision": 1,
+  "rol": "Taller",
+  "titulo": "Inglés · Misión 1 · Taller"
+ },
+ {
+  "svg": "ing1_t3",
+  "pagina": 316,
+  "pagina_anterior": 271,
+  "area": "ing",
+  "mision": 1,
+  "rol": "Taller",
+  "titulo": "Inglés · Misión 1 · Taller"
+ },
+ {
+  "svg": "ing1_t4",
+  "pagina": 317,
+  "pagina_anterior": 272,
+  "area": "ing",
+  "mision": 1,
+  "rol": "Taller",
+  "titulo": "Inglés · Misión 1 · Taller"
+ },
+ {
+  "svg": "ing1_t5",
+  "pagina": 318,
+  "pagina_anterior": 273,
+  "area": "ing",
+  "mision": 1,
+  "rol": "Taller",
+  "titulo": "Inglés · Misión 1 · Taller"
+ },
+ {
+  "svg": "ing1_i1",
+  "pagina": 319,
+  "pagina_anterior": 274,
+  "area": "ing",
+  "mision": 1,
+  "rol": "Entrenamiento ICFES",
+  "titulo": "Inglés · Misión 1 · Entrenamiento ICFES"
+ },
+ {
+  "svg": "ing1_t6",
+  "pagina": 320,
+  "pagina_anterior": 275,
+  "area": "ing",
+  "mision": 1,
+  "rol": "Taller",
+  "titulo": "Inglés · Misión 1 · Taller"
+ },
+ {
+  "svg": "ing1_t7",
+  "pagina": 321,
+  "pagina_anterior": 276,
+  "area": "ing",
+  "mision": 1,
+  "rol": "Taller",
+  "titulo": "Inglés · Misión 1 · Taller"
+ },
+ {
+  "svg": "ing1_t8",
+  "pagina": 322,
+  "pagina_anterior": 277,
+  "area": "ing",
+  "mision": 1,
+  "rol": "Taller",
+  "titulo": "Inglés · Misión 1 · Taller"
+ },
+ {
+  "svg": "ing1_t9",
+  "pagina": 323,
+  "pagina_anterior": 278,
+  "area": "ing",
+  "mision": 1,
+  "rol": "Taller",
+  "titulo": "Inglés · Misión 1 · Taller"
+ },
+ {
+  "svg": "ing1_t10",
+  "pagina": 324,
+  "pagina_anterior": 279,
+  "area": "ing",
+  "mision": 1,
+  "rol": "Taller",
+  "titulo": "Inglés · Misión 1 · Taller"
+ },
+ {
+  "svg": "ing1_t11",
+  "pagina": 325,
+  "pagina_anterior": 280,
+  "area": "ing",
+  "mision": 1,
+  "rol": "Taller",
+  "titulo": "Inglés · Misión 1 · Taller"
+ },
+ {
+  "svg": "ing1_i2",
+  "pagina": 326,
+  "pagina_anterior": 281,
+  "area": "ing",
+  "mision": 1,
+  "rol": "Entrenamiento ICFES",
+  "titulo": "Inglés · Misión 1 · Entrenamiento ICFES"
+ },
+ {
+  "svg": "ing2_t1",
+  "pagina": 327,
+  "pagina_anterior": 282,
+  "area": "ing",
+  "mision": 2,
+  "rol": "Taller",
+  "titulo": "Inglés · Misión 2 · Taller"
+ },
+ {
+  "svg": "ing2_t2",
+  "pagina": 328,
+  "pagina_anterior": 283,
+  "area": "ing",
+  "mision": 2,
+  "rol": "Taller",
+  "titulo": "Inglés · Misión 2 · Taller"
+ },
+ {
+  "svg": "ing2_i1",
+  "pagina": 329,
+  "pagina_anterior": 284,
+  "area": "ing",
+  "mision": 2,
+  "rol": "Entrenamiento ICFES",
+  "titulo": "Inglés · Misión 2 · Entrenamiento ICFES"
+ },
+ {
+  "svg": "ing2_t3",
+  "pagina": 330,
+  "pagina_anterior": 285,
+  "area": "ing",
+  "mision": 2,
+  "rol": "Taller",
+  "titulo": "Inglés · Misión 2 · Taller"
+ },
+ {
+  "svg": "ing2_t4",
+  "pagina": 331,
+  "pagina_anterior": 286,
+  "area": "ing",
+  "mision": 2,
+  "rol": "Taller",
+  "titulo": "Inglés · Misión 2 · Taller"
+ },
+ {
+  "svg": "ing2_t5",
+  "pagina": 332,
+  "pagina_anterior": 287,
+  "area": "ing",
+  "mision": 2,
+  "rol": "Taller",
+  "titulo": "Inglés · Misión 2 · Taller"
+ },
+ {
+  "svg": "ing2_i2",
+  "pagina": 333,
+  "pagina_anterior": 288,
+  "area": "ing",
+  "mision": 2,
+  "rol": "Entrenamiento ICFES",
+  "titulo": "Inglés · Misión 2 · Entrenamiento ICFES"
+ },
+ {
+  "svg": "ing3_t1",
+  "pagina": 334,
+  "pagina_anterior": 289,
+  "area": "ing",
+  "mision": 3,
+  "rol": "Taller",
+  "titulo": "Inglés · Misión 3 · Taller"
+ },
+ {
+  "svg": "ing3_t2",
+  "pagina": 335,
+  "pagina_anterior": 290,
+  "area": "ing",
+  "mision": 3,
+  "rol": "Taller",
+  "titulo": "Inglés · Misión 3 · Taller"
+ },
+ {
+  "svg": "ing3_t3",
+  "pagina": 336,
+  "pagina_anterior": 291,
+  "area": "ing",
+  "mision": 3,
+  "rol": "Taller",
+  "titulo": "Inglés · Misión 3 · Taller"
+ },
+ {
+  "svg": "ing3_t4",
+  "pagina": 337,
+  "pagina_anterior": 292,
+  "area": "ing",
+  "mision": 3,
+  "rol": "Taller",
+  "titulo": "Inglés · Misión 3 · Taller"
+ },
+ {
+  "svg": "ing3_t5",
+  "pagina": 338,
+  "pagina_anterior": 293,
+  "area": "ing",
+  "mision": 3,
+  "rol": "Taller",
+  "titulo": "Inglés · Misión 3 · Taller"
+ },
+ {
+  "svg": "ing3_t6",
+  "pagina": 339,
+  "pagina_anterior": 294,
+  "area": "ing",
+  "mision": 3,
+  "rol": "Taller",
+  "titulo": "Inglés · Misión 3 · Taller"
+ },
+ {
+  "svg": "ing3_t7",
+  "pagina": 340,
+  "pagina_anterior": 295,
+  "area": "ing",
+  "mision": 3,
+  "rol": "Taller",
+  "titulo": "Inglés · Misión 3 · Taller"
+ },
+ {
+  "svg": "ing3_t8",
+  "pagina": 341,
+  "pagina_anterior": 296,
+  "area": "ing",
+  "mision": 3,
+  "rol": "Taller",
+  "titulo": "Inglés · Misión 3 · Taller"
+ },
+ {
+  "svg": "ing3_t9",
+  "pagina": 342,
+  "pagina_anterior": 297,
+  "area": "ing",
+  "mision": 3,
+  "rol": "Taller",
+  "titulo": "Inglés · Misión 3 · Taller"
+ },
+ {
+  "svg": "ing3_t10",
+  "pagina": 343,
+  "pagina_anterior": 298,
+  "area": "ing",
+  "mision": 3,
+  "rol": "Taller",
+  "titulo": "Inglés · Misión 3 · Taller"
+ },
+ {
+  "svg": "ing3_i1",
+  "pagina": 344,
+  "pagina_anterior": 299,
+  "area": "ing",
+  "mision": 3,
+  "rol": "Entrenamiento ICFES",
+  "titulo": "Inglés · Misión 3 · Entrenamiento ICFES"
+ },
+ {
+  "svg": "ing3_t11",
+  "pagina": 345,
+  "pagina_anterior": 300,
+  "area": "ing",
+  "mision": 3,
+  "rol": "Taller",
+  "titulo": "Inglés · Misión 3 · Taller"
+ },
+ {
+  "svg": "ing3_t12",
+  "pagina": 346,
+  "pagina_anterior": 301,
+  "area": "ing",
+  "mision": 3,
+  "rol": "Taller",
+  "titulo": "Inglés · Misión 3 · Taller"
+ },
+ {
+  "svg": "ing3_t13",
+  "pagina": 347,
+  "pagina_anterior": 302,
+  "area": "ing",
+  "mision": 3,
+  "rol": "Taller",
+  "titulo": "Inglés · Misión 3 · Taller"
+ },
+ {
+  "svg": "ing3_t14",
+  "pagina": 348,
+  "pagina_anterior": 303,
+  "area": "ing",
+  "mision": 3,
+  "rol": "Taller",
+  "titulo": "Inglés · Misión 3 · Taller"
+ },
+ {
+  "svg": "ing3_t15",
+  "pagina": 349,
+  "pagina_anterior": 304,
+  "area": "ing",
+  "mision": 3,
+  "rol": "Taller",
+  "titulo": "Inglés · Misión 3 · Taller"
+ },
+ {
+  "svg": "ing3_t16",
+  "pagina": 350,
+  "pagina_anterior": 305,
+  "area": "ing",
+  "mision": 3,
+  "rol": "Taller",
+  "titulo": "Inglés · Misión 3 · Taller"
+ },
+ {
+  "svg": "ing3_t17",
+  "pagina": 351,
+  "pagina_anterior": 306,
+  "area": "ing",
+  "mision": 3,
+  "rol": "Taller",
+  "titulo": "Inglés · Misión 3 · Taller"
+ },
+ {
+  "svg": "ing3_t18",
+  "pagina": 352,
+  "pagina_anterior": 307,
+  "area": "ing",
+  "mision": 3,
+  "rol": "Taller",
+  "titulo": "Inglés · Misión 3 · Taller"
+ },
+ {
+  "svg": "ing3_t19",
+  "pagina": 353,
+  "pagina_anterior": 308,
+  "area": "ing",
+  "mision": 3,
+  "rol": "Taller",
+  "titulo": "Inglés · Misión 3 · Taller"
+ },
+ {
+  "svg": "ing3_t20",
+  "pagina": 354,
+  "pagina_anterior": 309,
+  "area": "ing",
+  "mision": 3,
+  "rol": "Taller",
+  "titulo": "Inglés · Misión 3 · Taller"
+ },
+ {
+  "svg": "ing3_i2",
+  "pagina": 355,
+  "pagina_anterior": 310,
+  "area": "ing",
+  "mision": 3,
+  "rol": "Entrenamiento ICFES",
+  "titulo": "Inglés · Misión 3 · Entrenamiento ICFES"
+ },
+ {
+  "svg": "ing4_t1",
+  "pagina": 356,
+  "pagina_anterior": 311,
+  "area": "ing",
+  "mision": 4,
+  "rol": "Taller",
+  "titulo": "Inglés · Misión 4 · Taller"
+ },
+ {
+  "svg": "ing4_t2",
+  "pagina": 357,
+  "pagina_anterior": 312,
+  "area": "ing",
+  "mision": 4,
+  "rol": "Taller",
+  "titulo": "Inglés · Misión 4 · Taller"
+ },
+ {
+  "svg": "ing4_t3",
+  "pagina": 358,
+  "pagina_anterior": 313,
+  "area": "ing",
+  "mision": 4,
+  "rol": "Taller",
+  "titulo": "Inglés · Misión 4 · Taller"
+ },
+ {
+  "svg": "ing4_t4",
+  "pagina": 359,
+  "pagina_anterior": 314,
+  "area": "ing",
+  "mision": 4,
+  "rol": "Taller",
+  "titulo": "Inglés · Misión 4 · Taller"
+ },
+ {
+  "svg": "ing4_i1",
+  "pagina": 360,
+  "pagina_anterior": 315,
+  "area": "ing",
+  "mision": 4,
+  "rol": "Entrenamiento ICFES",
+  "titulo": "Inglés · Misión 4 · Entrenamiento ICFES"
+ },
+ {
+  "svg": "ing4_t5",
+  "pagina": 361,
+  "pagina_anterior": 316,
+  "area": "ing",
+  "mision": 4,
+  "rol": "Taller",
+  "titulo": "Inglés · Misión 4 · Taller"
+ },
+ {
+  "svg": "ing4_t6",
+  "pagina": 362,
+  "pagina_anterior": 317,
+  "area": "ing",
+  "mision": 4,
+  "rol": "Taller",
+  "titulo": "Inglés · Misión 4 · Taller"
+ },
+ {
+  "svg": "ing4_t7",
+  "pagina": 363,
+  "pagina_anterior": 318,
+  "area": "ing",
+  "mision": 4,
+  "rol": "Taller",
+  "titulo": "Inglés · Misión 4 · Taller"
+ },
+ {
+  "svg": "ing4_t8",
+  "pagina": 364,
+  "pagina_anterior": 319,
+  "area": "ing",
+  "mision": 4,
+  "rol": "Taller",
+  "titulo": "Inglés · Misión 4 · Taller"
+ },
+ {
+  "svg": "ing4_i2",
+  "pagina": 365,
+  "pagina_anterior": 320,
+  "area": "ing",
+  "mision": 4,
+  "rol": "Entrenamiento ICFES",
+  "titulo": "Inglés · Misión 4 · Entrenamiento ICFES"
+ },
+ {
+  "svg": "ing5_t1",
+  "pagina": 366,
+  "pagina_anterior": 321,
+  "area": "ing",
+  "mision": 5,
+  "rol": "Taller",
+  "titulo": "Inglés · Misión 5 · Taller"
+ },
+ {
+  "svg": "ing5_t2",
+  "pagina": 367,
+  "pagina_anterior": 322,
+  "area": "ing",
+  "mision": 5,
+  "rol": "Taller",
+  "titulo": "Inglés · Misión 5 · Taller"
+ },
+ {
+  "svg": "ing5_t3",
+  "pagina": 368,
+  "pagina_anterior": 323,
+  "area": "ing",
+  "mision": 5,
+  "rol": "Taller",
+  "titulo": "Inglés · Misión 5 · Taller"
+ },
+ {
+  "svg": "ing5_t4",
+  "pagina": 369,
+  "pagina_anterior": 324,
+  "area": "ing",
+  "mision": 5,
+  "rol": "Taller",
+  "titulo": "Inglés · Misión 5 · Taller"
+ },
+ {
+  "svg": "ing5_i1",
+  "pagina": 370,
+  "pagina_anterior": 325,
+  "area": "ing",
+  "mision": 5,
+  "rol": "Entrenamiento ICFES",
+  "titulo": "Inglés · Misión 5 · Entrenamiento ICFES"
+ },
+ {
+  "svg": "ing5_t5",
+  "pagina": 371,
+  "pagina_anterior": 326,
+  "area": "ing",
+  "mision": 5,
+  "rol": "Taller",
+  "titulo": "Inglés · Misión 5 · Taller"
+ },
+ {
+  "svg": "ing5_t6",
+  "pagina": 372,
+  "pagina_anterior": 327,
+  "area": "ing",
+  "mision": 5,
+  "rol": "Taller",
+  "titulo": "Inglés · Misión 5 · Taller"
+ },
+ {
+  "svg": "ing5_t7",
+  "pagina": 373,
+  "pagina_anterior": 328,
+  "area": "ing",
+  "mision": 5,
+  "rol": "Taller",
+  "titulo": "Inglés · Misión 5 · Taller"
+ },
+ {
+  "svg": "ing5_t8",
+  "pagina": 374,
+  "pagina_anterior": 329,
+  "area": "ing",
+  "mision": 5,
+  "rol": "Taller",
+  "titulo": "Inglés · Misión 5 · Taller"
+ },
+ {
+  "svg": "ing5_i2",
+  "pagina": 375,
+  "pagina_anterior": 330,
+  "area": "ing",
+  "mision": 5,
+  "rol": "Entrenamiento ICFES",
+  "titulo": "Inglés · Misión 5 · Entrenamiento ICFES"
+ },
+ {
+  "svg": "ing6_t1",
+  "pagina": 376,
+  "pagina_anterior": 331,
+  "area": "ing",
+  "mision": 6,
+  "rol": "Taller",
+  "titulo": "Inglés · Misión 6 · Taller"
+ },
+ {
+  "svg": "ing6_t2",
+  "pagina": 377,
+  "pagina_anterior": 332,
+  "area": "ing",
+  "mision": 6,
+  "rol": "Taller",
+  "titulo": "Inglés · Misión 6 · Taller"
+ },
+ {
+  "svg": "ing6_t3",
+  "pagina": 378,
+  "pagina_anterior": 333,
+  "area": "ing",
+  "mision": 6,
+  "rol": "Taller",
+  "titulo": "Inglés · Misión 6 · Taller"
+ },
+ {
+  "svg": "ing6_t4",
+  "pagina": 379,
+  "pagina_anterior": 334,
+  "area": "ing",
+  "mision": 6,
+  "rol": "Taller",
+  "titulo": "Inglés · Misión 6 · Taller"
+ },
+ {
+  "svg": "ing6_t5",
+  "pagina": 380,
+  "pagina_anterior": 335,
+  "area": "ing",
+  "mision": 6,
+  "rol": "Taller",
+  "titulo": "Inglés · Misión 6 · Taller"
+ },
+ {
+  "svg": "ing6_t6",
+  "pagina": 381,
+  "pagina_anterior": 336,
+  "area": "ing",
+  "mision": 6,
+  "rol": "Taller",
+  "titulo": "Inglés · Misión 6 · Taller"
+ },
+ {
+  "svg": "ing6_i1",
+  "pagina": 382,
+  "pagina_anterior": 337,
+  "area": "ing",
+  "mision": 6,
+  "rol": "Entrenamiento ICFES",
+  "titulo": "Inglés · Misión 6 · Entrenamiento ICFES"
+ },
+ {
+  "svg": "ing6_t7",
+  "pagina": 383,
+  "pagina_anterior": 338,
+  "area": "ing",
+  "mision": 6,
+  "rol": "Taller",
+  "titulo": "Inglés · Misión 6 · Taller"
+ },
+ {
+  "svg": "ing6_t8",
+  "pagina": 384,
+  "pagina_anterior": 339,
+  "area": "ing",
+  "mision": 6,
+  "rol": "Taller",
+  "titulo": "Inglés · Misión 6 · Taller"
+ },
+ {
+  "svg": "ing6_t9",
+  "pagina": 385,
+  "pagina_anterior": 340,
+  "area": "ing",
+  "mision": 6,
+  "rol": "Taller",
+  "titulo": "Inglés · Misión 6 · Taller"
+ },
+ {
+  "svg": "ing6_t10",
+  "pagina": 386,
+  "pagina_anterior": 341,
+  "area": "ing",
+  "mision": 6,
+  "rol": "Taller",
+  "titulo": "Inglés · Misión 6 · Taller"
+ },
+ {
+  "svg": "ing6_t11",
+  "pagina": 387,
+  "pagina_anterior": 342,
+  "area": "ing",
+  "mision": 6,
+  "rol": "Taller",
+  "titulo": "Inglés · Misión 6 · Taller"
+ },
+ {
+  "svg": "ing6_t12",
+  "pagina": 388,
+  "pagina_anterior": 343,
+  "area": "ing",
+  "mision": 6,
+  "rol": "Taller",
+  "titulo": "Inglés · Misión 6 · Taller"
+ },
+ {
+  "svg": "ing6_i2",
+  "pagina": 389,
+  "pagina_anterior": 344,
+  "area": "ing",
+  "mision": 6,
+  "rol": "Entrenamiento ICFES",
+  "titulo": "Inglés · Misión 6 · Entrenamiento ICFES"
+ },
+ {
+  "svg": "sim_ing_01",
+  "pagina": 390,
+  "pagina_anterior": null,
+  "area": "ing",
+  "mision": null,
+  "rol": "Simulacro",
+  "titulo": "Inglés · Simulacro · hoja 1 de 3 · cara 1"
+ },
+ {
+  "svg": "sim_ing_02",
+  "pagina": 391,
+  "pagina_anterior": null,
+  "area": "ing",
+  "mision": null,
+  "rol": "Simulacro",
+  "titulo": "Inglés · Simulacro · hoja 1 de 3 · cara 2"
+ },
+ {
+  "svg": "sim_ing_03",
+  "pagina": 392,
+  "pagina_anterior": null,
+  "area": "ing",
+  "mision": null,
+  "rol": "Simulacro",
+  "titulo": "Inglés · Simulacro · hoja 2 de 3 · cara 1"
+ },
+ {
+  "svg": "sim_ing_04",
+  "pagina": 393,
+  "pagina_anterior": null,
+  "area": "ing",
+  "mision": null,
+  "rol": "Simulacro",
+  "titulo": "Inglés · Simulacro · hoja 2 de 3 · cara 2"
+ },
+ {
+  "svg": "sim_ing_05",
+  "pagina": 394,
+  "pagina_anterior": null,
+  "area": "ing",
+  "mision": null,
+  "rol": "Simulacro",
+  "titulo": "Inglés · Simulacro · hoja 3 de 3 · cara 1"
+ },
+ {
+  "svg": "sim_ing_06",
+  "pagina": 395,
+  "pagina_anterior": null,
+  "area": "ing",
+  "mision": null,
+  "rol": "Simulacro",
+  "titulo": "Inglés · Simulacro · hoja 3 de 3 · cara 2"
+ },
+ {
+  "svg": "cierre_b_1",
+  "pagina": 396,
+  "pagina_anterior": null,
+  "area": "cie",
+  "mision": null,
+  "rol": "Cierre",
+  "titulo": "Cierre · Después del examen"
+ },
+ {
+  "svg": "cierre_b_2",
+  "pagina": 397,
+  "pagina_anterior": null,
+  "area": "cie",
+  "mision": null,
+  "rol": "Cierre",
+  "titulo": "Cierre · Lo que me llevo"
+ },
+ {
+  "svg": "cierre_b_3",
+  "pagina": 398,
+  "pagina_anterior": null,
+  "area": "cie",
+  "mision": null,
+  "rol": "Mensaje final",
+  "titulo": "Mensaje final · Lo que me diría hoy"
+ }
+]

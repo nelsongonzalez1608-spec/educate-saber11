@@ -12,7 +12,7 @@ Mismo motor que el cuaderno (lib.py, SVG 2000 × 2588 → PDF carta). Sin línea
 horizontales decorativas: los acentos son verticales o bandas sólidas de cabecera.
 
 Numeración (10 nov): el cuaderno tiene 398 páginas y Matemáticas va de la 7 a la 59 (portada, seis
-misiones y, al final, las hojas de simulacro, 50–59). Las páginas salen de paginas.py: BASE_VIEJA es la
+misiones y, al final, la página de simulacro, 50). Las páginas salen de paginas.py: BASE_VIEJA es la
 numeración con la que se construyeron las misiones y BASE la impresa.
 
 Clases 7 y 8 (decisión de Nelson, 10 nov): C7 y C8, de plan_simulacro.py, para el agente de las guías.
@@ -196,7 +196,7 @@ BASE_VIEJA = {1: 11, 2: 18, 3: 25, 4: 32, 5: 39, 6: 46}
 BASE = {m: PG.nueva(b) for m, b in BASE_VIEJA.items()}
 AREA_PAGS = PG.rango_area("mate")                     # (7, 59)
 SIMULACRO_PAGS = PG.paginas_simulacro("mate")         # [50 … 59]
-SIM = f"{SIMULACRO_PAGS[0]} a {SIMULACRO_PAGS[-1]}"
+SIM = str(SIMULACRO_PAGS[0])
 
 
 def _pags(m):
@@ -212,23 +212,25 @@ CLASES = [
     (5, "Momento 5 · Aleatorio", f"páginas {_pags(5)} del cuaderno"),
     (6, "Momento 6 · Aleatorio avanzado", f"páginas {_pags(6)} del cuaderno"),
     (None, "Simulacro del área", "el simulacro que aplica EDUCATE, en condiciones de examen"),
-    (None, "Socialización del simulacro", f"hojas de simulacro del cuaderno, páginas {SIM}"),
+    (None, "Devolución del simulacro", f"«Mi simulacro» del cuaderno, página {SIM}"),
 ]
 
-# Clases 7 y 8 (decisión de Nelson, 10 nov): el simulacro es una prueba que escoge EDUCATE y no está en
-# el cuaderno; la clase 8 socializa sus preguntas en las hojas de simulacro. C7 y C8: plan_simulacro.py.
+# Clases 7 y 8 (decisión de Nelson, 10 nov; v2 del 1 dic): el simulacro es una prueba que escoge EDUCATE y no
+# está en el cuaderno; el cuaderno trae UNA página de simulacro (hoja de respuestas, resultados y tres errores).
+# La clase 8 es la devolución con las claves a la vista. C7 y C8: plan_simulacro.py.
 import plan_simulacro as PS
-C7, C8 = PS.datos("mate", conteo="contenido (estadística, geometría, álgebra y cálculo)", dinamica=dict(
+C7, C8 = PS.datos("mate", dinamica=dict(
     nombre="El abogado del resultado", formato="en parejas",
-    pasos=["Parejas con la segunda pregunta asignada. Cada uno la trabaja en su esquema hasta «la "
-           "comprobación», sin marcar la opción.",
-           "Intercambian cuadernos. El compañero intenta tumbar el resultado: un dato que sobró, una unidad "
+    pasos=["Parejas con el segundo de sus tres errores, con la pregunta a la vista. Cada uno la rehace en "
+           "borrador hasta tener su resultado, con la clave tapada.",
+           "Intercambian borradores. El compañero intenta tumbar el resultado: un dato que sobró, una unidad "
            "que no cuadra o un número que lo contradiga.",
-           "El dueño lo defiende con su comprobación. Si se lo tumban, corrige y escribe en el salvavidas "
-           "dónde se perdió.",
-           "Recién entonces cada uno tacha con razón las opciones que descartó y marca."],
+           "El dueño lo defiende con su comprobación: reemplaza el resultado en el enunciado. Si se lo "
+           "tumban, corrige y anota en su tarjeta dónde se perdió.",
+           "Recién entonces comparan con la clave, y cada uno escribe en «lo que hago distinto» de ese "
+           "error una comprobación que hará antes de marcar."],
     entrena="Comprobar antes de marcar: reemplazar el resultado en el enunciado y buscar el caso que lo "
-            "tumba. Son «los datos que sí uso» y «la comprobación» del esquema."))
+            "tumba. Es lo que cada uno lleva a «lo que hago distinto» de su tarjeta."))
 
 # Por misión: componente, páginas, las cuatro estrategias y qué tiene que instalar el profe.
 MISIONES = {
@@ -515,10 +517,10 @@ def h2():
             b.append(T(colx[4] + 20, y + 46, [txt], 22, VERDE, weight="700"))
             b.append(T(colx[4] + 20, y + 76, ["verificadas una por una"], 19, GRAY))
         else:
-            b.append(T(colx[2] + 20, y + 58, ["no está en el cuaderno" if n == 7 else f"páginas {SIM}"],
+            b.append(T(colx[2] + 20, y + 58, ["no está en el cuaderno" if n == 7 else f"página {SIM}"],
                        23, GRAY, style="italic"))
             b.append(T(colx[3] + 20, y + 58, ["todo el área"], 22, GRAY))
-            b.append(T(colx[4] + 20, y + 58, ["condiciones de examen" if n == 7 else "6 preguntas por estudiante"],
+            b.append(T(colx[4] + 20, y + 58, ["condiciones de examen" if n == 7 else "3 errores por estudiante"],
                        22, GRAY))
         y += alto + 10
 
@@ -526,9 +528,9 @@ def h2():
     y = nota(b, M, y, CW,
         "Las clases 7 y 8 no traen contenido nuevo. En la 7 el estudiante presenta el simulacro "
         "del área que aplica EDUCATE —un cuadernillo o un PTD que escoge el instituto y que no está "
-        "en el cuaderno—, en condiciones de examen. La 8 es la socialización: cada estudiante "
-        "trabaja seis preguntas de ese simulacro, tres que escoge y tres que le asignas, en las "
-        f"hojas de simulacro del cuaderno (páginas {SIM}).",
+        "en el cuaderno—, en condiciones de examen. La 8 es la devolución: con las claves a la "
+        "vista, cada estudiante saca su puntaje y escoge sus tres errores más caros, en la página "
+        f"{SIM} del cuaderno.",
         ORO, ORO_BG, ORO_LN, "Por qué ocho clases y no seis", 25) + 34
 
     y = seccion(b, y, "Las 24 estrategias del área, agrupadas por componente",
@@ -849,11 +851,11 @@ def hoja_concepto(mis):
 
 # ═══════════════════ hoja 17 · clases 7 y 8 · el simulacro ═══════════════════
 def h16():
-    """Clases 7 y 8 · el simulacro de EDUCATE y su socialización en el cuaderno (C7 y C8).
+    """Clases 7 y 8 · el simulacro de EDUCATE y su devolución (C7 y C8).
     Va en la hoja 17, después de las clases y antes del banco de dinámicas, como en las otras áreas."""
     b = svg_open()
-    y = cabecera(b, "Clases 7 y 8", "El simulacro de EDUCATE y su socialización en el cuaderno",
-                 "PLANEADOR DEL DOCENTE", str(C8["preguntas_cuaderno"]), "preguntas caben en el cuaderno")
+    y = cabecera(b, "Clases 7 y 8", "El simulacro de EDUCATE y su devolución",
+                 "PLANEADOR DEL DOCENTE", str(C8["preguntas_cuaderno"]), "filas en la hoja de respuestas")
     PS.hoja(b, y, C7, C8, AZ, AZ_BG, AZ_LN, seccion, nota)
     pie(b, NUM["sim"], TOT)
     svg_close(b, OUT + f"plan_mate_{NUM['sim']:02d}.svg")
@@ -896,7 +898,7 @@ def h17():
 
     y = seccion(b, y, "Qué tienes que devolver al terminar el área")
     dev = [("Los cuatro registros de clase", "uno por cada clase de contenido, con nombres"),
-           ("El conteo por contenido del simulacro", "el dato que decide el refuerzo"),
+           ("El conteo por competencia del simulacro", "el dato que decide el refuerzo"),
            ("Lo que cambiarías", "va al reporte de los especialistas, que es entregable del proyecto"),
            ("Los avisos nuevos que encuentres", "si hallas un error que no está en esta lista, "
             "escríbelo: la lista se construyó resolviendo, y seguro falta alguno")]

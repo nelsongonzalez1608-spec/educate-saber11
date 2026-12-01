@@ -123,7 +123,7 @@ def _paginas_manifiesto():
             sim.append(x["pagina"])
     for m, d in pags.items():
         assert len(d["taller"]) == 5 and len(d["icfes"]) == 2, f"misión {m}: {d}"
-    assert sorted(pags) == [1, 2, 3, 4, 5, 6] and len(sim) == 10, "el manifiesto de LC no cuadra"
+    assert sorted(pags) == [1, 2, 3, 4, 5, 6] and len(sim) == 1, "el manifiesto de LC no cuadra"
     return pags, portada, sorted(sim)
 
 
@@ -132,7 +132,7 @@ BASE = {m: min(d["taller"] + d["icfes"]) for m, d in PAGINAS.items()}      # 61,
 FIN = {m: max(d["taller"] + d["icfes"]) for m, d in PAGINAS.items()}
 PAGS_AREA = (PORTADA, SIMULACRO[-1])                                       # (60, 112)
 N_PAGS_AREA = PAGS_AREA[1] - PAGS_AREA[0] + 1                              # 53
-SIM_PAGS = f"{SIMULACRO[0]} a {SIMULACRO[-1]}"                             # «103 a 112»
+SIM_PAGS = str(SIMULACRO[0])                                               # «94»
 
 
 def pag_cuaderno(txt):
@@ -147,7 +147,7 @@ CLASES = [(m, f"Momento {m} · " + ("Componente " + c.lower() if m < 6 else c),
           for m, c in [(1, "Semántico"), (2, "Semántico"), (3, "Sintáctico"), (4, "Sintáctico"),
                        (5, "Pragmático"), (6, "Pragmático · cierre del área")]] + [
     (None, "Simulacro del área", "el que aplica EDUCATE · cuadernillo o PTD, fuera del cuaderno"),
-    (None, "Socialización del simulacro", f"páginas {SIM_PAGS} del cuaderno · hojas de simulacro"),
+    (None, "Devolución del simulacro", f"«Mi simulacro» del cuaderno · página {SIM_PAGS}"),
 ]
 
 MISIONES = {
@@ -569,79 +569,107 @@ RETOS = {
 }
 
 
-# ─────────────────── clases 7 y 8 · el simulacro (Nelson, 10 nov) ───────────────────
+# ─────────────────── clases 7 y 8 · el simulacro (Nelson, 10 nov; v2 del 1 dic) ───────────────────
 # El simulacro ya no repite las 24 preguntas de entrenamiento. En la clase 7 el estudiante presenta
-# el simulacro del área que aplique EDUCATE (cuadernillo o PTD), fuera del cuaderno, y al final anota
-# qué preguntas quiere socializar. En la clase 8 se socializan en las hojas de simulacro del cuaderno
-# (rol «Simulacro» del manifiesto, páginas SIM_PAGS), con el esquema de libro/simulacro.py.
+# el simulacro del área que aplique EDUCATE (cuadernillo o PTD), fuera del cuaderno, y al final pasa SUS
+# respuestas a «Mi hoja de respuestas». En la clase 8, con las claves a la vista, cada uno saca su
+# puntaje y escoge sus tres errores más caros en la misma página (rol «Simulacro» del manifiesto,
+# página SIM_PAGS; simulacro_1p.py). El análisis pregunta por pregunta es la «Guía del simulacro»,
+# un cuadernillo aparte que el estudiante hace después, por su cuenta.
 # Estructuras limpias para las guías: textos cortos, sin dibujo; las listas van en orden de clase.
+N_SIM = 30                                    # filas de «Mi hoja de respuestas» (simulacro_1p.N_PREG)
+CONTEO = "proceso"                            # la fila de «Mis resultados»: CL · SG · RE (simulacro.AREA["lc"])
 C7 = dict(
     titulo="Clase 7 · el simulacro",
     sub="Condiciones de prueba, en silencio y con reloj",
     donde="Fuera del cuaderno: el simulacro del área que aplique EDUCATE, en cuadernillo o en PTD.",
+    que_es=("El estudiante presenta el simulacro del área que aplique EDUCATE: un cuadernillo o un PTD que "
+            f"escoge el instituto. No está en el cuaderno. Lo único del cuaderno que se usa es una página, la "
+            f"{SIM_PAGS}: «Mi simulacro»."),
     tiempos=[("Antes de empezar", 10, "Reglas de la prueba, cuadernillo u hoja de respuestas (o el "
               "ingreso a la PTD) y el cuaderno cerrado debajo del puesto."),
              ("El simulacro", 90, "En silencio, de corrido. Se puede subrayar y escribir al margen del "
               "cuadernillo: en la prueba real también se puede, y es lo que se entrenó."),
-             ("Lo que quiero socializar", 20, f"Se abre el cuaderno en la página {SIMULACRO[0]}. Cada uno "
-              "anota en el membrete de un esquema el número de cada pregunta que quiere socializar, "
-              "marca «la escogí yo» y escribe en «Marqué» la letra que marcó.")],
+             ("Lo que anoto", 20, f"Cada uno abre su cuaderno en la página {SIM_PAGS}, escribe su nombre y el "
+              "n.º del simulacro y pasa SUS respuestas a «Mi hoja de respuestas»: el n.º de la pregunta y la "
+              "letra que marcó. Al terminar se recogen las hojas de respuestas. No se corrige.")],
     pasos=["El simulacro es el que aplica EDUCATE: no se arma con las preguntas de entrenamiento del "
            "cuaderno, que el estudiante ya resolvió.",
            "No se responde ninguna duda, ni de vocabulario, y no se dice ninguna clave.",
-           f"Al final, en las hojas de simulacro (páginas {SIM_PAGS}), cada uno anota hasta tres "
-           "preguntas que quiere socializar: el número y la letra que marcó. «Era» queda vacío.",
+           f"Al final, en «Mi hoja de respuestas» (página {SIM_PAGS}), cada uno pasa sus respuestas. La "
+           "casilla «acerté» y «Mis resultados» quedan vacías hasta la clase 8.",
            "Se recogen las hojas de respuesta (o se cierra la PTD): de ahí sale la lista de las "
            "preguntas más falladas para la clase 8."],
     no_hace="No corrige, no adelanta claves y no comenta el simulacro: todo eso es la clase 8.",
-    cuaderno=f"Hojas de simulacro, páginas {SIM_PAGS}: solo el membrete (n.º, «la escogí yo», «Marqué»).",
+    cuaderno=(f"Página {SIM_PAGS}, «Mi hoja de respuestas»: nombre, n.º del simulacro y las letras marcadas. "
+              f"La página trae {N_SIM} filas; si el simulacro trae menos o más preguntas, se llenan las que haya."),
+    al_final=("Cada estudiante pasa a su cuaderno las respuestas que marcó: así llega a la clase 8 con su hoja "
+              "de respuestas lista y no necesita el cuadernillo para saber qué respondió."),
+    conteo=CONTEO,
 )
 
-# El esquema de la hoja de simulacro de Lectura Crítica, en el orden en que se llena (simulacro.py, v2).
+# Las tres piezas de la página del simulacro de Lectura Crítica, en el orden en que se llenan (simulacro_1p.py).
 ESQUEMA_SIM = [
-    ("Membrete", "n.º, la escogí o me la asignaron, qué marqué y cuál era, nivel, proceso, texto y "
-                 "estrategia"),
-    ("Me piden", "qué dice, cómo se arma, qué supone o qué tan válido es; y el texto en una frase mía"),
-    ("La evidencia", "la frase exacta copiada, o la parte de la imagen, con su párrafo o línea"),
-    ("Mi lectura", "el razonamiento, con una herramienta: subrayo, mapa de párrafos, tesis o imagen"),
-    ("Las trampas", "N no lo dice · O dice otra cosa · E exagera o generaliza · R no responde"),
-    ("Tacho con razón", "una razón por cada opción descartada, con la letra de su trampa"),
-    ("Salvavidas", "me perdí en… y la pista que no vi"),
-    ("Lo que me llevo", "una frase que me sirva en el examen de verdad"),
+    ("Mi hoja de respuestas", f"{N_SIM} filas: el n.º de la pregunta, las letras A a D y la casilla «acerté». "
+                              "En la clase 7 marca la letra que respondió; en la clase 8, con las claves a la "
+                              "vista, marca «acerté»."),
+    ("Mis resultados", "Los aciertos por proceso (identificar y ubicar información local, relacionar e "
+                       "interpretar, evaluar y reflexionar), el puntaje de 0 a 100, el nivel de 1 a 4 y su "
+                       "meta, copiada de la portada del área."),
+    ("Mis tres errores más caros", "Tres tarjetas, una por error: el n.º de la pregunta; por qué falló (no leí "
+                                  "bien, no sabía el concepto, me confundí entre dos opciones, me faltó tiempo "
+                                  "o adiviné); y «lo que hago distinto» la próxima vez."),
 ]
 
 C8 = dict(
-    titulo="Clase 8 · la socialización",
-    sub=f"En las hojas de simulacro del cuaderno, páginas {SIM_PAGS}",
-    paginas=list(SIMULACRO),
+    titulo="Clase 8 · la devolución",
+    sub=f"Con las claves a la vista · «Mi simulacro», página {SIM_PAGS}",
+    paginas=list(SIMULACRO), rango=SIM_PAGS, hojas=1, preguntas_cuaderno=N_SIM,
     esquema=ESQUEMA_SIM,
-    reparto=dict(escoge=3, asigna=3,
-                 regla="El estudiante trae de la clase 7 las que escogió; el profe asigna las tres que "
-                       "más falló el grupo. Si una escogida coincide con una asignada, cuenta una vez y "
-                       "el estudiante escoge otra."),
+    reparto=dict(escoge=3, modela=1,
+                 regla="Cada estudiante escoge sus tres errores más caros: las preguntas que falló y le "
+                       "costaron más puntaje. El profe modela una sola, la más fallada del grupo, en el "
+                       "tablero. Si alguien tiene menos de tres errores, escoge las que acertó dudando."),
+    por_simulacro=dict(paginas=1, preguntas=N_SIM, errores=3),
     dinamica=("La evidencia primero", 20,
-              ["Equipos de tres. Cada equipo recibe una de las preguntas asignadas.",
+              ["Equipos de tres. Cada equipo trabaja el segundo error de uno de sus integrantes, con el texto "
+               "a la vista.",
                "Nadie dice la letra: primero se lee en voz alta el renglón que la sostiene (la evidencia).",
-               "Después, cada opción descartada se tacha diciendo su trampa: N, O, E o R.",
-               "El equipo expone en un minuto; el grupo solo acepta la letra si el renglón la sostiene."],
-              "Señalar la evidencia antes de responder y descartar con una razón, que es el movimiento "
-              "de «Del texto a la evidencia», el esquema de la hoja.",
-              "Proyector con la pregunta · las hojas de simulacro"),
+               "Después, cada opción descartada se tacha diciendo su trampa: N no lo dice, O dice otra cosa, "
+               "E exagera o generaliza, R es cierta pero no responde.",
+               "El equipo expone en un minuto; el grupo solo acepta la letra si el renglón la sostiene. El "
+               "dueño escribe en su tarjeta, en «lo que hago distinto», la pista que no vio."],
+              "Señalar la evidencia antes de responder y descartar con una razón: el movimiento de «Del texto a "
+              "la evidencia». Es lo que cada uno lleva a «lo que hago distinto» de su tarjeta.",
+              f"Proyector con la pregunta · el cuaderno, página {SIM_PAGS}"),
+    formato="en equipos de tres",
     # Las seis fases aprobadas (15·20·35·20·20·10), con lo que se hace en la clase 8.
-    fases=["El profe proyecta la lista de las más falladas por el grupo y nombra las tres asignadas. "
-           "Cada uno revisa lo que anotó en la clase 7.",
-           "El profe modela la más fallada y todos la llenan en un esquema libre de su hoja de simulacro: "
-           "me piden, la evidencia, las trampas y el tacho, en voz alta y en pantalla.",
-           "Cada uno llena sus esquemas: las otras dos asignadas y las que escogió. El profe circula y "
-           "pide el renglón antes que la letra.",
-           "Dinámica «La evidencia primero» con las asignadas, en equipos de tres.",
-           "Cada uno termina solo sus escogidas y llena el salvavidas de cada esquema: dónde se perdió "
-           "y qué pista no vio.",
-           "«Lo que me llevo» de cada esquema, el puntaje en «Mi puntaje en Lectura Crítica» de la "
-           f"portada (página {PORTADA}) y la carita de salida de la clase 8."],
-    no_hace="No resuelve todas las preguntas del simulacro ni dicta las claves en lista: se socializa "
-            "la que tiene esquema, con su evidencia.",
+    fases=["Pones las claves a la vista (proyectadas o en el tablero; verifica las de las tres más falladas "
+           "resolviéndolas antes) y nombras la más fallada. Cada uno, con «Mi hoja de respuestas» abierta "
+           f"(página {SIM_PAGS}), marca «acerté» donde su letra coincide con la clave y cuenta los aciertos "
+           f"por {CONTEO}.",
+           "Modelas en el tablero la pregunta más fallada del grupo, en voz alta: qué le piden, qué renglón "
+           "del texto la sostiene y en qué trampa cae quien falla. El grupo mira y anota; nadie llena nada "
+           "todavía.",
+           f"Cada uno llena «Mis resultados»: los aciertos por {CONTEO}, el puntaje y el nivel (con la regla "
+           "que escribiste en el tablero) y su meta, que copia de la portada del área "
+           f"(página {PORTADA}). Después escoge sus tres errores más caros y llena en cada tarjeta el n.º y "
+           "por qué falló. Pasas por los puestos mirando el «por qué», no la letra.",
+           "Dinámica «La evidencia primero» con el segundo de sus tres errores, en equipos de tres. Cada uno "
+           "escribe el resultado en SU tarjeta.",
+           "En silencio, cada uno rehace el tercero de sus errores, señalando primero el renglón que lo "
+           "sostiene, y llena «lo que hago distinto» de esa tarjeta. Es el dato de seguimiento de la clase.",
+           "Cada uno lee en voz alta «lo que hago distinto» de uno de sus errores. Carita de salida y la "
+           "portada del área con las ocho clases marcadas."],
+    no_hace="No resuelve todas las preguntas del simulacro ni dicta las claves en lista: se trabaja la "
+            "más fallada y, cada uno, sus tres errores.",
+    revisa=("Lo que revisas en cada tarjeta de error: que estén el n.º, el «por qué fallé» marcado y «lo que "
+            "hago distinto» escrito como una acción, no como la respuesta. Una tarjeta con solo el n.º no cuenta."),
+    alcance=(f"El cuaderno trae una sola página de simulacro (la {SIM_PAGS}). El análisis pregunta por "
+             "pregunta no se hace en clase: queda en la «Guía del simulacro», un cuadernillo aparte que el "
+             "estudiante trabaja después, por su cuenta."),
 )
+
 
 
 # ─────────────────────────────── hojas ───────────────────────────────
@@ -681,8 +709,8 @@ def h1():
     y = seccion(b, y, "El área en números",
         "Lo que ya está construido y verificado. Lectura Crítica es el área con más material "
         "registrado para el profe: por eso este planeador trae, clase por clase, lo que hay que "
-        f"instalar y lo que hay que proyectar. Al final del área, las páginas {SIM_PAGS} son las "
-        "hojas de simulacro: ahí se socializa en la clase 8 el simulacro que aplica EDUCATE en la 7.")
+        f"instalar y lo que hay que proyectar. Al final del área, la página {SIM_PAGS} es «Mi "
+        "simulacro»: ahí se pasan las respuestas en la clase 7 y se sacan el puntaje y los tres errores en la 8.")
     cif = [(str(N_PAGS_AREA), f"páginas del cuaderno\\n{PAGS_AREA[0]} a {PAGS_AREA[1]}, con el simulacro", LC), ("60", "preguntas del libro\\ncon su andamiaje", LC),
            ("24", "preguntas Saber 11\\npara entrenar", VERDE), ("18", "sellos «aquí entra\\nel profe»", ORO),
            ("21", "textos para\\nproyectar completos", "#1F4E8C")]
@@ -745,8 +773,8 @@ def h2():
                  dsub="páginas del cuaderno")
     y = seccion(b, y, "Qué se ve en cada sábado",
         "Seis clases de contenido, una por momento, y dos para el simulacro: en la 7 se presenta el "
-        "simulacro que aplica EDUCATE, fuera del cuaderno; en la 8 se socializa en las hojas de "
-        "simulacro del cuaderno. El número de clases es fijo: no se recorta aunque un momento quede largo.")
+        "simulacro que aplica EDUCATE, fuera del cuaderno; en la 8 se hace la devolución, con "
+        "las claves a la vista, en la página «Mi simulacro» del cuaderno. El número de clases es fijo: no se recorta aunque un momento quede largo.")
     colx = [M, M + 120, M + 690, M + 1000, M + 1420]
     y = encabezado_tabla(b, y, list(zip(colx, ["CLASE", "QUÉ SE TRABAJA", "COMPETENCIA",
                                                 "PARA EL PROFE", "ENTRENAMIENTO ICFES"])), 54)
@@ -774,13 +802,13 @@ def h2():
             siete = n == 7
             b.append(T(colx[2] + 20, y + 58, ["CL · SG · RE"], 23, GRAY))
             b.append(T(colx[3] + 20, y + 46, ["aplica y cuida el reloj" if siete else
-                                              "asigna las más falladas"], 22, INK, weight="700"))
+                                              "modela la más fallada"], 22, INK, weight="700"))
             b.append(T(colx[3] + 20, y + 76, ["no responde dudas" if siete else
-                                              "el estudiante escoge otras"], 19, GRAY))
+                                              "cada uno, sus tres errores"], 19, GRAY))
             b.append(T(colx[4] + 20, y + 46, ["no repite las 24" if siete else
-                                              f"{len(SIMULACRO) * 3} esquemas"], 22, GRAY, weight="700"))
+                                              "1 página de simulacro"], 22, GRAY, weight="700"))
             b.append(T(colx[4] + 20, y + 76, ["son del entrenamiento" if siete else
-                                              "para socializar"], 19, GRAY))
+                                              "sin esquemas por pregunta"], 19, GRAY))
         y += alto + 10
     y += 24
 
@@ -1011,20 +1039,20 @@ def hoja_clase_b(mis):
 
 
 def h17():
-    """Clases 7 y 8 · el simulacro que aplica EDUCATE y su socialización en el cuaderno (C7, C8)."""
+    """Clases 7 y 8 · el simulacro que aplica EDUCATE y su devolución (C7, C8)."""
     b = svg_open()
-    y = cabecera(b, "Clases 7 y 8", "El simulacro del área y su socialización",
-                 derecha=str(len(SIMULACRO)), dsub=f"páginas de simulacro · {SIM_PAGS}")
+    y = cabecera(b, "Clases 7 y 8", "El simulacro del área y su devolución",
+                 derecha=SIM_PAGS, dsub="página de «Mi simulacro»")
     y = seccion(b, y, "Qué son estas dos clases",
         "No traen contenido nuevo ni repiten las 24 preguntas de entrenamiento, que el estudiante ya "
-        "resolvió. En la 7 presenta el simulacro del área que aplica EDUCATE; en la 8 lo socializa en "
-        "su cuaderno, pregunta por pregunta, con la evidencia en la mano.")
+        "resolvió. En la 7 presenta el simulacro del área que aplica EDUCATE; en la 8, con las "
+        "claves a la vista, saca su puntaje y escoge sus tres errores más caros en su cuaderno.")
     reloj7 = " · ".join(f"{m}' {n.lower()}" for n, m, _ in C7["tiempos"])
-    dos = [(dict(C7, sub=reloj7), ROJO, ROJO_BG, ROJO_LN, C7["pasos"] + [C7["no_hace"]]),
+    dos = [(dict(C7, sub=reloj7), ROJO, ROJO_BG, ROJO_LN, C7["pasos"][1:] + [C7["no_hace"]]),
            (C8, VERDE, VERDE_BG, VERDE_LN,
             [C8["reparto"]["regla"],
-             f"Cada pregunta se socializa en un esquema de las hojas de simulacro (páginas {SIM_PAGS}): "
-             "tres por página, treinta en total.",
+             f"Todo cabe en una página del cuaderno, la {SIM_PAGS}: la hoja de respuestas, los resultados "
+             "y las tres tarjetas de error. No hay esquemas por pregunta.",
              "La pregunta que gobierna la clase: ¿qué renglón del texto sostiene la respuesta, y qué "
              "trampa tenía cada opción que descarté?"])]
     an = (CW - 20) / 2
@@ -1045,7 +1073,7 @@ def h17():
 
     # clase 8: las seis fases aprobadas
     y = seccion(b, y, "Clase 8 · minuto a minuto",
-        "Las seis fases aprobadas, con la socialización puesta encima. " + C8["no_hace"])
+        "Las seis fases aprobadas, con la devolución puesta encima. " + C8["no_hace"])
     reloj = 0
     for (nom, mins, c, *_), txt in zip(FASES, C8["fases"]):
         lin = wrap_px(txt, 21, CW - 480)
@@ -1059,33 +1087,32 @@ def h17():
         y += h + 6
     y += 22
 
-    # el esquema de la hoja de simulacro
-    y = seccion(b, y, f"El esquema de la hoja de simulacro · páginas {SIM_PAGS}",
-        "Uno por pregunta, en este orden. Sirve para cualquier pregunta del área: el estudiante marca "
-        "qué le piden y escoge la herramienta.")
-    an4 = (CW - 3 * 14) / 4
+    # las tres piezas de la página del simulacro
+    y = seccion(b, y, f"La página del simulacro, pieza por pieza · página {SIM_PAGS}",
+        "En este orden. La hoja de respuestas se llena en la clase 7; lo demás, en la 8. " + C8["revisa"])
+    an4 = (CW - 2 * 14) / 3
     alt4 = max(52 + len(wrap_px(d_, 19, an4 - 56)) * 26 for _, d_ in ESQUEMA_SIM) + 10
     for k, (t_, d_) in enumerate(ESQUEMA_SIM):
-        x = M + (k % 4) * (an4 + 14)
-        yy = y + (k // 4) * (alt4 + 12)
+        x = M + (k % 3) * (an4 + 14)
+        yy = y
         b.append(rect(x, yy, an4, alt4, LC_BG if k % 2 == 0 else "white", r=14, stroke=LC_LN, sw=1.8))
         b.append(rect(x + 10, yy + 10, 4, alt4 - 20, LC, r=2))
         b.append(T(x + 32, yy + 36, [f"{k+1} · {t_.upper()}"], 17, LC, weight="700", ls=1.2))
         parrafo_j(b, x + 32, yy + 44, d_, an4 - 56, 19, INK, lh=26)
-    y += 2 * alt4 + 12 + 30
+    y += alt4 + 30
 
-    # la dinámica de socialización
+    # la dinámica de la devolución
     # bloque_dinamica rotula la tarjeta «E1» (estrategia 1 de la misión); aquí no es de una misión,
     # así que su chip dice «C8». Mismo ancho de chip: dos caracteres de 19 px.
     n0 = len(b)
     y = bloque_dinamica(b, y, 0, C8["dinamica"], "Del texto a la evidencia", VERDE)
     b[n0:] = [e.replace(">E1<", ">C8<") for e in b[n0:]]
 
-    # el registro del profe: las tres asignadas (lo llena antes de la clase 8)
+    # el registro del profe: las tres más falladas; la primera es la que modela (lo llena antes de la clase 8)
     cx = [M, M + 190, M + 520, M + 1180]
-    y = encabezado_tabla(b, y + 4, list(zip(cx, ["ASIGNADA", "N.º EN EL SIMULACRO", "QUÉ PEDÍA",
+    y = encabezado_tabla(b, y + 4, list(zip(cx, ["MÁS FALLADA", "N.º EN EL SIMULACRO", "QUÉ PEDÍA",
                                                    "QUÉ FALLÓ EL GRUPO"])), 50)
-    for k in range(1, C8["reparto"]["asigna"] + 1):
+    for k in range(1, 4):
         b.append(rect(M, y, CW, 54, "white", r=12, stroke=LC_LN, sw=1.8))
         b.append(rect(M + 10, y + 10, 4, 34, VERDE, r=2))
         b.append(T(cx[0] + 60, y + 37, [str(k)], 24, VERDE, weight="700", anchor="middle"))
@@ -1139,7 +1166,7 @@ def h24():
     y += 26
     y = seccion(b, y, "Qué tienes que devolver al terminar el área")
     dev = [("Los seis registros de clase", "con nombres, no «algunos»"),
-           ("Las preguntas más falladas del simulacro", "las que asignaste en la clase 8 y cómo quedaron"),
+           ("Las preguntas más falladas del simulacro", "la que modelaste en la clase 8 y cómo quedó"),
            ("Las franjas de vocabulario", "tres cuadernos al azar, fotografiados"),
            ("Los avisos nuevos que encuentres", "la lista se construyó resolviendo, y seguro falta alguno")]
     for t, s_ in dev:

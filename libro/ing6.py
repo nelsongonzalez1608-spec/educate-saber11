@@ -1,6 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """Inglés · Misión 6 · Parte 7 del ICFES · componente gramatical · léxico · páginas 331–344.
+VERSIÓN 2 DEL CUADERNO (316 páginas): la misión trabaja 10 preguntas, como las demás áreas: las de la clase,
+plan_ing.REPARTO[6]["clase"] = [1, 2, 5, 6, 8, 9, 12, 13, 14, 16] (conservan su número del libro). Las otras 14 (reto y casa) ya no tienen tarjeta:
+se trabajan en el libro, con la misma estrategia. 5 hojas de taller de 2 tarjetas (ing6_t1…t5; páginas por manifiesto).
+La v1 (398 páginas) trabajaba las 24: todos los datos (Q, instrumentos) se conservan; solo cambia qué se construye (rama v1-398-paginas-rama).
+
 Es la última misión del cuaderno: cierra el área de Inglés.
 
 Libro fuente: «PRUEBA DE CAMPO MISIÓN 6» de Inglés (fuente_libro/INGLÉS), páginas 468–470.
@@ -61,7 +66,9 @@ from taller_base import *
 
 configurar("Inglés", 6, "gramatical · léxico",
            tema="Parte 7 · Leer todo el texto antes de llenar el espacio",
-           nota="LO QUE SUBRAYÉ EN EL TEXTO", prefijo="Subestrategia", n_hojas=12)
+           nota="LO QUE SUBRAYÉ EN EL TEXTO", prefijo="Subestrategia", n_hojas=5)
+PAGINAS_NUEVAS = True      # v2: build() lee la numeración del manifiesto (construye.py no la traduce)
+CLASE = [1, 2, 5, 6, 8, 9, 12, 13, 14, 16]   # las 10 que entran al cuaderno (= plan_ing.REPARTO[6]["clase"])
 MORADO = "#5B3E96"
 EST = {1: ("La línea de tiempo del verbo", EDU_AZUL),
        2: ("La palabra de al lado manda la forma", EDU_ROJO),
@@ -1155,10 +1162,10 @@ def _q(n):
 Q = {n: _q(n) for n in range(1, 25)}
 
 
-def build(pages=(331, 332, 333, 334, 335, 336, 338, 339, 340, 341, 342, 343)):
+def build(pages=paginas_manifiesto("ing6_t1", "ing6_t2", "ing6_t3", "ing6_t4", "ing6_t5")):
     out = []
-    for k in range(12):
-        out.append(hoja_taller(f"ing6_t{k + 1}", pages[k], k + 1, Q[2 * k + 1], Q[2 * k + 2]))
+    for k in range(5):
+        out.append(hoja_taller(f"ing6_t{k + 1}", pages[k], k + 1, Q[CLASE[2 * k]], Q[CLASE[2 * k + 1]]))
     return out
 
 

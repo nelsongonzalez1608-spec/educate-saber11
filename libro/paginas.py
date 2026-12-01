@@ -1,6 +1,24 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Numeración final del cuaderno · 398 páginas (armado final, 10 nov 2026).
+"""VERSIÓN 2 (1 dic 2026) · 316 páginas. La v1 de 398 está en la rama v1-398-paginas-rama.
+
+Qué cambió frente a la v1 (decisión de Nelson, 28 nov y 1 dic): el simulacro pasa de 10 o 6 páginas a UNA por área
+(la hoja de respuestas y de resultados; el análisis pregunta por pregunta sale a un cuadernillo aparte); Inglés
+trabaja 10 preguntas por misión como las demás áreas (43 páginas en vez de 77); el cierre post-prueba pasa de 2
+páginas a 1 (se conserva la última cara con el mensaje final).
+
+    1–6       Apertura (ap_b_1 … ap_b_6)
+    7–50      Matemáticas            43 + simulacro 1
+    51–94     Lectura Crítica        43 + 1
+    95–138    Sociales y Ciudadanas  43 + 1
+    139–182   Biología               43 + 1
+    183–226   Química                43 + 1
+    227–270   Física                 43 + 1
+    271–314   Inglés                 43 + 1
+    315       Cierre post-prueba (cierre_b_12)
+    316       Mensaje final (cierre_b_3)
+
+Numeración final del cuaderno · 398 páginas (armado final, 10 nov 2026; v1).
 
 Es la única fuente de la numeración. Sale de las decisiones de Nelson del 10 nov
 (tablero/decisiones.csv): apertura nueva de 6 páginas, cada área con su portada, sus 6 misiones y
@@ -30,22 +48,21 @@ import os
 RAIZ = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
 MAPA_JSON = os.path.join(RAIZ, "tablero", "mapa_paginas.json")
 
-TOTAL = 398
+TOTAL = 316
 APERTURA = (1, 6)
-CIERRE = (396, 397)
-MENSAJE_FINAL = 398
+CIERRE = (315, 315)
+MENSAJE_FINAL = 316
 
 # (clave del manifiesto, nombre, primera vieja, última vieja, primera nueva, páginas de simulacro)
 AREAS = [
-    ("mate", "Matemáticas", 10, 52, 7, 10),
-    ("lc", "Lectura Crítica", 53, 95, 60, 10),
-    ("soc", "Sociales y Ciudadanas", 96, 138, 113, 10),
-    ("bio", "Biología", 139, 181, 166, 6),
-    ("qui", "Química", 182, 224, 215, 6),
-    ("fis", "Física", 225, 267, 264, 6),
-    ("ing", "Inglés", 268, 344, 313, 6),
+    ("mate", "Matemáticas", 10, 52, 7, 1),
+    ("lc", "Lectura Crítica", 53, 95, 51, 1),
+    ("soc", "Sociales y Ciudadanas", 96, 138, 95, 1),
+    ("bio", "Biología", 139, 181, 139, 1),
+    ("qui", "Química", 182, 224, 183, 1),
+    ("fis", "Física", 225, 267, 227, 1),
+    ("ing", "Inglés", 268, 310, 271, 1),   # v2: 268 es la portada; las misiones de Inglés usan PAGINAS_NUEVAS
 ]
-
 
 def _calcular():
     mapa, rangos, sims = {}, {}, {}
@@ -59,7 +76,7 @@ def _calcular():
         rangos[clave] = (ini, fin_mis + n_sim)
         sig = fin_mis + n_sim + 1
     assert sig == CIERRE[0], f"las áreas terminan en {sig - 1} y el cierre empieza en {CIERRE[0]}"
-    assert CIERRE[1] + 1 == MENSAJE_FINAL == TOTAL
+    assert CIERRE[1] + 1 == MENSAJE_FINAL == TOTAL, (CIERRE, MENSAJE_FINAL, TOTAL)
     return mapa, rangos, sims
 
 

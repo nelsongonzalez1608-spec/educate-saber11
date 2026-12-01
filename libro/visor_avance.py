@@ -14,17 +14,17 @@ import csv, json, os, subprocess, sys, datetime
 RAIZ = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
 ENT, TAB, LIB = (os.path.join(RAIZ, d) for d in ("entregables", "tablero", "libro"))
 # armado final (10 nov): un solo PDF con las 398 páginas; (archivo, primera, última, desplazamiento)
-PDFS = [("Cuaderno_Saber11_completo_398_paginas.pdf", 1, 398, 0)]
+PDFS = [("Cuaderno_Saber11_completo_316_paginas.pdf", 1, 316, 0)]
 # los PDF por sección (arma_pdf.PARTES): se copian tal cual a descargas/
 CUADERNO = [("Cuaderno_01_Apertura_p1-6.pdf", "Apertura", 1, 6),
-            ("Cuaderno_02_Matematicas_p7-59.pdf", "Matemáticas", 7, 59),
-            ("Cuaderno_03_LecturaCritica_p60-112.pdf", "Lectura Crítica", 60, 112),
-            ("Cuaderno_04_Sociales_p113-165.pdf", "Sociales y Ciudadanas", 113, 165),
-            ("Cuaderno_05_Biologia_p166-214.pdf", "Biología", 166, 214),
-            ("Cuaderno_06_Quimica_p215-263.pdf", "Química", 215, 263),
-            ("Cuaderno_07_Fisica_p264-312.pdf", "Física", 264, 312),
-            ("Cuaderno_08_Ingles_p313-395.pdf", "Inglés", 313, 395),
-            ("Cuaderno_09_Cierre_p396-398.pdf", "Cierre", 396, 398)]
+            ("Cuaderno_02_Matematicas_p7-50.pdf", "Matemáticas", 7, 50),
+            ("Cuaderno_03_LecturaCritica_p51-94.pdf", "Lectura Crítica", 51, 94),
+            ("Cuaderno_04_Sociales_p95-138.pdf", "Sociales y Ciudadanas", 95, 138),
+            ("Cuaderno_05_Biologia_p139-182.pdf", "Biología", 139, 182),
+            ("Cuaderno_06_Quimica_p183-226.pdf", "Química", 183, 226),
+            ("Cuaderno_07_Fisica_p227-270.pdf", "Física", 227, 270),
+            ("Cuaderno_08_Ingles_p271-314.pdf", "Inglés", 271, 314),
+            ("Cuaderno_09_Cierre_p315-316.pdf", "Cierre", 315, 316)]
 
 
 def imagenes(out, pags):

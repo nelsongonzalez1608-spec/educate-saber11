@@ -494,26 +494,26 @@ def esc_ronda(A, mis_clase):
     """La ronda de claves de la tarea, al comenzar la clase."""
     m, ns, rot = P.ronda_de(mis_clase)[0]
     ident = f"ronda{mis_clase}"
-    pags = P.rango([P.pag_tarjeta(m, n) for n in ns])
+    cita = P.cita_libro_lista(m, ns)
     nums = "".join(f"<span>{n}</span>" for n in ns)
     h = (f'<div class="eyebrow"><span class="min" style="--accent:var(--m1)">Ronda de claves · 5 min</span>'
          f'<span class="kicker">Tarea de la Misión {m} · {E(rot)}</span></div>'
          f'<h2>Antes de empezar: la tarea de la Misión {m}</h2>'
-         f'<p class="lead">Cuaderno abierto en las páginas {E(pags)} y un color distinto en la mano. Junto a cada '
-         f'X escribe la pista que no viste.</p>'
+         f'<p class="lead">Libro abierto en la tarea, preguntas {E(cita)}, y un color distinto en la mano. Junto a '
+         f'cada X escribe la pista que no viste.</p>'
          f'<div class="nums">{nums}</div>'
          f'<div class="ctl"><button class="btn" data-show="{ident}">Revelar las claves de la tarea</button></div>'
          f'<div class="clave kgrid" id="{ident}" hidden>{kgrid(m, ns)}</div>')
     apoyo = [f"Las claves: {', '.join(f'{n}·{P.CLAVES[m][n]}' for n in ns)}.",
-             "Manos arriba por tarjeta: la más fallada se explica en un minuto, con la pista. Las demás van a tu "
+             "Manos arriba por pregunta: la más fallada se explica en un minuto, con la pista. Las demás van a tu "
              "registro. No se corrige la letra: se escribe la pista que faltó."]
     for n in ns:
-        apoyo += [f"Tarjeta {n} · {x}" for x in avisos_de(m, n)]
+        apoyo += [f"Pregunta {n} · {x}" for x in avisos_de(m, n)]
     if m == 3 and 32 in ns:
         apoyo.append("La 32 no tiene letra: se escribe «in».")
     return dict(m=0, min=5, html=h, guia=dict(
         obj="Que la tarea se revise en cinco minutos y cada uno vea qué pista no vio.",
-        decir=["«Cuaderno abierto en la tarea. Lápiz de otro color. Voy a revelar las claves: chulita o X, y "
+        decir=["«Libro abierto en la tarea. Lápiz de otro color. Voy a revelar las claves: chulita o X, y "
                "junto a cada X la pista que no vieron.»"], apoyo=apoyo))
 
 
@@ -521,18 +521,19 @@ def esc_reto(A, mis):
     nom, mins, txt = P.RETOS[mis]
     r = P.REPARTO[mis]["reto"]
     extra, apoyo = "", ["Si un equipo entrega una sola hoja para los tres, el reto no cuenta. La discusión es "
-                        "compartida; el registro es individual, en el cuaderno de cada uno."]
+                        "compartida; la constancia es individual: la pista subrayada y la palabra al margen del libro de cada uno, "
+                        "y la palabra que frenó en la franja «palabras que me frenaron» de su hoja de taller."]
     if r:
         ident = f"reto{mis}"
-        pags = P.rango([P.pag_tarjeta(mis, n) for n in r])
+        cita = P.cita_libro_lista(mis, r)
         extra = (f'<div class="nums">{"".join(f"<span>{n}</span>" for n in r)}</div>'
-                 f'<p class="sub">Cuaderno, páginas {E(pags)}.</p>'
+                 f'<p class="sub">Con el libro abierto: preguntas {E(cita)}. No tienen tarjeta en el cuaderno.</p>'
                  f'<div class="ctl"><button class="btn" data-show="{ident}">Revelar las claves del reto</button></div>'
                  f'<div class="clave kgrid" id="{ident}" hidden>{kgrid(mis, r)}</div>')
         apoyo.insert(0, f"Las claves del reto: {', '.join(f'{n}·{P.CLAVES[mis][n]}' for n in r)}. Revélalas al final, "
                         "después de las defensas.")
         for n in r:
-            apoyo += [f"Tarjeta {n} · {x}" for x in avisos_de(mis, n)]
+            apoyo += [f"Pregunta {n} · {x}" for x in avisos_de(mis, n)]
         if mis == 3:
             apoyo.append("La 32 no tiene letra: ninguna opción sirve y se escribe «in» («acting in the interests of»).")
     else:
@@ -540,7 +541,7 @@ def esc_reto(A, mis):
                         "«Yes, please, thank you» · «Yes, it is. It opens at nine» · «Yes, I did. It was easy» · "
                         "«I agree, it was boring» o «Really? I liked it» · «Oh no! Is he OK?».")
     h = (f'<div class="eyebrow"><span class="min" style="--accent:var(--m4)">Reto en equipo · {mins} min</span>'
-         f'<span class="kicker">Equipos de tres · cada uno responde en su cuaderno</span></div>'
+         f'<span class="kicker">Equipos de tres · con el libro abierto, constancia de cada uno</span></div>'
          f'<h2>Reto del corte: {E(nom)}</h2>'
          f'<div class="card big edge mt" style="--accent:var(--m4)"><p class="lead">{E(txt)}</p>{extra}</div>'
          f'<div class="note mt" style="--accent:var(--m4)">{UI["reto_defensa"]}</div>')
@@ -630,21 +631,21 @@ def escenas_contenido(A, mis):
     casa = P.REPARTO[mis]["casa"]
     if casa:
         filas = "".join(
-            f'<li>Tarjetas <b>{E(P.nums(ns))}</b> ({E(rot)}, páginas '
-            f'{E(P.rango([P.pag_tarjeta(mis, n) for n in ns]))}): se revisan al comenzar la clase {c_}.</li>'
+            f'<li>Preguntas <b>{E(P.cita_libro_lista(mis, ns))}</b> ({E(rot)}): se revisan al comenzar la clase '
+            f'{c_}.</li>'
             for ns, c_, rot in casa)
         tarea = (f'<div class="card edge mt" style="--accent:var(--oro)"><h3>Para la casa</h3>'
-                 f'<ol class="pasos">{filas}</ol><p class="sub">Con el instrumento lleno, como en clase. La ronda de '
+                 f'<ol class="pasos">{filas}</ol><p class="sub">En el libro, con la pista subrayada y la palabra al margen. La ronda de '
                  f'claves es de cinco minutos.</p></div>')
     else:
         tarea = ('<div class="card edge mt" style="--accent:var(--oro)"><h3>Para la casa</h3>'
-                 '<p>Esta misión no deja tarea: todas sus tarjetas se hicieron en clase o en el reto.</p></div>')
+                 '<p>Esta misión no deja tarea: todas sus preguntas se hicieron en clase o en el reto.</p></div>')
     cierre["html"] += tarea
     viejo = "La palabra nueva del día, en la franja de vocabulario, con tus palabras."
     cierre["html"] = cierre["html"].replace(viejo, "La palabra o la expresión del día, en la franja de vocabulario, "
                                                    "con tus palabras.")
     cierre["guia"]["apoyo"].insert(0, "Di la tarea en voz alta y que la anoten: " + (
-        "; ".join(f"tarjetas {P.nums(ns)}, ronda en la clase {c_}" for ns, c_, _ in casa) if casa else "no hay."))
+        "; ".join(f"preguntas {P.nums(ns)} del libro, ronda en la clase {c_}" for ns, c_, _ in casa) if casa else "no hay."))
     sc.append(cierre)
     # portada: lo que el profe tiene que saber antes del sábado
     apoyo = ["⚑ Antes del sábado: " + P.limpia(d["ojo"]),

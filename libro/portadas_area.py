@@ -18,7 +18,7 @@ import bitacora as BT
 import motivos
 from portada_propuesta2 import _mezcla, PAGS
 
-HERO = 860
+HERO = 960
 CLAVE = {"Matemáticas": "mate", "Lectura Crítica": "lc", "Sociales": "soc", "Biología": "bio",
          "Química": "qui", "Física": "fis", "Inglés": "ing"}
 
@@ -35,7 +35,7 @@ def _tr(d, sw=4.5, op=.45):
 
 def apuntes(area):
     """Apuntes reales de cada área, en la franja, entre el título y el bloque (x 700–1250, y 470–720)."""
-    x, y = 760, 600
+    x, y = 760, 700
     s = []
     if area == "mate":
         s += [_mano(x, y, "f(x) = 2x + 3"), _mano(x, y + 70, "f(4) = 11 ✓", 46),
@@ -119,7 +119,7 @@ def portada_area_b(pag, n_area, nombre, c, titulo, comps, instr_titulo, instr_te
             ss -= 0.5
         b.append(T(M, yy + 70 + k * 44, [ln], ss, "#FFFFFF", weight="400"))
     b.append(apuntes(area))
-    b.append(bloque_blanco(1330, 300, 400, 170, c, area, n_area, PAGS[n_area - 1]))
+    b.append(bloque_blanco(1330, 360, 400, 170, c, area, n_area, PAGS[n_area - 1]))
 
     # ── lo que se llena, en papel claro (misma información que antes)
     y0 = HERO + 50
@@ -139,51 +139,24 @@ def portada_area_b(pag, n_area, nombre, c, titulo, comps, instr_titulo, instr_te
     b.append(T(M + wt + 30, y + 40, [nota_momentos], 23, GRAY, style="italic"))
     mw = (CW - 40) / 2
     for i, (nm, comp) in enumerate(momentos):
-        x = M + (i % 2) * (mw + 40); yy = y + 80 + (i // 2) * 122
-        b.append(BT.wob_rect(x, yy, mw, 104, BT.TINTA_B, 2.4, fill="white", seed=pag * 10 + i))
-        b.append(BT.wob_circle(x + 50, yy + 52, 30, c, 2.6, seed=i + 3))
-        b.append(BT.TX(x + 50, yy + 62, f"{i + 1:02d}", 26, c, BT.MONO, "700", anchor="middle"))
+        x = M + (i % 2) * (mw + 40); yy = y + 80 + (i // 2) * 150
+        b.append(BT.wob_rect(x, yy, mw, 128, BT.TINTA_B, 2.4, fill="white", seed=pag * 10 + i))
+        b.append(BT.wob_circle(x + 50, yy + 64, 30, c, 2.6, seed=i + 3))
+        b.append(BT.TX(x + 50, yy + 74, f"{i + 1:02d}", 26, c, BT.MONO, "700", anchor="middle"))
         if nm:
-            b.append(T(x + 104, yy + 46, [nm], 26, c, weight="700"))
-            b.append(T(x + 104, yy + 80, [comp], 20, GRAY))
+            b.append(T(x + 104, yy + 58, [nm], 28, c, weight="700"))
+            b.append(T(x + 104, yy + 96, [comp], 21, GRAY))
         else:
             b.append(line(x + 104, yy + 52, x + mw - 150, yy + 52, LGRAY, 2.4))
             b.append(T(x + 104, yy + 84, [comp or "Momento " + str(i + 1)], 20, GRAY))
         for k in range(3):
-            b.append(BT.wob_rect(x + mw - 130 + k * 38, yy + 38, 22, 22, cajas[k], 2.2, fill="white",
+            b.append(BT.wob_rect(x + mw - 130 + k * 38, yy + 50, 22, 22, cajas[k], 2.2, fill="white",
                                  seed=i * 3 + k, amp=0.6))
     t = "CASILLAS: LIBRO · ICFES · SIMULACRO"
-    b.append(rect(M - 6, y + 80 + 3 * 122 + 2, BT.twf(t, 16, BT.MONO) + 12, 26, "white", r=2))
-    b.append(BT.TX(M, y + 80 + 3 * 122 + 20, t, 16, GRAY, BT.MONO))
+    b.append(rect(M - 6, y + 80 + 3 * 150 + 2, BT.twf(t, 16, BT.MONO) + 12, 26, "white", r=2))
+    b.append(BT.TX(M, y + 80 + 3 * 150 + 20, t, 16, GRAY, BT.MONO))
 
-    y = y + 80 + 3 * 122 + 50
-    hc = 520
-    b.append(BT.wob_rect(M, y, CW, hc, BT.TINTA_B, 3, fill="white", seed=pag + 3))
-    t = f"Mis ocho clases de {nombre}"
-    wt = BT.twf(t, 34, BT.SHA, "800")
-    b.append(BT.resaltador(M + 40, y + 28, wt, 32, tinte, seed=pag + 4))
-    b.append(BT.TX(M + 40, y + 54, t, 34, BT.TINTA_B, BT.SHA, "800"))
-    xs = max(M + x_clase_sub, M + 40 + wt + 30)
-    ss = 23
-    while xs + tw(clase_sub, ss, style="italic") > W - M - 30 and ss > 17:
-        ss -= 0.5
-    b.append(T(xs, y + 54, [clase_sub], ss, GRAY, style="italic"))
-    cw_ = (CW - 80 - 3 * 20) / 4
-    for i in range(8):
-        x = M + 40 + (i % 4) * (cw_ + 20); yy = y + 82 + (i // 4) * 210
-        b.append(BT.wob_rect(x, yy, cw_, 192, A3._tinte(c, 0.55), 2.2, fill="white", seed=pag * 20 + i, amp=1))
-        b.append(BT.wob_circle(x + 34, yy + 34, 22, c, 2.4, seed=i + 30))
-        b.append(BT.TX(x + 34, yy + 41, str(i + 1), 20, c, BT.MONO, "700", anchor="middle"))
-        b.append(T(x + 70, yy + 42, ["fecha ________"], 20, GRAY))
-        for k, lab in enumerate(["llegué", "salí"]):
-            fy = yy + 88 + k * 44
-            b.append(T(x + 24, fy + 8, [lab], 19, GRAY))
-            for m_, mood in enumerate(["worried", "calm", "happy"]):
-                b.append(face(x + 110 + m_ * 54, fy, 18, mood, BT.TINTA_B, "white", sw=2))
-        b.append(line(x + 24, yy + 176, x + cw_ - 24, yy + 176, LGRAY, 2))
-        b.append(T(x + 24, yy + 168, [clase_lab], 16, GRAY, style="italic"))
-
-    y += hc + 36
+    y = y + 80 + 3 * 150 + 90
     b.append(BT.wob_rect(M, y, CW, 140, EDU_ORO, 3, fill="white", seed=pag + 5))
     t = f"Mi puntaje en {nombre}"
     b.append(BT.TX(M + 40, y + 58, t, BT.fit(t, 30, BT.SHA, "800", x_puntaje - 60), c if c != "#1F4E8C" else EDU_ORO,
