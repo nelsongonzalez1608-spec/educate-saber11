@@ -447,10 +447,11 @@ def esc_cierre(A, mis):
 # Decisión de Nelson (10 nov): el simulacro ya no proyecta las 24 preguntas de entrenamiento.
 #   Clase 7 · el estudiante presenta el simulacro de EDUCATE (cuadernillo o PTD, fuera del cuaderno).
 #             La guía conduce la prueba: portada, condiciones de examen, un cronómetro grande y, al
-#             final, cómo anotar en el cuaderno las preguntas que cada uno quiere socializar.
-#   Clase 8 · la socialización en las hojas de simulacro del cuaderno, con las seis fases aprobadas.
-# Todo sale de A.P.C7 y A.P.C8 (plan_simulacro.datos() o, en Lectura Crítica, plan_lc.C7/C8) y de la
-# caja de herramientas de simulacro.py. No se proyecta ninguna pregunta ni ninguna clave: las preguntas
+#             final, cómo pasar las respuestas a «Mi hoja de respuestas» del cuaderno.
+#   Clase 8 · la devolución con las claves a la vista, en la página «Mi simulacro» del cuaderno (v2),
+#             con las seis fases aprobadas.
+# Todo sale de A.P.C7 y A.P.C8 (plan_simulacro.datos() o, en Lectura Crítica, plan_lc.C7/C8) y de
+# simulacro.AREA (los nombres de las competencias o partes). No se proyecta ninguna pregunta ni ninguna clave: las preguntas
 # más falladas no se conocen de antemano, y la clase 8 trae casillas para que el profe las escriba.
 def _rango_sim(A):
     C8 = A.P.C8
@@ -473,26 +474,19 @@ def _primera_frase(t):
 def subtitulos_simulacro(A):
     """El subtítulo de la barra superior de las clases 7 y 8."""
     return ("Simulacro de EDUCATE · cuadernillo o PTD, fuera del cuaderno",
-            f"Socialización del simulacro · hojas de simulacro, páginas {_rango_sim(A)}")
+            f"Devolución del simulacro · «Mi simulacro», página {_rango_sim(A)}")
 
 
-def caja_herramientas(A):
-    """Las cuatro herramientas de la hoja de simulacro del área, con el mismo dibujito y el mismo
-    rótulo que trae el cuaderno (simulacro.py, V2[área]["herr"]), y los cuatro «me piden»."""
+def _comp_sim(A):
+    """(rótulo, [nombres]) de las filas de «Mis resultados»: competencias, procesos o partes."""
     import simulacro as SIM
-    SIM.colores(SIM.AREA[A.sim]["area"])
-    v = SIM.V2[A.sim]
-    cajas = "".join(
-        f'<div class="herr"><span class="chk"></span>'
-        f'<svg viewBox="-3 -3 40 42" width="60" height="63" aria-hidden="true">{ic(0, 0)}</svg>'
-        f'<b>{E(lab)}</b></div>' for lab, ic in v["herr"])
-    pide = "".join(f'<span class="pide"><span class="chk"></span>{E(p)}</span>' for p in v["pide"])
-    return cajas, pide, [lab for lab, _ in v["herr"]], list(v["pide"])
+    a = SIM.AREA[A.sim]
+    return a["rot_comp"], list(a["comp"])
 
 
-def _asignadas_eco():
-    return "".join(f'<span class="nums1">Asignada {k} · n.º <b data-eco="asig{k}">—</b></span>'
-                   for k in (1, 2, 3))
+def _errores_sim():
+    from simulacro_1p import ERRORES
+    return list(ERRORES)
 
 
 def escenas_clase7(A):
@@ -512,11 +506,11 @@ def escenas_clase7(A):
         f'<div class="grid c3 mt">'
         f'<div class="card edge" style="--accent:var(--m1)"><h3>La prueba</h3><p class="sub">{E(C7["donde"])}</p></div>'
         f'<div class="card edge" style="--accent:var(--m4)"><h3>Tu cuaderno</h3>'
-        f'<p class="sub">Cerrado durante la prueba. Al final se abre en las hojas de simulacro, páginas {E(sim)}.</p></div>'
+        f'<p class="sub">Cerrado durante la prueba. Al final se abre en la página {E(sim)}: «Mi hoja de respuestas».</p></div>'
         f'<div class="card edge" style="--accent:var(--m6)"><h3>Hoy</h3><div class="grid" style="gap:8px">{reloj}</div></div>'
         f'</div>'),
-        guia=dict(obj="Que el simulacro se viva en condiciones de examen, y que cada uno salga con tres "
-                      "preguntas anotadas para socializar en la clase 8.",
+        guia=dict(obj="Que el simulacro se viva en condiciones de examen, y que cada uno salga con sus "
+                      "respuestas pasadas a «Mi hoja de respuestas» para la clase 8.",
                   decir=[C7.get("que_es") or C7["donde"]],
                   como=C7["no_hace"],
                   apoyo=["Esta guía no trae preguntas ni claves: el simulacro lo escoge EDUCATE y sirve "
@@ -558,46 +552,50 @@ def escenas_clase7(A):
                          "la tecla T lo pausa. ↺ lo vuelve a poner en " + str(t_prueba[1]) + " minutos.",
                          "Cuando llega a cero sigue contando en rojo, con un «+», el tiempo de más."] +
                         list(C7.get("registra", []))[:2])))
-    # 4 · lo que anoto para socializar
+    # 4 · lo que anoto: pasar las respuestas a «Mi hoja de respuestas»
     if C7.get("al_final"):
         lead_a, resto_a = C7["al_final"], t_anoto[2]
-    else:                                   # Lectura Crítica no trae «al_final»
+    else:                                   # por si un área no trae «al_final»
         lead_a = _primera_frase(t_anoto[2])
         resto_a = t_anoto[2][len(lead_a):].strip()
     sc.append(dict(m=None, min=t_anoto[1], html=(
         f'<div class="eyebrow"><span class="min" style="--accent:var(--m6)">{E(t_anoto[0])} · {t_anoto[1]} min</span>'
-        f'<span class="kicker">Cuaderno abierto en las páginas {E(sim)}</span></div>'
-        f'<h2>Tres preguntas que quiero socializar</h2>'
+        f'<span class="kicker">Cuaderno abierto en la página {E(sim)}</span></div>'
+        f'<h2>Mis respuestas, en mi cuaderno</h2>'
         f'<div class="grid c2 mt"><div class="card big edge" style="--accent:var(--m6)">'
         f'<p class="lead">{E(lead_a)}</p>'
         f'<p>{E(resto_a)}</p></div>'
-        f'<div class="card edge" style="--accent:var(--m4)"><h3>En el membrete de cada esquema</h3>'
-        f'<ol class="pasos"><li>El <b>n.º</b> de la pregunta en el simulacro.</li>'
-        f'<li>Marca <b>«la escogí yo»</b>.</li><li>En <b>«Marqué»</b>, la letra que marcaste.</li>'
-        f'<li><b>«Era»</b> queda vacío hasta la clase 8.</li></ol></div></div>'),
-        guia=dict(obj="Que cada uno llegue a la clase 8 con sus tres preguntas escogidas.",
-                  decir=[t_anoto[2], "«No tienen que saber cuál era la respuesta: anoten la que dudaron, la "
-                         "que creen que fallaron o la que acertaron sin saber por qué.»"],
+        f'<div class="card edge" style="--accent:var(--m4)"><h3>En «Mi hoja de respuestas»</h3>'
+        f'<ol class="pasos"><li>Tu <b>nombre</b> y el <b>n.º del simulacro</b>.</li>'
+        f'<li>En cada fila, marca la <b>letra</b> que respondiste.</li>'
+        f'<li>La casilla <b>«acerté»</b> queda vacía: se marca en la clase 8.</li>'
+        f'<li>No corriges nada hoy.</li></ol></div></div>'),
+        guia=dict(obj="Que cada uno llegue a la clase 8 con sus respuestas pasadas a su cuaderno.",
+                  decir=[t_anoto[2], "«No tienen que saber cuál era la respuesta: pasen lo que marcaron, "
+                         "aunque hayan dudado.»"],
                   como=C7["no_hace"],
                   apoyo=[C7["cuaderno"]] + [r for r in C7.get("registra", [])[2:]] +
-                        ["En la semana, saca de las hojas de respuestas las tres preguntas más falladas: son "
-                         "las que asignas en la clase 8."])))
+                        ["Antes de la clase 8, saca de las hojas de respuestas que recogiste las preguntas más "
+                         "falladas: la primera es la que modelas."])))
     return sc
 
 
 def escenas_clase8(A, antes=()):
-    """La socialización en las hojas de simulacro del cuaderno, con las seis fases (A.P.FASES) y lo
-    que trae A.P.C8. `antes`: escenas que van al comienzo de la activación (Inglés: la ronda de
-    claves de la última tarea); su tiempo se descuenta de la activación."""
+    """La devolución con las claves a la vista, con las seis fases (A.P.FASES) y lo que trae A.P.C8:
+    «Mi hoja de respuestas», «Mis resultados» y «Mis tres errores más caros» (simulacro_1p.py).
+    `antes`: escenas que van al comienzo de la activación (Inglés: la ronda de claves de la última
+    tarea); su tiempo se descuenta de la activación."""
     C7, C8 = A.P.C7, A.P.C8
     F = A.P.FASES
     assert [f[1] for f in F] == [15, 20, 35, 20, 20, 10], "el reparto aprobado es 15·20·35·20·20·10"
     sim = _rango_sim(A)
     rep = C8["reparto"]
     fases = C8["fases"]
-    cajas, pide, herr, pides = caja_herramientas(A)
+    rot, comps = _comp_sim(A)
+    rot_min = rot.lower()
+    errores = _errores_sim()
     nom_d, min_d, pasos_d, entrena_d, material_d = C8["dinamica"]
-    conteo = C7.get("conteo")
+    conteo = C7.get("conteo") or rot_min
 
     def g(i, obj, apoyo=(), decir=None):
         return dict(obj=obj, decir=[fases[i]] + list(decir or []), como=C8["no_hace"] if i in (1, 2) else "",
@@ -609,153 +607,168 @@ def escenas_clase8(A, antes=()):
     sc = [dict(m=None, html=(
         '<div class="logo-xl"><img src="__LOGO__" alt="EDUCATE · Para el Saber"></div>'
         f'<div class="eyebrow"><span class="tag">Clase 8 de 8</span><span class="kicker">{E(A.nombre)} '
-        f'· socialización del simulacro</span></div><h1>{E(_sin_prefijo(C8["titulo"]))}</h1>'
-        f'<p class="lead">{E(C8["sub"])}. Seis preguntas por estudiante: '
-        f'{rep["escoge"]} que escoges tú y {rep["asigna"]} que asigna el profe.</p>'
+        f'· devolución del simulacro</span></div><h1>{E(_sin_prefijo(C8["titulo"]))}</h1>'
+        f'<p class="lead">{E(C8["sub"])}. Hoy sacas tu puntaje y escoges los '
+        f'{rep["escoge"]} errores que más te costaron.</p>'
         f'<div class="grid c3 mt">'
         f'<div class="card edge" style="--accent:var(--m1)"><h3>Tu cuaderno</h3>'
-        f'<p class="sub">Hojas de simulacro, páginas {E(sim)}. Un esquema por pregunta.</p></div>'
+        f'<p class="sub">«Mi simulacro», página {E(sim)}: la hoja de respuestas, los resultados y los tres errores.</p></div>'
         f'<div class="card edge" style="--accent:var(--m4)"><h3>Lo que traes</h3>'
-        f'<p class="sub">Las {rep["escoge"]} preguntas que anotaste al final de la clase 7.</p></div>'
+        f'<p class="sub">Tus respuestas, ya pasadas a «Mi hoja de respuestas» en la clase 7.</p></div>'
         f'<div class="card edge" style="--accent:var(--m6)"><h3>Hoy</h3>'
-        f'<p class="sub">120 minutos · 6 momentos · la opción se marca al final</p></div></div>'),
-        guia=dict(obj="Reparar, no repetir: socializar en el cuaderno las preguntas del simulacro que "
-                      "cada uno escogió y las que más falló el grupo.",
-                  decir=["«Cuaderno abierto en las hojas de simulacro, en los esquemas donde anotaron sus "
-                         "tres preguntas.»"],
+        f'<p class="sub">120 minutos · 6 momentos · las claves a la vista</p></div></div>'),
+        guia=dict(obj="Que cada uno entienda en qué se le fue el puntaje y se lleve por escrito qué hace "
+                      "distinto: reparar, no repetir.",
+                  decir=["«Cuaderno abierto en la página de «Mi simulacro», en «Mi hoja de respuestas».»"],
                   como=C8["no_hace"],
-                  apoyo=["Antes de la clase: saca de las hojas de respuestas del simulacro las tres "
-                         "preguntas más falladas. Esta guía sirve para cualquier simulacro: no trae las "
-                         "preguntas; tú las escribes en la diapositiva de la activación.",
+                  apoyo=["Antes de la clase: saca de las hojas de respuestas del simulacro las tres preguntas "
+                         "más falladas y ten las claves listas (verifica las de esas tres resolviéndolas). "
+                         "Esta guía sirve para cualquier simulacro: no trae las preguntas ni las claves; las "
+                         "claves las proyectas tú, del solucionario del simulacro que escogió EDUCATE.",
                          C8.get("alcance") or ""]))]
     sc[0]["guia"]["apoyo"] = [x for x in sc[0]["guia"]["apoyo"] if x]
     # 2 · seis momentos y el reparto
     sc.append(dict(m=None, html=(
         f'<div class="eyebrow"><span class="kicker">Así vamos a trabajar</span></div>'
-        f'<h2>Seis preguntas: {rep["escoge"]} que escojo y {rep["asigna"]} que asigna el profe</h2>'
+        f'<h2>Tres errores: los {rep["escoge"]} que más me costaron</h2>'
         f'<div class="grid c2 mt"><div class="grid" style="gap:10px">{filas}</div>'
         f'<div class="grid" style="gap:14px">'
         f'<div class="grid c2" style="gap:12px">'
         f'<div class="card edge" style="--accent:var(--m4)"><div class="nbig">{rep["escoge"]}</div>'
-        f'<p><b>que escojo yo</b>: las que anoté al final de la clase 7.</p></div>'
-        f'<div class="card edge" style="--accent:var(--area)"><div class="nbig">{rep["asigna"]}</div>'
-        f'<p><b>que asigna el profe</b>: las que más falló el grupo.</p></div></div>'
+        f'<p><b>errores que escojo yo</b>, cada uno los suyos.</p></div>'
+        f'<div class="card edge" style="--accent:var(--area)"><div class="nbig">{rep.get("modela", 1)}</div>'
+        f'<p><b>pregunta que modela el profe</b>: la más fallada del grupo.</p></div></div>'
         f'<div class="card big edge" style="--accent:var(--m3)"><h3>La regla</h3>'
         f'<p>{E(rep["regla"])}</p></div></div></div>'),
-        guia=dict(obj="Que el reparto quede claro antes de abrir un solo esquema.",
+        guia=dict(obj="Que el reparto quede claro antes de abrir la página del simulacro.",
                   decir=[rep["regla"]],
-                  apoyo=[C8.get("revisa") or "Un esquema con la opción marcada y el resto en blanco no "
-                         "cuenta como socializado."])))
-    # 3 · activación: las más falladas (las escribe el profe) — más lo que el área haga antes
+                  apoyo=[C8.get("revisa") or "Una tarjeta con solo el n.º no cuenta."])))
+    # 3 · activación: claves a la vista, «acerté», la más fallada — más lo que el área haga antes
     mins_antes = sum(e.get("min") or 0 for e in antes)
     sc += [dict(e, m=0) for e in antes]
-    filas_a = "".join(
-        f'<div class="asig"><span class="k" style="background:{COL[k+1]}">{k}</span>'
-        f'<label>n.º <input class="campo n" data-campo="asig{k}" inputmode="numeric" autocomplete="off" '
-        f'aria-label="Número de la asignada {k}"></label>'
-        f'<label class="w">qué pedía <input class="campo" data-campo="pide{k}" autocomplete="off" '
-        f'aria-label="Qué pedía la asignada {k}"></label></div>' for k in (1, 2, 3))
     cont = (f'<div class="asig"><label class="w">Aciertos por {E(conteo)} '
             f'<input class="campo" data-campo="conteo" autocomplete="off" aria-label="Aciertos por {E(conteo)}">'
-            f'</label></div>') if conteo else ""
+            f'</label></div>')
     sc.append(dict(m=0, min=(15 - mins_antes) if antes else None, html=(
         f'<div class="eyebrow"><span class="min" style="--accent:var(--m1)">Activación</span>'
-        f'<span class="kicker">Las escribe el profe · el grupo las copia</span></div>'
-        f'<h2>Las tres que más falló el grupo</h2>'
-        f'<p class="lead">Escribe cada número en un esquema libre y marca <b>«me la asignaron»</b>.</p>'
-        f'<div class="card edge mt" style="--accent:var(--m1)">{filas_a}{cont}</div>'
-        f'<div class="note" style="--accent:var(--m1)"><b>Cómo proyectarlas:</b> si tienes el cuadernillo '
-        f'o la PTD en pantalla, ábrelo en otra ventana con la pregunta y vuelve a esta guía (Alt+Tab). '
-        f'Si no, basta con el número y lo que pedía: el enunciado lo tiene cada uno en su cuadernillo.</div>'),
-        guia=g(0, "Que el resultado se devuelva sin notas y que cada uno sepa cuáles son sus tres asignadas.",
-               apoyo=["Las casillas se llenan con el teclado y se quedan mientras la página esté abierta: los "
-                      "números reaparecen en las diapositivas siguientes.",
-                      "No escribas aquí la clave de ninguna: «Era» se llena después de razonar la pregunta."])))
-    # 4 · problematizadora: el profe modela la más fallada, pieza por pieza
+        f'<span class="kicker">Las claves a la vista · «Mi hoja de respuestas»</span></div>'
+        f'<h2>Marca «acerté» donde tu letra es la de la clave</h2>'
+        f'<div class="grid c2 mt"><div class="card edge" style="--accent:var(--m1)"><h3>La más fallada del grupo</h3>'
+        f'<div class="asig"><span class="k" style="background:{COL[2]}">1</span>'
+        f'<label>n.º <input class="campo n" data-campo="asig1" inputmode="numeric" autocomplete="off" '
+        f'aria-label="Número de la pregunta más fallada"></label>'
+        f'<label class="w">qué pedía <input class="campo" data-campo="pide1" autocomplete="off" '
+        f'aria-label="Qué pedía la pregunta más fallada"></label></div></div>'
+        f'<div class="card edge" style="--accent:var(--m4)"><h3>Cuenta tus aciertos</h3>'
+        f'<p class="sub">En «Mis resultados», una fila por {E(rot_min)}. El profe da el total de preguntas de cada una.</p>'
+        f'{cont}</div></div>'
+        f'<div class="note" style="--accent:var(--m1)"><b>Cómo proyectar las claves:</b> ábrelas en otra '
+        f'ventana, del solucionario del simulacro que escogió EDUCATE, y vuelve a esta guía (Alt+Tab). '
+        f'Si tienes el cuadernillo o la PTD, abre también la pregunta más fallada.</div>'),
+        guia=g(0, "Que el resultado se devuelva sin notas y que cada uno sepa en cuántas acertó y cuál fue "
+                  "la más fallada.",
+               apoyo=["Las casillas se llenan con el teclado y se quedan mientras la página esté abierta: el "
+                      "número de la más fallada reaparece en las diapositivas siguientes.",
+                      "Las claves del simulacro no están en esta guía: las pones tú. No las dictes en lista; "
+                      "proyéctalas para que cada uno compare con su letra."])))
+    # 4 · problematizadora: el profe modela la más fallada
+    pasos_m = [("Qué me piden", "lo subrayo y lo digo con mis palabras"),
+               ("Dónde se pierde quien falla", "la opción que atrae y por qué atrae"),
+               ("Cómo se resuelve con la estrategia", "el paso que sí lleva a la clave")]
     piezas = "".join(
         f'<div class="step" style="--accent:var(--m2)"><div class="k">{k}</div>'
         f'<div><b>{E(p)}</b><span class="sub"> · {E(t)}</span></div></div>'
-        for k, (p, t) in enumerate(C8["esquema"], 1))
+        for k, (p, t) in enumerate(pasos_m, 1))
     sc.append(dict(m=1, html=(
         f'<div class="eyebrow"><span class="min" style="--accent:var(--m2)">Pregunta problematizadora</span>'
-        f'<span class="kicker">El profe modela · todos llenan con él</span></div>'
-        f'<h2>La más fallada, n.º <span data-eco="asig1">—</span>, pieza por pieza</h2>'
-        f'<p class="lead">En voz alta y en el tablero. Cada uno la llena en su esquema al mismo tiempo.</p>'
-        f'<div class="grid mt{" c2" if len(C8["esquema"]) > 6 else ""}" style="gap:8px">{piezas}</div>'),
-        guia=g(1, "Que el grupo vea al profe llenar un esquema completo antes de hacerlo solo.",
+        f'<span class="kicker">El profe modela · todos miran y anotan</span></div>'
+        f'<h2>La más fallada, n.º <span data-eco="asig1">—</span>, paso a paso</h2>'
+        f'<p class="lead">En voz alta y en el tablero. Nadie llena nada todavía: primero se ve cómo se hace.</p>'
+        f'<div class="grid mt" style="gap:8px">{piezas}</div>'),
+        guia=g(1, "Que el grupo vea al profe resolver y explicar un error completo antes de hacerlo con los suyos.",
                apoyo=["Piensa en voz alta, también cuando dudas: el estudiante necesita ver cómo se decide "
-                      "qué le piden y qué herramienta se usa, no solo la respuesta.",
-                      "La opción se marca al final, después del tacho con razón. Si alguien dice la letra "
-                      "antes, pregúntale qué pieza del esquema la sostiene."])))
-    # 5 · la caja de herramientas del área, dibujada como en el cuaderno
-    sc.append(dict(m=1, html=(
-        f'<div class="eyebrow"><span class="min" style="--accent:var(--m2)">Pregunta problematizadora</span>'
-        f'<span class="kicker">La caja de herramientas de {E(A.nombre)}</span></div>'
-        f'<h2>Escoge la herramienta según lo que te piden</h2>'
-        f'<div class="card edge mt" style="--accent:var(--m2)"><h3>Me piden…</h3>'
-        f'<div class="pides">{pide}</div></div>'
-        f'<div class="herrs mt">{cajas}</div>'
-        f'<p class="sub mt">En el esquema, marca la que usaste y razona con ella en el espacio libre. '
-        f'Ninguna es obligatoria: la que sirve depende de la pregunta.</p>'),
-        guia=g(1, "Que el estudiante sepa que la caja tiene cuatro herramientas y que escoger una es parte "
-                  "de resolver.",
-               decir=[f"Muestra cada herramienta con la pregunta modelada: «¿cuál de estas me sirvió aquí, "
-                      f"y por qué no las otras?»"],
-               apoyo=["La caja de herramientas de la hoja de simulacro del área: " + ", ".join(herr) + ".",
-                      "Los cuatro tipos de tarea de la fila «Me piden»: " + ", ".join(pides) + "."])))
-    # 6 · desarrollo guiado: cada uno sus esquemas
+                      "qué le piden y qué lleva a la clave, no solo la clave.",
+                      "Si alguien dice la letra antes, pregúntale qué parte del enunciado la sostiene."])))
+    # 5 · desarrollo guiado: «Mis resultados»
+    filas_r = "".join(
+        f'<div class="asig"><span class="k" style="background:var(--m3)">{k}</span>'
+        f'<span class="resfila"><b>{E(n)}</b></span>'
+        f'<label>aciertos <input class="campo n" inputmode="numeric" autocomplete="off" '
+        f'aria-label="Aciertos en {E(n)}"></label></div>'
+        for k, n in enumerate(comps, 1))
     sc.append(dict(m=2, html=(
         f'<div class="eyebrow"><span class="min" style="--accent:var(--m3)">Desarrollo guiado</span>'
-        f'<span class="kicker">Cada uno en su cuaderno · páginas {E(sim)}</span></div>'
-        f'<h2>Tus esquemas, uno por pregunta</h2>'
-        f'<p class="lead">{E(_primera_frase(fases[2]))}</p>'
-        f'<div class="grid c2 mt"><div class="card edge" style="--accent:var(--m3)"><h3>En cada esquema</h3>'
-        f'<ol class="pasos"><li>Lo que me piden.</li><li>La herramienta que uso, y razono con ella.</li>'
-        f'<li>Tacho con razón cada opción que descarto.</li><li>Solo al final, la opción.</li></ol></div>'
-        f'<div class="card big edge" style="--accent:var(--area)"><p class="lead">Un esquema con la letra '
-        f'marcada y el resto en blanco no cuenta como socializado.</p></div></div>'
-        f'<div class="nums mt">{_asignadas_eco()}</div>'),
-        guia=g(2, "Que cada uno llene sus esquemas con el andamiaje completo, no solo la letra.",
-               apoyo=[C8.get("revisa") or "Lo que revisas: «me piden», la herramienta y el tacho con razón."])))
-    # 7 · reto en equipo: la dinámica de socialización del área
+        f'<span class="kicker">«Mis resultados» · página {E(sim)}</span></div>'
+        f'<h2>¿En qué se me fue el puntaje?</h2>'
+        f'<div class="grid c2 mt"><div class="card edge" style="--accent:var(--m3)">'
+        f'<h3>Aciertos por {E(rot_min)}</h3>{filas_r}</div>'
+        f'<div class="grid" style="gap:12px">'
+        f'<div class="card edge" style="--accent:var(--m4)"><h3>Mi puntaje</h3><p class="sub">de 0 a 100</p></div>'
+        f'<div class="card edge" style="--accent:var(--m5)"><h3>Mi nivel</h3><p class="sub">1 · 2 · 3 · 4</p></div>'
+        f'<div class="card edge" style="--accent:var(--area)"><h3>Mi meta</h3>'
+        f'<p class="sub">la de la portada del área</p></div></div></div>'),
+        guia=g(2, "Que cada uno vea en cuál de las partes se le va el puntaje y lo escriba en su cuaderno.",
+               apoyo=["El puntaje y el nivel se sacan con la regla que EDUCATE fije para ese simulacro: "
+                      "escríbela en el tablero antes de la clase. Esta guía no la trae.",
+                      "No es una nota: es un mapa de dónde hay que invertir las semanas que quedan.",
+                      "Anota los totales por " + rot_min + ": son el dato que la coordinación necesita para "
+                      "decidir el refuerzo."])))
+    # 6 · desarrollo guiado: «Mis tres errores más caros»
+    razones = "".join(f'<li><span class="chk"></span> {E(e)}</li>' for e in errores)
+    sc.append(dict(m=2, html=(
+        f'<div class="eyebrow"><span class="min" style="--accent:var(--m3)">Desarrollo guiado</span>'
+        f'<span class="kicker">«Mis tres errores más caros» · una tarjeta por error</span></div>'
+        f'<h2>Escoge los tres que más te costaron</h2>'
+        f'<div class="grid c3 mt">'
+        f'<div class="card edge" style="--accent:var(--m3)"><h3>1 · La pregunta</h3>'
+        f'<p>El <b>n.º</b> de la pregunta que fallaste y te costó más puntaje.</p></div>'
+        f'<div class="card edge" style="--accent:var(--m4)"><h3>2 · Por qué fallé</h3>'
+        f'<ul class="pasos" style="list-style:none;padding-left:0">{razones}</ul></div>'
+        f'<div class="card edge" style="--accent:var(--area)"><h3>3 · Lo que hago distinto</h3>'
+        f'<p>Una <b>acción</b> para la próxima vez, no la respuesta.</p></div></div>'
+        f'<div class="nums mt"><span class="nums1">La más fallada · n.º <b data-eco="asig1">—</b></span></div>'),
+        guia=g(2, "Que cada uno escoja con criterio sus tres errores y diga por qué falló, no solo cuál.",
+               apoyo=[C8.get("revisa") or "Una tarjeta con solo el n.º no cuenta.",
+                      "Si alguien marca «adiviné» en todos, pídele que cuente en cuál habría acertado "
+                      "sabiendo qué."])))
+    # 7 · reto en equipo: la dinámica de devolución del área
     lis = "".join(f"<li>{E(p)}</li>" for p in pasos_d)
     sc.append(dict(m=3, min=min_d, html=(
         f'<div class="eyebrow"><span class="min" style="--accent:var(--m4)">Reto en equipo · {min_d} min</span>'
-        f'<span class="kicker">{E(C8.get("formato", "en equipos"))} · cada uno responde en su esquema</span></div>'
+        f'<span class="kicker">{E(C8.get("formato", "en equipos"))} · cada uno escribe en su tarjeta</span></div>'
         f'<h2>{E(nom_d)}</h2>'
         f'<div class="grid c2 mt"><div class="card edge" style="--accent:var(--m4)"><h3>Cómo se hace</h3>'
         f'<ol class="pasos">{lis}</ol></div>'
         f'<div class="card"><h3>Qué vas a necesitar</h3><p>{E(material_d)}</p>'
-        f'<h3 class="mt">Las asignadas</h3><div class="nums">{_asignadas_eco()}</div></div></div>'),
+        f'<h3 class="mt">Con cuál error</h3><p>El <b>segundo</b> de tus tres errores.</p></div></div>'),
         guia=g(3, "Que la discusión sea compartida y el registro individual.",
-               apoyo=["Qué pieza del esquema entrena: " + entrena_d,
-                      "La regla para aprobar cualquier dinámica: si no puedes decir qué paso del esquema "
-                      "está ejercitando, es recreo, no clase.",
-                      "Si un equipo llena un solo esquema para todos, no cuenta: cada uno escribe en el suyo."])))
+               apoyo=["Qué entrena: " + entrena_d,
+                      "La regla para aprobar cualquier dinámica: si no puedes decir qué paso de la "
+                      "estrategia está ejercitando, es recreo, no clase.",
+                      "Si un equipo llena una sola tarjeta para todos, no cuenta: cada uno escribe en la suya."])))
     # 8 · evaluación individual
     sc.append(dict(m=4, html=(
         f'<div class="eyebrow"><span class="min" style="--accent:var(--m5)">Evaluación individual</span>'
         f'<span class="kicker">En silencio · sin ayuda</span></div>'
         f'<h2>Solo, como en la prueba</h2>'
         f'<div class="card big edge mt" style="--accent:var(--m5)"><p class="lead">{E(_primera_frase(fases[4]))}</p>'
-        f'<p class="sub">El salvavidas: dónde me perdí y la pista que no vi.</p></div>'
-        f'<div class="nums mt">{_asignadas_eco()}</div>'),
+        f'<p class="sub">Tu tercer error: rehazlo y escribe «lo que hago distinto».</p></div>'),
         guia=g(4, "Tener un dato individual de cómo quedó la estrategia, sin la ayuda del grupo.",
-               apoyo=["No respondas dudas en estos 20 minutos: lo que no sepa, va al salvavidas."])))
+               apoyo=["No respondas dudas en estos 20 minutos: lo que no sepa, va en «por qué fallé»."])))
     # 9 · cierre
     sc.append(dict(m=5, html=(
         f'<div class="eyebrow"><span class="min" style="--accent:var(--m6)">Cierre</span>'
         f'<span class="kicker">El cierre del área</span></div>'
-        f'<h2>¿Qué pista no viste en el simulacro y hoy sí ves?</h2>'
+        f'<h2>¿Qué vas a hacer distinto en la prueba de verdad?</h2>'
         f'<div class="grid c2 mt"><div class="card big edge" style="--accent:var(--m6)"><h3>Antes de salir</h3>'
         f'<p class="lead">{E(fases[5])}</p></div>'
-        f'<div class="card edge" style="--accent:var(--m4)"><h3>Lo que me llevo</h3>'
-        f'<p>Una frase por esquema, que te sirva en el examen de verdad. No la copia de la respuesta: '
-        f'lo que vas a hacer distinto la próxima vez.</p></div></div>'),
+        f'<div class="card edge" style="--accent:var(--m4)"><h3>Lo que hago distinto</h3>'
+        f'<p>Una acción por error, que te sirva en el examen de verdad. No es la respuesta: es lo que '
+        f'vas a hacer distinto la próxima vez.</p></div></div>'),
         guia=g(5, "Que el estudiante se lleve por escrito lo que va a hacer distinto en la prueba real.",
                apoyo=[C8.get("alcance") or "",
-                      "Si nadie escribió algo distinto de la respuesta en «lo que me llevo», la estrategia no "
-                      "se instaló todavía: anótalo en el registro para el reporte de los especialistas."])))
+                      "Si nadie escribió algo distinto de la respuesta en «lo que hago distinto», la estrategia "
+                      "no se instaló todavía: anótalo en el registro para el reporte de los especialistas."])))
     sc[-1]["guia"]["apoyo"] = [x for x in sc[-1]["guia"]["apoyo"] if x]
     return sc
 
