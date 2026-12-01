@@ -69,8 +69,8 @@ PRUEBA = [
     (30, "Matemáticas con figura (triángulo y tabla) · Misión 4"),
     (7, "Portada de área · Matemáticas"),
     (300, "Entrenamiento ICFES de Inglés · el texto más largo del cuaderno"),
-    (94, "Simulacro de Lectura Crítica"),
     (315, "Cierre · después del examen"),
+    (94, "Simulacro de Lectura Crítica"),
     (271, "Portada de área · Inglés (franja turquesa a sangre)"),
     (316, "Mensaje final"),
 ]

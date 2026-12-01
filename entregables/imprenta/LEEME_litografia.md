@@ -3,7 +3,7 @@
 ## Qué es
 
 Son 10 páginas del cuaderno de trabajo que usarán los estudiantes (el cuaderno completo tiene
-**398 páginas**). Queremos imprimirlas antes del tiraje para ver, con el cuaderno en la mano, si
+**316 páginas**). Queremos imprimirlas antes del tiraje para ver, con el cuaderno en la mano, si
 todo se lee bien y si el lomo se come algo.
 
 **Archivo para imprimir:** `Prueba_imprenta_10_paginas.pdf` (CMYK).
@@ -27,11 +27,11 @@ respaldo. Así el margen del lomo queda del lado del lomo en las dos caras.
 
 | Hoja | Frente (impar) | Respaldo (par) |
 |---|---|---|
-| 1 | p. 1 · Portada (azul a sangre) | p. 178 · Taller de Biología, letra pequeña |
+| 1 | p. 1 · Portada (azul a sangre) | p. 168 · Taller de Biología, letra pequeña |
 | 2 | p. 3 · Metas | p. 30 · Matemáticas con figura |
-| 3 | p. 7 · Portada de Matemáticas (franja azul a sangre) | p. 370 · Inglés, texto largo |
-| 4 | p. 103 · Simulacro | p. 396 · Cierre |
-| 5 | p. 313 · Portada de Inglés (franja turquesa a sangre) | p. 398 · Página final |
+| 3 | p. 7 · Portada de Matemáticas (franja azul a sangre) | p. 300 · Inglés, texto largo |
+| 4 | p. 315 · Cierre | p. 94 · Simulacro de Lectura Crítica |
+| 5 | p. 271 · Portada de Inglés (franja turquesa a sangre) | p. 316 · Página final |
 
 ## Color a sangre (actualizado el 23 nov)
 
@@ -73,5 +73,5 @@ pasado por un validador. **Por favor, corran su preflight** y nos dicen si algo 
 
 ## Para el tiraje completo
 
-398 páginas = 199 hojas. El ancho del lomo depende del papel: con bond de 75 g, por ejemplo, es
+316 páginas = 158 hojas. El ancho del lomo depende del papel: con bond de 75 g, por ejemplo, es
 de unos 2 cm. Necesitamos ese dato para diseñar la carátula.
