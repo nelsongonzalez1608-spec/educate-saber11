@@ -6,6 +6,16 @@ Léelo entero antes de tocar nada, y después lee `RECUPERACION.md`.
 
 ---
 
+## VERSIÓN 2 (28 nov 2026) — MANDA SOBRE LO QUE DIGA ABAJO
+
+El cuaderno vigente tiene **316 páginas** (la v1 de 398 está en la rama `v1-398-paginas-rama`). Cambios, uno por uno, en
+`docs/CAMBIOS_v1_a_v2.md`. Mapa: Apertura 1–6 · Matemáticas 7–50 · LC 51–94 · Sociales 95–138 · Biología 139–182 ·
+Química 183–226 · Física 227–270 · Inglés 271–314 · Cierre 315 · Mensaje final 316. Cada área = portada + 6 misiones de 7 +
+**1 página de simulacro** (`simulacro_1p.py`; el análisis va aparte en la «Guía del simulacro», `simulacro.py --cuadernillo`).
+Inglés = como las demás áreas: 10 tarjetas por misión (`plan_ing.REPARTO[m]["clase"]`), reto y casa con el libro abierto.
+La numeración la manda `libro/paginas.py` + `libro/manifiesto_v2.py`. Armado: `arma_pdf.py` → `Cuaderno_Saber11_completo_316_paginas.pdf`.
+Pendiente: regla de puntaje/nivel del simulacro, PDF de imprenta v2, visor de avance.
+
 ## 1. El proyecto
 
 EDUCATE · Para el Saber es un instituto que prepara estudiantes para el Saber 11 los
