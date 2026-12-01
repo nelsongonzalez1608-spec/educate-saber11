@@ -65,9 +65,9 @@ CONTRATO CON EL PLANEADOR (lo que el motor lee de `A.P`; son los nombres de plan
                  plan_lc.C7/C8 en Lectura Crítica. Se usan C7: titulo, sub, donde, tiempos (3 × (nombre,
                  minutos, texto), 10·90·20), pasos, no_hace, cuaderno y, si están, que_es, registra,
                  al_final, conteo. C8: titulo, sub, paginas (o rango), esquema [(pieza, texto)],
-                 reparto (escoge, asigna, regla), dinamica (forma de DINAMICAS), fases (6 textos),
-                 no_hace y, si están, formato, revisa, alcance. La caja de herramientas y los «me piden»
-                 salen de simulacro.V2[Area.sim].
+                 reparto (escoge, modela, regla), dinamica (forma de DINAMICAS), fases (6 textos),
+                 no_hace y, si están, formato, revisa, alcance. Los nombres de las competencias o partes de «Mis resultados»
+                 salen de simulacro.AREA[Area.sim].
   Si plan_soc no tiene alguno, se le pasa a Area un objeto con ese atributo
   (types.SimpleNamespace) en vez del módulo.
 
@@ -75,14 +75,14 @@ LAS CLASES 7 Y 8 (escenas_clase7, escenas_clase8)
 ─────────────────────────────────────────────────
   Clase 7 · 4 diapositivas: portada · condiciones de examen · el cronómetro grande de la prueba
             (aparte del de la barra: sigue corriendo al cambiar de diapositiva; T lo pausa) · cómo
-            anotar en el cuaderno las tres preguntas para socializar. No proyecta preguntas ni claves.
-  Clase 8 · 9 diapositivas con las seis fases (15·20·35·20·20·10): portada · el reparto «3 que escojo
-            y 3 que asigna el profe» · activación con casillas donde el profe escribe las tres más
-            falladas (se conservan mientras la página esté abierta y reaparecen en las siguientes) ·
-            el profe modela la más fallada, pieza por pieza del esquema · la caja de herramientas del
-            área dibujada como en el cuaderno · desarrollo · la dinámica del área · evaluación ·
-            cierre. Sirve con cualquier simulacro. `escenas_clase8(A, antes=[…])` mete escenas al
-            comienzo de la activación (Inglés: la ronda de claves de la tarea) y les descuenta el tiempo.
+            pasar las respuestas a «Mi hoja de respuestas». No proyecta preguntas ni claves.
+  Clase 8 · 9 diapositivas con las seis fases (15·20·35·20·20·10): portada · el reparto «3 errores que
+            escojo yo y 1 que modela el profe» · activación con las claves a la vista y casillas para la
+            más fallada (se conservan mientras la página esté abierta) · el profe modela la más fallada ·
+            «Mis resultados» · «Mis tres errores más caros» · la dinámica del área · evaluación ·
+            cierre. Sirve con cualquier simulacro (no trae preguntas ni claves). `escenas_clase8(A,
+            antes=[…])` mete escenas al comienzo de la activación (Inglés: la ronda de claves de la
+            tarea) y les descuenta el tiempo.
   Barra de las dos clases: subtitulos_simulacro(A).
 
 LO QUE NO SALE DEL PLANEADOR (va en Area)
