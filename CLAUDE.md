@@ -151,9 +151,6 @@ Y estas, que salieron del trabajo y también son reglas:
   correcta, ni con mayúsculas en las incorrectas, ni con la opción más larga.
 - **El ASED reinicia la numeración en cada sección**: «ítem 34» es una pregunta en Lectura
   Crítica y otra en Sociales. Anotar siempre la sección.
-- **Nombres de políticos colombianos vivos** (Nelson, 2 dic): la regla ya no aplica; se dejan los nombres y se pueden
-  usar preguntas que los traigan (p. ej. el texto de Molano con Juan Martín Caicedo, 2016-1 segunda sesión, ítems 7–12).
-  Lo que sí vale: hechos verificados (hallazgo 83: estado de la condena de un expresidente) y tratamiento equilibrado.
 
 ### Cómo trabajar con Nelson
 
@@ -448,7 +445,6 @@ Lo que Nelson tiene que decidir está en `docs/RESUMEN_10nov_para_Nelson.md`. **
    decida reemplazarlas. No usar el ASED como fuente de preguntas ICFES.
 4. ~~Las 8 guías de clase de Matemáticas~~ — hechas el 10 nov (`clase_viva_mate.py`, figuras en `figuras_mate.py`).
 5. ~~Planeador y guías de Sociales~~ — hechos el 9 nov (`plan_soc.py`, `clase_viva_soc.py` con el motor general `clase_viva.py`). ~~Biología~~ hecha el 10 nov (`plan_bio.py`, `clase_viva_bio.py`, `TEXTOS_BIO.md`). Faltan Química, Física e Inglés. Las guías se prueban con `node libro/verifica_guias.js <carpeta> <capturas>` (mira lo que se pinta: el 9 nov encontró que las de LC mostraban las claves del taller).
-6. **Decisión de Cristian** sobre los nombres de políticos vivos, antes de imprimir.
 7. Subir a la matriz los sellos y textos de Matemáticas (hoy figuran en cero) y las 48
    dinámicas nuevas.
 8. Que un especialista de Lenguaje revise las 18 explicaciones de los sellos en las guías de

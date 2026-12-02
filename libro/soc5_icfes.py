@@ -9,15 +9,16 @@ sección Sociales y Ciudadanas. Fotocopia en Drive: «1. CUADERNILLOS ICFES» /
 Número de ítem leído en la página. Membrete (regla 7, Nelson 10 nov):
 siempre «Pregunta Saber 11».
 
-Descartados de la misma sección: 7 a 12 (el texto de Molano nombra a Juan Martín Caicedo,
-político colombiano vivo) y 24 (la opción que parece correcta dice «No» y da una razón de «Sí»).
+Retomado el 2 dic (Nelson: «esos textos son genuinos y no son problema»): el texto de Molano, ítems 9 y 12 de la
+misma sección (del 7 se pierden las opciones C y D en la fotocopia; el 8, 10 y 11 no encajan con estas estrategias).
+Sigue descartado el 24 (la opción que parece correcta dice «No» y da una razón de «Sí»).
 
 Claves verificadas (resueltas a mano, no copiadas de un solucionario):
 
     QA · ítem 5  · D   (pobreza y zonas de riesgo · por qué allí)          estrategia 1
     QB · ítem 6  · D   (los caminos reales · qué está en conflicto)        estrategia 2
-    QC · ítem 19 · C   (Genovia, el tratado y los subsidios)               estrategia 3
-    QD · ítem 18 · B   (la Real Audiencia y la encomienda, 1557 y 1560)    estrategia 4
+    QC · ítem 9  · A   (Molano · el billón a la reforestación)              estrategia 3
+    QD · ítem 12 · C   (Molano · campesinos, ganadería, cultivos · uso del suelo)  estrategia 4
 """
 from soc5 import *   # noqa: F401,F403  (configura la misión y EST)
 
@@ -72,51 +73,46 @@ def ii2(b, x, y, w, h):
     return frase_hueco(b, x0, yy, ww, "Chocan ______________________ y ______________________ .", c)
 
 
-# ───────── QC · ítem 19 ─────────
+# ───────── QC · ítem 9 (texto de Molano) ─────────
 def ii3(b, x, y, w, h):
     c = MO
-    yy = titulo_instr(b, x, y, "Firmar y subsidiar: a quién le llega cada medida", c,
-                      "Son dos medidas, una detrás de la otra. Para cada una escribe quién gana y quién pierde en "
-                      "Genovia. La segunda medida existe por lo que dejó la primera.")
+    yy = titulo_instr(b, x, y, "El billón: de la indemnización a las cuencas", c,
+                      "La propuesta mueve un dinero de un lugar a otro. Sigue el movimiento en tres saltos: qué se "
+                      "hace con el billón, a quién le deja de llegar y qué pasa entonces con su recuperación.")
     x0, ww = x + 22, w - 44
-    c0, c1 = x0, x0 + 300
-    cw = (ww - 300 - 20) / 2
-    rot(b, c1 + 16, yy + 18, "QUIÉN GANA EN GENOVIA", c)
-    rot(b, c1 + cw + 36, yy + 18, "QUIÉN PIERDE O QUEDA EN RIESGO", c)
-    yy += 30
-    for k, rt in enumerate(("1 · FIRMAR EL TRATADO", "2 · DAR LOS SUBSIDIOS")):
-        caja(b, c0, yy, 286, 64, c, r=12)
-        rot(b, c0 + 16, yy + 38, rt, c, size=13)
-        caja(b, c1, yy, cw, 64, c)
-        caja(b, c1 + cw + 20, yy, cw, 64, c)
-        if k == 0:
-            b.append(hand_arrow(c0 + 140, yy + 66, c0 + 140, yy + 82, c, sw=2.4, bend=0, head=10))
-        yy += 82
-    yy += 4
-    return frase_hueco(b, x0, yy, ww, "El subsidio sirve para que ______________________ no ______________________ .", c)
+    bw = (ww - 2 * 60) / 3
+    for k, (rt, ps) in enumerate((("1 · LA MEDIDA", "el billón se usa para…"),
+                                  ("2 · A QUIÉN SE LO QUITA", "los gremios ya no reciben…"),
+                                  ("3 · EL EFECTO NEGATIVO", "entonces, en su recuperación…"))):
+        bx = x0 + k * (bw + 60)
+        caja(b, bx, yy, bw, 104, c, r=14)
+        rot(b, bx + 18, yy + 28, rt, c, size=14)
+        pista(b, bx + 18, yy + 52, ps, size=14)
+        renglon(b, bx + 18, yy + 88, bx + bw - 18)
+        if k < 2:
+            b.append(hand_arrow(bx + bw + 8, yy + 52, bx + bw + 52, yy + 52, c, sw=2.6, bend=0, head=12))
+    yy += 118
+    return frase_hueco(b, x0, yy, ww, "El impacto negativo cae sobre ______________________ porque ______________________ .", c)
 
 
-# ───────── QD · ítem 18 ─────────
+# ───────── QD · ítem 12 (texto de Molano) ─────────
 def ii4(b, x, y, w, h):
     c = RO
-    yy = titulo_instr(b, x, y, "1557 y 1560: qué cambió para el indígena y para el encomendero", c,
-                      "Escribe cómo estaba cada uno con la encomienda y cómo quedó después de las dos órdenes de la "
-                      "Real Audiencia. El propósito de una norma se lee en quién queda distinto.")
+    yy = titulo_instr(b, x, y, "A quién nombra el autor, y qué los junta", c,
+                      "El autor enumera a varios. Una enumeración casi nunca es un azar: escribe qué hace cada uno, "
+                      "según el texto, y mira qué se repite.")
     x0, ww = x + 22, w - 44
-    c1 = x0 + 230
-    cw = (ww - 230 - 70) / 2
-    rot(b, c1 + 16, yy + 18, "CON LA ENCOMIENDA", c)
-    rot(b, c1 + cw + 86, yy + 18, "DESPUÉS DE 1557 Y 1560", c)
-    yy += 30
-    for rt in ("EL INDÍGENA", "EL ENCOMENDERO"):
-        rot(b, x0, yy + 38, rt, c, size=14)
-        caja(b, c1, yy, cw, 64, c)
-        b.append(hand_arrow(c1 + cw + 10, yy + 32, c1 + cw + 60, yy + 32, c, sw=2.6, bend=0, head=12))
-        caja(b, c1 + cw + 70, yy, cw, 64, c)
-        yy += 80
-    return ojo(b, x0, yy + 4, ww, "AYUDAR NO ES LO MISMO QUE IGUALAR",
-               "Que una orden mejore algo para alguien no dice todavía para qué se dio. Mira tu tabla: ¿a quién "
-               "le cambió más la situación, en qué sentido, y qué ganaba la Corona con ese cambio?")
+    n = 5
+    gap = 14
+    bw = (ww - (n - 1) * gap) / n
+    for k, rt in enumerate(("LOS CAMPESINOS", "LA GANADERÍA", "LOS AZUCAREROS", "LOS ARROCEROS", "LOS PAPEROS")):
+        bx = x0 + k * (bw + gap)
+        caja(b, bx, yy, bw, 96, c, r=12)
+        rot(b, bx + 14, yy + 26, rt, c, size=13)
+        pista(b, bx + 14, yy + 50, "qué hace…", size=13)
+        renglon(b, bx + 14, yy + 82, bx + bw - 14)
+    yy += 108
+    return frase_hueco(b, x0, yy, ww, "El autor los junta porque todos ______________________ ; eso se llama ______________________ .", c)
 
 
 def datos_pregunta(texto):
@@ -159,32 +155,65 @@ QB = dict(est=2, comp="Interpretación de perspectivas", f=F,
              "El desarrollo de una nueva fuente de ingresos para la región y una afectación en las tierras de los "
              "campesinos."],
           inst=ii2)
+MOLANO = [
+    "No es fácil mirar desde un bus el paisaje de “nuestro lindo país colombiano” […] (…). A hurtadillas, se ven ríos "
+    "desbordados, carreteras caídas, pueblos inundados. El General Invierno castiga a los pobres que han sido "
+    "obligados a vivir a orillas de ríos y carreteras, al pie de barrancos y sobre abismos. El agua se lleva las "
+    "casas, ahoga las gallinas; las montañas sepultan barrios, escuelas, caminos, puentes. Con todo —dan ganas de "
+    "llorar— los niños hacen toboganes en el barro, barcos en las ciénagas y juegan y ríen. Algunas mujeres lloran: "
+    "van 136 muertos, 250.000 colombianos entre el agua y un millón de afectados. Los gremios también lloran: se nos "
+    "ahogan las flores, los ingenios, hay 60.000 predios inundados y 40.000 vacas muertas. La SAC y Fedegán a dúo "
+    "gritan: requerimos un billón de pesos para medio sobreaguar.",
+    "Veinte carreteras están paralizadas, […] Juan Martín Caicedo opina que las desgracias que sufre el país por "
+    "causa de las inundaciones se deben a la deforestación de las cordilleras […] Quizá quiso decir que la culpa la "
+    "tienen los campesinos que briegan con el rastrojo para cosechar una arroba de maíz en las lomas. Pero quizá "
+    "también quiso decir: Señores ganaderos, ¡con su pan se lo coman! La ganadería como ideal económico ha derribado "
+    "montañas y abatido selvas para meter vacas; los azucareros, los arroceros, los paperos —y antes de su ruina, los "
+    "algodoneros y los sorgueros— obligaron a los campesinos a treparse a las cordilleras. El saldo: montañas "
+    "peladas que no retienen el agua y la botan como les llega a los cauces de quebradas y ríos. Los cauces se llenan "
+    "y las aguas se enloquecen y se llevan a su paso lo que topan.",
+    "Preparémonos para las epidemias de malaria y dengue cuando deje de llover. El billón de pesos que piden los "
+    "gremios para indemnizarlos debería más bien ser invertido en reforestación de cuencas, siempre y cuando no sea "
+    "con pinos para Cartón de Colombia.",
+]
+
+
+def datos_molano(texto):
+    """El texto de Molano completo (3 párrafos, letra de 18 unidades) y debajo la pregunta en negrilla."""
+    def _d(b, x, y, w):
+        yy = y
+        for p in MOLANO:
+            svg, yy = TJ(x, yy + 2, p, w, 18, INK, lh=25)
+            b.append(svg)
+            yy += 8
+        b.append(T(x + w, yy + 12, ["Tomado de: El Espectador · «Con el agua al cuello», Alfredo Molano Bravo"], 15, GRAY,
+                   style="italic", anchor="end"))
+        svg, y2 = TJ(x, yy + 36, texto, w, 20, INK, weight="700", lh=28)
+        b.append(svg)
+        return y2
+    return _d
+
+
 QC = dict(est=3, comp="Pensamiento reflexivo y sistémico", f=F,
-          e="Genovia, un país productor de alimentos, discute un tratado de libre comercio con un país productor de "
-            "zapatos y moda en general, Estasia. Esto haría que los zapatos y las prendas de vestir sean más baratos "
-            "en Genovia y que este a su vez pueda exportar materias primas como algodón o lana. Los productores de "
-            "materias primas en Genovia ven una posibilidad enorme de crecimiento; sin embargo, en el país hay "
-            "gremios productores de bienes de cuero que están interesados en preservar su negocio que no podrían "
-            "competir con los precios de los productos importados. En Genovia se ha hecho una propuesta para mediar "
-            "esta situación: firmar el tratado y, al interior del país, otorgar subsidios para los productores "
-            "nacionales. Esta propuesta de solución podría",
-          o=["ayudar a los productores extranjeros a vender aún más barato.",
-             "perjudicar a los compradores de productos de cuero.",
-             "ajustarse a los intereses de los productores de bienes en cuero.",
-             "incentivar la libre competencia entre los productores nacionales de bienes de cuero."],
+          e="Lee con calma el texto «Con el agua al cuello», de Alfredo Molano Bravo. Con él se responden esta "
+            "pregunta y la siguiente.",
+          datos=datos_molano("En la última oración del texto, Molano propone que «[e]l billón de pesos que piden los "
+                             "gremios para indemnizarlos debería más bien ser invertido en reforestación de "
+                             "cuencas». ¿Cuál de los siguientes puede ser un impacto negativo de esta propuesta?"),
+          o=["Que los sectores productivos afectados por los estragos ambientales no reciban asistencia en su "
+             "recuperación.",
+             "Que los gremios inviertan estos recursos en políticas que continuarán afectando al medio ambiente.",
+             "Que se usen recursos en una reforestación que no traería desarrollo económico alguno.",
+             "Que se desborden los ríos y quebradas y aumenten las inundaciones en todo el territorio nacional."],
           inst=ii3)
 QD = dict(est=4, comp="Pensamiento social", f=F,
-          e="Durante la Conquista de América, el «repartimiento» o «encomienda» consistió en el reparto de indígenas "
-            "entre los conquistadores para su servicio personal, como recompensa avalada por la Corona por el éxito "
-            "de sus campañas. Este sistema se convirtió en una vía segura para alcanzar la riqueza y la posición "
-            "social que los conquistadores venían a buscar al Nuevo Mundo. Sin embargo, la Real Audiencia de Santa "
-            "Fe de Bogotá, en 1557, estableció que «Cualquier indio que se asentase y se alquilare con cualquiera "
-            "persona para le servir (…) que se le pague tres gramos de buen oro por jornal» y en 1560 prohibió el "
-            "trabajo gratuito de los indígenas. Estas medidas de la Real Audiencia podrían obedecer al propósito de",
-          o=["promover el ascenso social de los indígenas.",
-             "disminuir el poder de los encomenderos.",
-             "reconocer a los indígenas como iguales a los colonos.",
-             "fortalecer a los encomenderos como administradores de los indígenas."],
+          e="Con el mismo texto de Molano (el de la pregunta anterior): al querer identificar las causas del "
+            "problema, el autor se refiere a los campesinos, a la ganadería, a los azucareros, arroceros y paperos.",
+          datos=datos_pregunta("¿Qué concepto social describe mejor lo ilustrado en el texto?"),
+          o=["La discriminación social.",
+             "El desplazamiento forzado.",
+             "El uso del suelo.",
+             "El espacio público."],
           inst=ii4)
 
 

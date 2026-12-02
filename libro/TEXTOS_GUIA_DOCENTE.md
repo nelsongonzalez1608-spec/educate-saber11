@@ -1678,78 +1678,75 @@ actores que el texto enfrenta.
   gobernador que el texto no menciona.
 - Los campesinos son la voz que **no se puede dejar afuera**: son los que pierden.
 
-### Pregunta 3 (página 131) · Genovia, el tratado y los subsidios · clave **C**
-**Fuente:** cuadernillo Saber 11 2016-1, segunda sesión (ABD), Sociales y Ciudadanas, ítem 19.
+### Pregunta 3 (página 131) · Molano, el billón y las cuencas · clave **A**
+**Fuente:** cuadernillo Saber 11 2016-1, segunda sesión (ABD), Sociales y Ciudadanas, ítem 9 (texto «Con el agua al cuello», de Alfredo Molano Bravo, ítems 7 a 12).
 **Competencia:** pensamiento reflexivo y sistémico. **Estrategia del cuaderno:** 3 · Una
 medida, efectos en cadena.
 
-> Genovia, un país productor de alimentos, discute un tratado de libre comercio con un país
-> productor de zapatos y moda en general, Estasia. Esto haría que los zapatos y las prendas
-> de vestir sean más baratos en Genovia y que este a su vez pueda exportar materias primas
-> como algodón o lana. Los productores de materias primas en Genovia ven una posibilidad
-> enorme de crecimiento; sin embargo, en el país hay gremios productores de bienes de cuero
-> que están interesados en preservar su negocio que no podrían competir con los precios de
-> los productos importados.
+> No es fácil mirar desde un bus el paisaje de “nuestro lindo país colombiano” […] (…). A
+> hurtadillas, se ven ríos desbordados, carreteras caídas, pueblos inundados. El General
+> Invierno castiga a los pobres que han sido obligados a vivir a orillas de ríos y carreteras,
+> al pie de barrancos y sobre abismos. El agua se lleva las casas, ahoga las gallinas; las
+> montañas sepultan barrios, escuelas, caminos, puentes. Con todo —dan ganas de llorar— los
+> niños hacen toboganes en el barro, barcos en las ciénagas y juegan y ríen. Algunas mujeres
+> lloran: van 136 muertos, 250.000 colombianos entre el agua y un millón de afectados. Los
+> gremios también lloran: se nos ahogan las flores, los ingenios, hay 60.000 predios inundados
+> y 40.000 vacas muertas. La SAC y Fedegán a dúo gritan: requerimos un billón de pesos para
+> medio sobreaguar.
 >
-> En Genovia se ha hecho una propuesta para mediar esta situación: firmar el tratado y, al
-> interior del país, otorgar subsidios para los productores nacionales.
+> Veinte carreteras están paralizadas, […] Juan Martín Caicedo opina que las desgracias que
+> sufre el país por causa de las inundaciones se deben a la deforestación de las cordilleras
+> […] Quizá quiso decir que la culpa la tienen los campesinos que briegan con el rastrojo para
+> cosechar una arroba de maíz en las lomas. Pero quizá también quiso decir: Señores ganaderos,
+> ¡con su pan se lo coman! La ganadería como ideal económico ha derribado montañas y abatido
+> selvas para meter vacas; los azucareros, los arroceros, los paperos —y antes de su ruina,
+> los algodoneros y los sorgueros— obligaron a los campesinos a treparse a las cordilleras. El
+> saldo: montañas peladas que no retienen el agua y la botan como les llega a los cauces de
+> quebradas y ríos. Los cauces se llenan y las aguas se enloquecen y se llevan a su paso lo
+> que topan.
+>
+> Preparémonos para las epidemias de malaria y dengue cuando deje de llover. El billón de
+> pesos que piden los gremios para indemnizarlos debería más bien ser invertido en
+> reforestación de cuencas, siempre y cuando no sea con pinos para Cartón de Colombia.
 
-**Pregunta:** Esta propuesta de solución podría
+**Pregunta:** En la última oración del texto, Molano propone que «[e]l billón de pesos que piden los gremios para indemnizarlos debería más bien ser invertido en reforestación de cuencas». ¿Cuál de los siguientes puede ser un impacto negativo de esta propuesta?
 
 **Opciones:**
-A. ayudar a los productores extranjeros a vender aún más barato.
-B. perjudicar a los compradores de productos de cuero.
-C. ajustarse a los intereses de los productores de bienes en cuero.
-D. incentivar la libre competencia entre los productores nacionales de bienes de cuero.
+A. Que los sectores productivos afectados por los estragos ambientales no reciban asistencia en su recuperación.
+B. Que los gremios inviertan estos recursos en políticas que continuarán afectando al medio ambiente.
+C. Que se usen recursos en una reforestación que no traería desarrollo económico alguno.
+D. Que se desborden los ríos y quebradas y aumenten las inundaciones en todo el territorio nacional.
 
-**Verificada resolviéndola:** el tratado deja a los productores de cuero sin poder competir;
-el subsidio existe para que sigan en el negocio. La propuesta se ajusta a sus intereses: C.
+**Verificada resolviéndola:** la propuesta cambia el destino del dinero: en vez de indemnizar a los gremios, se reforesta. El efecto negativo de esa medida recae sobre quienes dejarían de recibir la indemnización: los sectores afectados quedarían sin asistencia en su recuperación: A. La B contradice la propuesta (el dinero va a reforestar, no a políticas dañinas); la C niega un efecto que el texto no discute; la D es un efecto de no reforestar, no de reforestar.
 
 **Lo que el profesor debe hacer notar**
 
-- Son **dos medidas en cadena**: firmar (gana el que exporta materias primas, pierde el
-  productor de cuero) y subsidiar (existe para compensar a quien perdió con la primera).
-- La A se equivoca de país: el subsidio es para los nacionales, no para los extranjeros.
-  La D dice lo contrario: un subsidio no incentiva la libre competencia, la amortigua.
-- Vocabulario mínimo: **tratado de libre comercio** = dos países bajan los impuestos a lo
-  que se compran; **subsidio** = el Estado paga una parte del costo de alguien.
+- Es una **medida en cadena**: el dinero cambia de destino, a alguien le deja de llegar, y ese alguien queda sin apoyo para recuperarse. La pregunta pide el efecto **negativo de la propuesta**, no de la situación.
+- Las opciones B y D hablan del problema ambiental, no de lo que causaría la propuesta.
+- Lo que un profesor que no es del área necesita: **gremios** = asociaciones de productores (aquí SAC y Fedegán, de agricultores y ganaderos); **indemnizar** = pagar para compensar un daño; **cuenca** = el terreno por donde baja el agua hacia un río.
 
-### Pregunta 4 (página 131) · La Real Audiencia y la encomienda · clave **B**
-**Fuente:** cuadernillo Saber 11 2016-1, segunda sesión (ABD), Sociales y Ciudadanas, ítem 18.
+### Pregunta 4 (página 131) · Molano y el uso del suelo · clave **C**
+**Fuente:** cuadernillo Saber 11 2016-1, segunda sesión (ABD), Sociales y Ciudadanas, ítem 12 (mismo texto de Molano que la pregunta 3).
 **Competencia:** pensamiento social. **Estrategia del cuaderno:** 4 · Qué dice y qué busca
 quien habla.
 
-> Durante la Conquista de América, el «repartimiento» o «encomienda» consistió en el reparto
-> de indígenas entre los conquistadores para su servicio personal, como recompensa avalada por
-> la Corona por el éxito de sus campañas. Este sistema se convirtió en una vía segura para
-> alcanzar la riqueza y la posición social que los conquistadores venían a buscar al Nuevo
-> Mundo. Sin embargo, la Real Audiencia de Santa Fe de Bogotá, en 1557, estableció que
-> «Cualquier indio que se asentase y se alquilare con cualquiera persona para le servir (…)
-> que se le pague tres gramos de buen oro por jornal» y en 1560 prohibió el trabajo gratuito
-> de los indígenas.
+> (El mismo texto «Con el agua al cuello» de la pregunta 3.)
 
-**Pregunta:** Estas medidas de la Real Audiencia podrían obedecer al propósito de
+**Pregunta:** Al querer identificar las causas del problema, el autor se refiere a los campesinos, a la ganadería, a los azucareros, arroceros y paperos. ¿Qué concepto social describe mejor lo ilustrado en el texto?
 
 **Opciones:**
-A. promover el ascenso social de los indígenas.
-B. disminuir el poder de los encomenderos.
-C. reconocer a los indígenas como iguales a los colonos.
-D. fortalecer a los encomenderos como administradores de los indígenas.
+A. La discriminación social.
+B. El desplazamiento forzado.
+C. El uso del suelo.
+D. El espacio público.
 
-**Verificada resolviéndola:** la encomienda era la vía de riqueza y poder del encomendero;
-obligar a pagar jornal y prohibir el trabajo gratuito le quita esa ventaja. La Corona, a
-través de la Audiencia, recorta el poder de los encomenderos: B.
+**Verificada resolviéndola:** el autor nombra a quienes cultivan o crían en las lomas y a quienes tumbaron montañas para pastos y cultivos: todos se juntan por lo que hacen con la tierra. Ese concepto es el uso del suelo: C. El texto no habla de discriminación ni de un espacio público, y aunque los campesinos «se treparon» a las cordilleras, el concepto que reúne a todos los actores nombrados es qué se hace con el suelo.
 
 **Lo que el profesor debe hacer notar**
 
-- **Ayudar no es lo mismo que igualar.** Que la orden mejore algo para el indígena no dice
-  para qué se dio. La A y la C le atribuyen a la Corona un propósito de igualdad que el
-  texto no muestra.
-- El propósito de una norma se lee en **quién queda distinto**: el que más pierde es el
-  encomendero, que ya no tiene mano de obra gratis.
-- Lo que un profesor que no es del área necesita: la **Real Audiencia** era el tribunal y
-  gobierno de la Corona en la colonia; la Corona desconfiaba de que los encomenderos se
-  volvieran señores con poder propio.
+- Una enumeración no es un azar: el autor junta a actores muy distintos porque comparten algo. Que el estudiante pregunte **qué los junta** antes de mirar las opciones.
+- La B es la trampa: el texto menciona que los campesinos fueron empujados a las cordilleras, pero lo que ilustra el conjunto es **cómo se usa la tierra**, no un desplazamiento por violencia.
+- Lo que un profesor que no es del área necesita: **uso del suelo** = para qué se destina la tierra (cultivo, ganadería, vivienda, bosque); la deforestación para meter vacas es un cambio de uso del suelo.
 
 ## SOCIALES · MISIÓN 6 · páginas 134 y 138 (entrenamiento ICFES)
 
