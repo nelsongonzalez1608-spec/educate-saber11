@@ -151,8 +151,9 @@ Y estas, que salieron del trabajo y también son reglas:
   correcta, ni con mayúsculas en las incorrectas, ni con la opción más larga.
 - **El ASED reinicia la numeración en cada sección**: «ítem 34» es una pregunta en Lectura
   Crítica y otra en Sociales. Anotar siempre la sección.
-- **Nombres de políticos colombianos vivos**: pendiente de decisión de la Gerencia antes de
-  imprimir. Mientras tanto no se agregan preguntas nuevas con nombres propios de la política.
+- **Nombres de políticos colombianos vivos** (Nelson, 2 dic): se dejan los nombres en los textos actuales. Todo hecho
+  que se imprima debe estar verificado (ej. hallazgo 83: estado de la condena de un expresidente) y el tratamiento
+  equilibrado. Cristian aún puede revisar el balance.
 
 ### Cómo trabajar con Nelson
 
